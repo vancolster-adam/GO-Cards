@@ -80,7 +80,7 @@ function buildFooter() {
     Object.entries(LANGUAGES).forEach(([key, label]) => {
         const pill = document.createElement('label');
         pill.className = 'pill';
-        pill.innerHTML = `<input type="checkbox" class="lang-filter" checked value="${key}"><span>${label}</span>`;
+        pill.innerHTML = `<input type="checkbox" class="lang-filter" value="${key}"><span>${label}</span>`;
         langContainer.appendChild(pill);
     });
 }
