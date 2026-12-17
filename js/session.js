@@ -1,51 +1,109 @@
 // ==========================================
-// COMPTEURS DE FILTRES
+// PILLS DE FILTRES — générées depuis les cartes
 // ==========================================
-function updateFilterCounts() {
-    // 1. Types (pills créées par buildFooter)
-    Object.entries(CARD_TYPES).forEach(([type, label]) => {
-        const count = allCards.filter(c => c.type.startsWith(type)).length;
-        const input = document.querySelector(`.type-filter[value="${type}"]`);
-        if (input && input.nextElementSibling) {
-            input.nextElementSibling.textContent = `${label} (${count})`;
-        }
-    });
 
-    // 2. Langues
-    Object.entries(LANGUAGES).forEach(([lang, label]) => {
-        const count = allCards.filter(c => c[lang] !== undefined || c.type.endsWith(`-${lang}`)).length;
-        const input = document.querySelector(`.lang-filter[value="${lang}"]`);
-        if (input && input.nextElementSibling) {
-            input.nextElementSibling.textContent = `${label} (${count})`;
-        }
-    });
+// Types présents dans les cartes (triés : connus d'abord, inconnus ensuite)
+function getPresentTypes() {
+    const set = new Set(allCards.map(card => getTypeKeyOfCard(card)));
+    const known = Object.keys(CARD_TYPES).filter(k => set.has(k));
+    const unknown = [...set].filter(k => !CARD_TYPES[k]).sort();
+    return [...known, ...unknown];
+}
 
-    // 3. Thèmes — pour TOUTES les cartes (peu importe le type)
-    const themes = [...new Set(allCards.filter(c => c.theme).map(c => c.theme))].sort();
+// Langues présentes dans les cartes
+function getPresentLangs() {
+    const set = new Set();
+    allCards.forEach(card => getCardLangKeys(card).forEach(l => set.add(l)));
+    const known = Object.keys(LANGUAGES).filter(k => set.has(k));
+    const unknown = [...set].filter(k => !LANGUAGES[k]).sort();
+    return [...known, ...unknown];
+}
+
+// Thèmes présents dans les cartes
+function getPresentThemes() {
+    return [...new Set(allCards.filter(c => c.theme).map(c => c.theme))].sort();
+}
+
+// Fabrique une pill
+function makePill(className, value, text, checked) {
+    const label = document.createElement('label');
+    label.className = 'pill';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.className = className;
+    input.value = value;
+    if (checked) input.checked = true;
+    const span = document.createElement('span');
+    span.textContent = text;
+    label.appendChild(input);
+    label.appendChild(span);
+    return label;
+}
+
+// Construit / reconstruit les pills des 3 familles
+// et attache TOUS les listeners au même endroit.
+function renderFilterPills() {
+    const typeContainer = document.getElementById('typeFilters');
+    const langContainer = document.getElementById('langFilters');
     const themeContainer = document.getElementById('themeFilters');
-    if (themeContainer) {
-        const row = themeContainer.closest('.filter-row');
-        if (themes.length === 0) {
-            if (row) row.style.display = 'none';
-        } else {
-            if (row) row.style.display = '';
-            themeContainer.innerHTML = '';
-            themes.forEach(theme => {
-                const count = allCards.filter(c => c.theme === theme).length;
-                const label = document.createElement('label');
-                label.className = 'pill';
-                label.innerHTML = `<input type="checkbox" class="theme-filter" value="${theme}"><span>${theme} (${count})</span>`;
-                themeContainer.appendChild(label);
-            });
-            themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
-                cb.addEventListener('change', () => updateActiveDeck());
-            });
-        }
+
+    // ---- TYPES ----
+    typeContainer.innerHTML = '';
+    getPresentTypes().forEach(type => {
+        const count = allCards.filter(c => getTypeKeyOfCard(c) === type).length;
+        const label = CARD_TYPES[type] || type;
+        typeContainer.appendChild(
+            makePill('type-filter', type, `${label} (${count})`, type === 'trad')
+        );
+    });
+
+    // ---- LANGUES ----
+    langContainer.innerHTML = '';
+    getPresentLangs().forEach(lang => {
+        const count = allCards.filter(c => getCardLangKeys(c).includes(lang)).length;
+        const label = LANGUAGES[lang] || lang;
+        langContainer.appendChild(
+            makePill('lang-filter', lang, `${label} (${count})`, false)
+        );
+    });
+
+    // ---- THÈMES ----
+    const themes = getPresentThemes();
+    themeContainer.innerHTML = '';
+    const themeRow = themeContainer.closest('.filter-row');
+    if (themes.length === 0) {
+        if (themeRow) themeRow.style.display = 'none';
+    } else {
+        if (themeRow) themeRow.style.display = '';
+        themes.forEach(theme => {
+            const count = allCards.filter(c => c.theme === theme).length;
+            themeContainer.appendChild(
+                makePill('theme-filter', theme, `${theme} (${count})`, false)
+            );
+        });
     }
+
+    // ---- LISTENERS (attachés une seule fois, ici) ----
+    typeContainer.querySelectorAll('.type-filter').forEach(cb => {
+        cb.addEventListener('change', () => {
+            updateActiveDeck();
+            updateToggleVisibility();
+        });
+    });
+    langContainer.querySelectorAll('.lang-filter').forEach(cb => {
+        cb.addEventListener('change', () => {
+            updateCounters();
+            updateSession();
+        });
+    });
+    themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
+        cb.addEventListener('change', () => updateActiveDeck());
+    });
 }
 
 // ==========================================
 // DECK ACTIF (selon filtres)
+// Règle : sélection vide = pas de filtre sur cette famille
 // ==========================================
 function updateActiveDeck() {
     const minVal = parseInt(dateMinInput.value);
@@ -53,21 +111,27 @@ function updateActiveDeck() {
     const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
     const selectedThemes = Array.from(document.querySelectorAll('.theme-filter:checked')).map(cb => cb.value);
 
+    const effectiveTypes = selectedTypes.length ? selectedTypes : getPresentTypes();
+
     activeDeck = allCards.filter(card => {
         const cardTime = parseDate(card.date).getTime();
-        const typeMatch = selectedTypes.some(t => card.type.startsWith(t));
-        // Toutes les cartes avec thème sont filtrées ; celles sans thème passent toujours
-        const themeMatch = !card.theme || selectedThemes.includes(card.theme);
+        const typeMatch = effectiveTypes.includes(getTypeKeyOfCard(card));
+        const themeMatch = selectedThemes.length === 0
+            || !card.theme
+            || selectedThemes.includes(card.theme);
         return cardTime >= minVal && cardTime <= maxVal && typeMatch && themeMatch;
     });
     buildVocabulary();
     initSession();
 }
 
+// ==========================================
+// VISIBILITÉ DU TOGGLE "INVERSER"
+// ==========================================
 function updateToggleVisibility() {
     const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
-    if (selectedTypes.some(t => isReversibleType(t))) toggleContainer.style.display = 'flex';
-    else toggleContainer.style.display = 'none';
+    const effectiveTypes = selectedTypes.length ? selectedTypes : getPresentTypes();
+    toggleContainer.style.display = effectiveTypes.some(t => isReversibleType(t)) ? 'flex' : 'none';
 }
 
 // ==========================================
@@ -85,6 +149,7 @@ function initTimeline() {
     dateMinInput.min = minTime; dateMinInput.max = maxTime; dateMinInput.value = minTime;
     dateMaxInput.min = minTime; dateMaxInput.max = maxTime; dateMaxInput.value = maxTime;
 
+    // Années
     const yearsContainer = document.getElementById('timelineYears');
     yearsContainer.innerHTML = '';
     const startYear = new Date(minTime).getFullYear();
@@ -105,6 +170,7 @@ function initTimeline() {
         }
     }
 
+    // Ticks
     const ticksContainer = document.getElementById('timelineTicks');
     ticksContainer.innerHTML = '';
     allCards.forEach(card => {
@@ -143,6 +209,7 @@ function initSession() {
         deckToUse.forEach(card => {
             if (isReversibleType(card.type)) {
                 if (card.type.startsWith('voc')) {
+                    // voc-xx inversé
                     const parsedTrad = parseTranslation(card.answer);
                     const langKey = getLangKeyFromType(card.type);
                     const revCard = {
@@ -150,15 +217,17 @@ function initSession() {
                         front: parsedTrad.text, isReversed: true, reversedLang: langKey,
                         originalText: card.front, originalTrad: parsedTrad,
                         deckId: card.deckId, deckName: card.deckName,
-                        theme: card.theme                    // ⬅ préserve le thème
+                        theme: card.theme
                     };
                     revCard.answer = card.front;
                     reversedDeck.push(revCard);
                 } else {
-                    const langues = Object.keys(card).filter(key =>
-                        !['id', 'type', 'date', 'front', 'deckId', 'deckName', 'theme'].includes(key)
-                        && selectedLangs.includes(key)
-                    );
+                    // trad inversé : une carte par langue cible
+                    const cardLangs = getCardLangKeys(card);
+                    const langues = selectedLangs.length
+                        ? cardLangs.filter(l => selectedLangs.includes(l))
+                        : cardLangs;
+
                     if (langues.length === 0) reversedDeck.push(card);
                     else {
                         langues.forEach(lang => {
@@ -168,7 +237,7 @@ function initSession() {
                                 front: parsedTrad.text, isReversed: true, reversedLang: lang,
                                 originalText: card.front, originalTrad: parsedTrad,
                                 deckId: card.deckId, deckName: card.deckName,
-                                theme: card.theme            // ⬅ préserve le thème
+                                theme: card.theme
                             };
                             revCard[lang] = card.front;
                             reversedDeck.push(revCard);
@@ -287,4 +356,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > Starter v2");
+console.log("session.js > Label auto-generate");
