@@ -1,6 +1,5 @@
 // ==========================================
 // CONFIGURATION DES FILTRES
-// Ajoute/retire ici pour modifier l'UI.
 // ==========================================
 const CARD_TYPES = {
     'trad': 'Translation',
@@ -16,6 +15,8 @@ const LANGUAGES = {
     'ar': 'العربية', 'pt': 'Português', 'ru': 'Русский', 'el': 'Ελληνικά'
 };
 
+// (DATA_FILES est défini dans list.js, chargé avant core.js)
+
 // ==========================================
 // S'ASSURER QUE LE TOOLTIP EXISTE
 // (créé par JS pour garder index.html minimal)
@@ -30,8 +31,8 @@ function ensureTooltip() {
 ensureTooltip();
 
 // ==========================================
-// CONSTRUCTION DU FOOTER
-// ⚠️ Doit s'exécuter AVANT la capture des refs DOM
+// CONSTRUCTION DU FOOTER (structure seule)
+// Les pills sont créées plus tard par renderFilterPills()
 // ==========================================
 function buildFooter() {
     const footer = document.getElementById('filterBanner');
@@ -66,23 +67,6 @@ function buildFooter() {
             <span id="dateDisplayEnd" class="date-display">--/--/----</span>
         </div>
     `;
-
-    const typeContainer = document.getElementById('typeFilters');
-    Object.entries(CARD_TYPES).forEach(([key, label]) => {
-        const pill = document.createElement('label');
-        pill.className = 'pill';
-        const checked = (key === 'trad') ? 'checked' : '';
-        pill.innerHTML = `<input type="checkbox" class="type-filter" ${checked} value="${key}"><span>${label}</span>`;
-        typeContainer.appendChild(pill);
-    });
-
-    const langContainer = document.getElementById('langFilters');
-    Object.entries(LANGUAGES).forEach(([key, label]) => {
-        const pill = document.createElement('label');
-        pill.className = 'pill';
-        pill.innerHTML = `<input type="checkbox" class="lang-filter" value="${key}"><span>${label}</span>`;
-        langContainer.appendChild(pill);
-    });
 }
 buildFooter();
 
@@ -109,7 +93,7 @@ const langInfo = {
 };
 
 // ==========================================
-// RÉFÉRENCES DOM (après buildFooter)
+// RÉFÉRENCES DOM (après buildFooter + ensureTooltip)
 // ==========================================
 const frontText = document.getElementById('frontText');
 const frontFlags = document.getElementById('frontFlags');
@@ -147,6 +131,9 @@ function loadDataFiles() {
     });
 }
 
+// ==========================================
+// UTILITAIRES DE DATES
+// ==========================================
 function parseDate(str) {
     if (!str || str === "???") return new Date();
     const [d, m, y] = str.split('/');
@@ -158,7 +145,11 @@ function formatDate(timestamp) {
     return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
 }
 
-// Normalisation : héritage thème + date depuis le deck
+// ==========================================
+// NORMALISATION DES DECKS -> allCards
+// Héritage : card.theme > deck.defaultTheme
+//            card.date  > deck.defaultDate
+// ==========================================
 function processDeckData() {
     allCards = [];
     const deckData = window.deckData || [];
@@ -173,7 +164,7 @@ function processDeckData() {
                 allCards.push({
                     ...card,
                     date: card.date || deckDate,
-                    theme: card.theme || deckTheme,   // ⬅ NOUVEAU : override carte > défaut deck
+                    theme: card.theme || deckTheme,
                     deckId: deck.id,
                     deckName: deck.name
                 });
@@ -183,47 +174,93 @@ function processDeckData() {
 }
 
 // ==========================================
+// PARSING DU TYPE DE CARTE
+// Règle unique : "xxx-yy" = type "xxx" + langue "yy"
+// Exemple : "voc-sv" → { typeKey: "voc", langKey: "sv" }
+//           "trad"   → { typeKey: "trad", langKey: null }
+// ==========================================
+function parseCardType(type) {
+    if (!type) return { typeKey: '', langKey: null };
+    const parts = type.split('-');
+    return {
+        typeKey: parts[0] || '',
+        langKey: parts[1] || null
+    };
+}
+
+// Clés qui ne sont JAMAIS des langues
+const NON_LANG_KEYS = [
+    'id', 'type', 'date', 'front', 'deckId', 'deckName', 'theme',
+    'answer', 'detect', 'detect-all', 'detect-off',
+    'isReversed', 'reversedLang', 'originalText', 'originalTrad'
+];
+
+// Type d'une carte (ex: "voc-sv" → "voc")
+function getTypeKeyOfCard(card) {
+    return parseCardType(card.type).typeKey;
+}
+
+// Toutes les langues d'une carte :
+// - les clés de l'objet (ex: "sv", "it", "es"... pour trad)
+// - le suffixe du type (ex: "sv" pour voc-sv, gr-sv, read-ru, def-fr...)
+function getCardLangKeys(card) {
+    const keys = new Set();
+    Object.keys(card).forEach(k => {
+        if (!NON_LANG_KEYS.includes(k)) keys.add(k);
+    });
+    const { langKey } = parseCardType(card.type);
+    if (langKey) keys.add(langKey);
+    return [...keys];
+}
+
+// ==========================================
 // RÈGLES DE TYPES DE CARTES
 // ==========================================
+
+// Types avec une seule réponse cible (une seule langue)
 function isSingleAnswerType(type) {
     return type.startsWith('voc') || type.startsWith('gr')
         || type.startsWith('read') || type.startsWith('def');
 }
 
+// Types inversables (recto/verso) : trad et voc-xx
 function isReversibleType(type) {
     return type === 'trad' || type.startsWith('voc');
 }
 
+// Langue cible pour les types mono-réponse
 function getLangKeyFromType(type) {
-    return type.split('-')[1] || 'en';
+    return parseCardType(type).langKey || 'en';
 }
 
-function getTargetLangs(card, selectedLangs) {
-    if (isSingleAnswerType(card.type)) {
-        const langKey = getLangKeyFromType(card.type);
-        return card.langStatus[langKey].stage < 3 ? [langKey] : [];
-    }
-    return Object.keys(card.langStatus).filter(lang =>
-        card.langStatus[lang].stage < 3 && selectedLangs.includes(lang)
-    );
-}
-
+// Initialise langStatus d'une carte
 function initLangStatus(card) {
     const langStatus = {};
     if (isSingleAnswerType(card.type)) {
         const langKey = getLangKeyFromType(card.type);
         langStatus[langKey] = { stage: 0, dueTime: 0 };
     } else {
-        const excluded = ['id', 'type', 'date', 'front', 'isReversed', 'reversedLang',
-            'originalText', 'originalTrad', 'detect', 'detect-all', 'detect-off',
-            'deckId', 'deckName', 'answer', 'theme'];
-        Object.keys(card).forEach(key => {
-            if (!excluded.includes(key)) langStatus[key] = { stage: 0, dueTime: 0 };
+        getCardLangKeys(card).forEach(key => {
+            langStatus[key] = { stage: 0, dueTime: 0 };
         });
     }
     return langStatus;
 }
 
+// Langues cibles non maîtrisées pour une carte.
+// Règle : si selectedLangs est vide → pas de filtre (toutes les langues passent).
+function getTargetLangs(card, selectedLangs) {
+    if (isSingleAnswerType(card.type)) {
+        const langKey = getLangKeyFromType(card.type);
+        return (card.langStatus[langKey] && card.langStatus[langKey].stage < 3) ? [langKey] : [];
+    }
+    const effective = selectedLangs.length ? selectedLangs : Object.keys(card.langStatus);
+    return effective.filter(lang =>
+        card.langStatus[lang] && card.langStatus[lang].stage < 3
+    );
+}
+
+// Vrai si la carte est maîtrisée pour la sélection courante
 function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
