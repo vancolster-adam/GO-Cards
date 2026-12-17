@@ -7,4 +7,5 @@ const DATA_FILES = [
     'data/france_sauvage.js',
     'data/data.js',
     'data/voc_fr_b.js',
+    'data/voc_fr_c.js',
 ];
