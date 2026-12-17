@@ -34,7 +34,7 @@ function updateFilterCounts() {
                 const count = allCards.filter(c => c.theme === theme).length;
                 const label = document.createElement('label');
                 label.className = 'pill';
-                label.innerHTML = `<input type="checkbox" class="theme-filter" value="${theme}" checked><span>${theme} (${count})</span>`;
+                label.innerHTML = `<input type="checkbox" class="theme-filter" value="${theme}"><span>${theme} (${count})</span>`;
                 themeContainer.appendChild(label);
             });
             themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
