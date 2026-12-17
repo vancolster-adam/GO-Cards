@@ -4,8 +4,6 @@
 // (voir le format en bas de ce document).
 // ==========================================
 const DATA_FILES = [
-    'data/deck-1.js',
-    'data/deck-2.js',
-    'data/deck-3.js',
-    'data/deck-4.js',
+    'data/france_sauvage.js',
+    'data/data.js',
 ];
