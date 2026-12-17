@@ -111,27 +111,37 @@ function updateActiveDeck() {
     const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
     const selectedThemes = Array.from(document.querySelectorAll('.theme-filter:checked')).map(cb => cb.value);
 
-    const effectiveTypes = selectedTypes.length ? selectedTypes : getPresentTypes();
+    const hasType = selectedTypes.length > 0;
+    const hasTheme = selectedThemes.length > 0;
 
     activeDeck = allCards.filter(card => {
         const cardTime = parseDate(card.date).getTime();
-        const typeMatch = effectiveTypes.includes(getTypeKeyOfCard(card));
-        const themeMatch = selectedThemes.length === 0
-            || !card.theme
-            || selectedThemes.includes(card.theme);
-        return cardTime >= minVal && cardTime <= maxVal && typeMatch && themeMatch;
+        const inRange = cardTime >= minVal && cardTime <= maxVal;
+
+        const typeMatch = hasType && selectedTypes.includes(getTypeKeyOfCard(card));
+        const themeMatch = hasTheme && card.theme && selectedThemes.includes(card.theme);
+
+        let contentMatch;
+        if (!hasType && !hasTheme) {
+            contentMatch = true;               // aucune famille → tout passe
+        } else {
+            contentMatch = typeMatch || themeMatch;  // OR entre types et thèmes
+        }
+
+        return inRange && contentMatch;
     });
+
     buildVocabulary();
     initSession();
+    updateToggleVisibility();
 }
 
 // ==========================================
 // VISIBILITÉ DU TOGGLE "INVERSER"
 // ==========================================
 function updateToggleVisibility() {
-    const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
-    const effectiveTypes = selectedTypes.length ? selectedTypes : getPresentTypes();
-    toggleContainer.style.display = effectiveTypes.some(t => isReversibleType(t)) ? 'flex' : 'none';
+    toggleContainer.style.display =
+        activeDeck.some(c => isReversibleType(c.type)) ? 'flex' : 'none';
 }
 
 // ==========================================
@@ -356,4 +366,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > Label auto-generate");
+console.log("session.js > Selection Counter");
