@@ -10,38 +10,16 @@ async function initApp() {
         }
 
         processDeckData();
-        updateFilterCounts();
+        renderFilterPills();   // ⬅ remplace updateFilterCounts()
         initTimeline();
         updateToggleVisibility();
-        attachFilterListeners();
+        // ⬅ plus de attachFilterListeners : fait dans renderFilterPills()
     } catch (error) {
         frontText.textContent = "Erreur !";
         frontText.style.color = "#ef4444";
         console.error(error);
     }
 }
-
-// ==========================================
-// LISTENERS DE FILTRES
-// (après création des pills par buildFooter + updateFilterCounts)
-// ==========================================
-function attachFilterListeners() {
-    document.querySelectorAll('.type-filter').forEach(cb => {
-        cb.addEventListener('change', () => {
-            updateActiveDeck();
-            updateToggleVisibility();
-        });
-    });
-    document.querySelectorAll('.lang-filter').forEach(cb => {
-        cb.addEventListener('change', () => {
-            updateCounters();
-            updateSession();
-        });
-    });
-    // Les .theme-filter sont attachés dans updateFilterCounts()
-    // (pills recréées à chaque appel).
-}
-
 // ==========================================
 // BOUTONS
 // ==========================================
@@ -86,4 +64,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v1");
+console.log("main.js > Labels auto-generated");
