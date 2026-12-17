@@ -385,6 +385,23 @@ const deckData = [
       }
     ]
   },
+    // ==========================================
+  // DECK 5
+  // ==========================================
+  {
+    "id": "5",
+    "name": "Biologie",
+    "defaultDate": "4/11/2026",
+    "cards": [
+      {
+        "id": "5-1",
+        "type": "def-fr",
+        "front": "Caducifolié",
+        "theme": "Bio",
+        "answer": "Arbre, arbuste ou, par extension, forêt dont les feuilles sont caduques et tombent à la mauvaise saison. ;; nt: Synonyme savant de décidu"
+      },
+    ]
+  },
   // ==========================================
   // DECK 4
   // ==========================================
