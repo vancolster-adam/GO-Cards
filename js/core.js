@@ -17,6 +17,19 @@ const LANGUAGES = {
 };
 
 // ==========================================
+// S'ASSURER QUE LE TOOLTIP EXISTE
+// (créé par JS pour garder index.html minimal)
+// ==========================================
+function ensureTooltip() {
+    if (!document.getElementById('global-tooltip')) {
+        const t = document.createElement('div');
+        t.id = 'global-tooltip';
+        document.body.appendChild(t);
+    }
+}
+ensureTooltip();
+
+// ==========================================
 // CONSTRUCTION DU FOOTER
 // ⚠️ Doit s'exécuter AVANT la capture des refs DOM
 // ==========================================
@@ -215,4 +228,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v2");
+console.log("core.js > Start + tooltip");
