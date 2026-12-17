@@ -9,3 +9,4 @@ const DATA_FILES = [
     'data/voc_fr_b.js',
     'data/voc_fr_c.js',
 ];
+console.log("core.js > NEW ADD : voc fr (c)");
