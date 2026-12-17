@@ -1,8 +1,6 @@
-const deckData = [
-  // ==========================================
-  // DECK 1
-  // ==========================================
-  {
+// data/deck-1.js
+window.DECK_DATA = window.DECK_DATA || [];
+window.DECK_DATA.push(  {
     "id": "deck-1",
     "name": "Phrases du quotidien",
     "defaultDate": "04/11/2026",
@@ -431,6 +429,5 @@ const deckData = [
         "theme": "Bio",
         "answer": "Arbre, arbuste ou, par extension, forêt dont les feuilles sont caduques et tombent à la mauvaise saison. ;; nt: Synonyme savant de décidu"
       },
-    ]
-  },
-];
+    ],
+        });
