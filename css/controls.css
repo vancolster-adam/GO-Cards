@@ -1,0 +1,211 @@
+/* =========================================
+   BOUTONS D'ACTION
+   ========================================= */
+.action-buttons {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    width: 120px;
+    height: 50px;
+    border-radius: 25px;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.btn:active { transform: scale(0.95); }
+
+.btn-false {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 2px solid #ef4444;
+}
+.btn-false:hover { background-color: rgba(239, 68, 68, 0.2); }
+
+.btn-true {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 2px solid #10b981;
+}
+.btn-true:hover { background-color: rgba(16, 185, 129, 0.2); }
+
+.btn-validate {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 2px solid #3b82f6;
+    font-size: 2rem;
+    padding-bottom: 5px;
+}
+.btn-validate:hover { background-color: rgba(59, 130, 246, 0.2); }
+
+.btn-restart {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 2px solid #3b82f6;
+    font-size: 2rem;
+}
+.btn-restart:hover { background-color: rgba(59, 130, 246, 0.2); }
+
+/* =========================================
+   BANDEAU DE FILTRES
+   ========================================= */
+.filter-banner {
+    background-color: #0f172a;
+    padding: 10px 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.filter-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 60px;
+}
+
+.pill { cursor: pointer; }
+.pill input { display: none; }
+.pill span {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+.pill input:checked + span {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border-color: #10b981;
+}
+
+/* =========================================
+   FRISE CHRONOLOGIQUE
+   ========================================= */
+.date-row {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.date-display {
+    font-family: monospace;
+    font-size: 0.8rem;
+    background: #1e293b;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #f8fafc;
+    min-width: 80px;
+    text-align: center;
+}
+
+.timeline-container {
+    position: relative;
+    flex: 1;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+    min-width: 250px;
+}
+
+.timeline-years {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    font-size: 0.7rem;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.timeline-years span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.slider-track {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: #334155;
+    border-radius: 2px;
+}
+
+.timeline-ticks {
+    position: absolute;
+    width: 100%;
+    height: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.timeline-tick {
+    position: absolute;
+    width: 2px;
+    height: 12px;
+    background-color: #94a3b8;
+    transform: translateX(-50%);
+    border-radius: 1px;
+}
+
+.slider-container input[type="range"] {
+    position: absolute;
+    pointer-events: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: none;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    margin: 0;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #10b981;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    transition: transform 0.1s;
+}
+.slider-container input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
