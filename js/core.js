@@ -58,7 +58,8 @@ function buildFooter() {
     Object.entries(CARD_TYPES).forEach(([key, label]) => {
         const pill = document.createElement('label');
         pill.className = 'pill';
-        pill.innerHTML = `<input type="checkbox" class="type-filter" checked value="${key}"><span>${label}</span>`;
+        const checked = (key === 'trad') ? 'checked' : '';
+        pill.innerHTML = `<input type="checkbox" class="type-filter" ${checked} value="${key}"><span>${label}</span>`;
         typeContainer.appendChild(pill);
     });
 
