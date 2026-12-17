@@ -84,3 +84,6 @@ document.addEventListener('keydown', (e) => {
 // DÉMARRAGE
 // ==========================================
 initApp();
+
+
+console.log("main.js > v1");
