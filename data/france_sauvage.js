@@ -1,4 +1,3 @@
-// data/deck-1.js
 window.DECK_DATA = window.DECK_DATA || [];
 window.DECK_DATA.push(  {
     "id": "fr_svg_1",
