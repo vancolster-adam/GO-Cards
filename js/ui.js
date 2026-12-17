@@ -363,3 +363,5 @@ function flipCard() {
     hideTooltip();
     cardInner.classList.toggle('is-flipped');
 }
+
+console.log("ui.js > v1");
