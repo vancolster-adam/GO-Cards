@@ -286,3 +286,5 @@ function handleAnswer(action) {
     updateCounters();
     updateSession();
 }
+
+console.log("session.js > v1");
