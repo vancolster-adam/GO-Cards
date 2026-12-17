@@ -16,13 +16,6 @@ const LANGUAGES = {
     'ar': 'العربية', 'pt': 'Português', 'ru': 'Русский', 'el': 'Ελληνικά'
 };
 
-const DATA_FILES = [
-    'data/deck-1.js',
-    'data/deck-2.js',
-    'data/deck-3.js',
-    'data/deck-4.js',
-];
-
 // ==========================================
 // CONSTRUCTION DU FOOTER
 // ⚠️ Doit s'exécuter AVANT la capture des refs DOM
