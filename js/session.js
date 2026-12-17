@@ -102,6 +102,56 @@ function renderFilterPills() {
 }
 
 // ==========================================
+// MET EN ÉVIDENCE LES LABELS "RELIÉS"
+// Un label non coché s'allume discrètement s'il partage
+// au moins une carte avec le deck actif.
+// Ne s'applique que si un filtre de contenu (type ou thème)
+// est actif, sinon on allumerait tout.
+// ==========================================
+function updateRelatedPills() {
+    const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
+    const selectedThemes = Array.from(document.querySelectorAll('.theme-filter:checked')).map(cb => cb.value);
+    const contentFilterActive = selectedTypes.length > 0 || selectedThemes.length > 0;
+
+    // Types
+    document.querySelectorAll('.type-filter').forEach(input => {
+        const span = input.nextElementSibling;
+        if (!span) return;
+        if (!contentFilterActive || input.checked) {
+            span.classList.remove('related');
+            return;
+        }
+        const has = activeDeck.some(c => getTypeKeyOfCard(c) === input.value);
+        span.classList.toggle('related', has);
+    });
+
+    // Thèmes
+    document.querySelectorAll('.theme-filter').forEach(input => {
+        const span = input.nextElementSibling;
+        if (!span) return;
+        if (!contentFilterActive || input.checked) {
+            span.classList.remove('related');
+            return;
+        }
+        const has = activeDeck.some(c => c.theme === input.value);
+        span.classList.toggle('related', has);
+    });
+
+    // Langues (cohérent avec le reste : si une carte du deck actif
+    // contient cette langue, la pill s'allume discrètement)
+    document.querySelectorAll('.lang-filter').forEach(input => {
+        const span = input.nextElementSibling;
+        if (!span) return;
+        if (!contentFilterActive || input.checked) {
+            span.classList.remove('related');
+            return;
+        }
+        const has = activeDeck.some(c => getCardLangKeys(c).includes(input.value));
+        span.classList.toggle('related', has);
+    });
+}
+
+// ==========================================
 // DECK ACTIF (selon filtres)
 // Règle : sélection vide = pas de filtre sur cette famille
 // ==========================================
@@ -366,4 +416,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > Selection Counter");
+console.log("session.js > related colored");
