@@ -287,4 +287,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v1");
+console.log("session.js > Starter v2");
