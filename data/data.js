@@ -50,13 +50,6 @@ window.DECK_DATA.push(  {
         "detect-off": "ten, tuv"
       },
       {
-        "id": "1-9", "type": "voc-sv", 
-        "front": "Pojke",
-        "answer": "Boy ;; tr: póy-ke",
-        "detect": "pojke, pojken, pojkar",
-        "detect-all": "pojk"
-      }, 
-      {
         "id": "1-10", 
         "type": "trad", 
         "front": "Show me how you did it, I'm curious.",
@@ -66,20 +59,7 @@ window.DECK_DATA.push(  {
         "es": "Muéstrame cómo lo hiciste, tengo curiosidad.",
         "ja": "どうやったか見せてよ、気になるんだ。"
       },
-            {
-        "id": "1-11", "type": "voc-sv", 
-        "front": "Nyfiken",
-        "answer": "Curious ;; nt: adjective ;; tr: nǘː-fi-ken",
-        "detect": "nyfiken, nyfikna, nyfiket",
-        "detect-all": "nyfik"
-      },
-      {
-        "id": "1-12", "type": "voc-sv", 
-        "front": "Göra",
-        "answer": "To do / To make ;; nt: grupp 4 ;; tr: yǿː-ra",
-        "detect": "göra, gjorde, gjort, gör",
-        "detect-all": "gör"
-      },
+
       {
         "id": "1-13", "type": "voc-ja", 
         "front": "気になる",
@@ -117,12 +97,7 @@ window.DECK_DATA.push(  {
         "answer": "Really / Truly ;; nt: adverb ;; tr: vérk-li-gen",
         "detect": "verkligen"
       },
-      {
-        "id": "1-20", "type": "voc-sv", 
-        "front": "Eller",
-        "answer": "Or ;; nt: conjunction ;; tr: él-ler",
-        "detect": "eller"
-      }
+
     ]
   },
   // ==========================================
@@ -145,13 +120,6 @@ window.DECK_DATA.push(  {
         "front": "I followed the sound of the phone when it rang.",
         "sv": "Jag följde ljudet från telefonen när den ringde. ;; tr: yag fǿl-de yǘː-det fron te-le-fóː-nen nèːr den ríng-de"
       },
-      {
-        "id": "2-4", 
-        "type": "voc-sv", 
-        "front": "Följa",
-        "answer": "To follow ;; tr: fǿl-ya",
-        "detect-all": "följ"
-      }, 
       {
         "id": "2-5", 
         "type": "trad", 
@@ -184,20 +152,7 @@ window.DECK_DATA.push(  {
         
         "detect": "ringa, ringde, ringt",
       },
-      {
-        "id": "2-13", 
-        "type": "voc-sv", 
-        "front": "När",
-        "answer": "When ;; tr: nèːr",
-        "detect": "när",
-      },
-      {
-        "id": "2-14", 
-        "type": "voc-sv", 
-        "front": "Öppna",
-        "answer": "To open ;; tr: ǿp-na",
-        "detect-all": "öppn"
-      },
+      
       {
         "id": "2-15", 
         "type": "trad", 
@@ -205,12 +160,7 @@ window.DECK_DATA.push(  {
         "sv": "Jag trodde att saker skulle förändras snabbt, men jag hade fel. ;; tr: yag trod-de at sá-ker skú-le fø-rén-dras snapt, men yag há-de fel"
       },
       {
-      {
-        "id": "2-18", "type": "voc-sv", 
-        "front": "Förändras",
-        "answer": "To change ;; tr: fø-rén-dras",
-        "detect-all": "förändr"
-      },
+
             {
         "id": "2-19", 
         "type": "trad", 
@@ -223,26 +173,7 @@ window.DECK_DATA.push(  {
         "front": "A whole year has passed, and I'm still trying to get all of this started.",
         "sv": "Ett helt år har gått, och jag försöker fortfarande få igång allt det här. ;; tr: et helt oːr har got, o yag føşǿːker fórtfarande foː i-góng alt de hár"
       },
-      {
-        "id": "2-21", "type": "voc-sv", 
-        "front": "Gå",
-        "answer": "To go ;; tr: goː",
-        "detect": "gå, gått, gick, går"
-      },
-      {
-        "id": "2-22", "type": "voc-sv", 
-        "front": "Försöka",
-        "answer": "To try ;; tr: føşǿː-ka",
-        "detect": "försöka, försöker, försökte, försökt",
-        "detect-all": "försök"
-      },
-      {
-        "id": "2-23", "type": "voc-sv", 
-        "front": "Få",
-        "answer": "To get ;; tr: foː",
-        "detect": "få, får, fick, fått",
-        "detect-all": "få, fick"
-      }, 
+
       {
         "id": "2-24", 
         "type": "trad", 
