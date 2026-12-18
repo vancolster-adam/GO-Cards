@@ -146,33 +146,54 @@ function formatDate(timestamp) {
 }
 
 // ==========================================
+// GÉNÉRATION DES IDS DE CARTES
+// id carte = <id du deck>_<numéro de la carte>
+// Si le deck n'a pas d'id → son name sert d'id
+// ==========================================
+function resolveDeckId(deck, deckIndex) {
+    return deck.id || deck.name || `deck-${deckIndex + 1}`;
+}
+
+function generateCardId(deckId, cardIndex) {
+    return `${deckId}_${cardIndex + 1}`;
+}
+
+// ==========================================
 // NORMALISATION DES DECKS -> allCards
 // Héritage : card.theme > deck.defaultTheme
 //            card.date  > deck.defaultDate
+//            card.type  > deck.defaultType
 // ==========================================
 function processDeckData() {
     allCards = [];
     const deckData = window.deckData || [];
-    deckData.forEach(deck => {
+    deckData.forEach((deck, deckIndex) => {
+        const deckId = resolveDeckId(deck, deckIndex);
         const deckDate = (deck.defaultDate && deck.defaultDate !== "???")
             ? deck.defaultDate
             : formatDate(Date.now());
         const deckTheme = deck.defaultTheme || null;
+        const deckType = deck.defaultType || null;
 
         if (deck.cards && Array.isArray(deck.cards)) {
-            deck.cards.forEach(card => {
+            deck.cards.forEach((card, cardIndex) => {
+                const type = card.type || deckType;
+                if (!type) {
+                    console.warn(`Carte sans type (deck "${deck.name}", index ${cardIndex})`, card);
+                }
                 allCards.push({
                     ...card,
+                    id: generateCardId(deckId, cardIndex),
+                    type: type || '',                        // ⬅ hérite de defaultType
                     date: card.date || deckDate,
                     theme: card.theme || deckTheme,
-                    deckId: deck.id,
+                    deckId,
                     deckName: deck.name
                 });
             });
         }
     });
 }
-
 // ==========================================
 // PARSING DU TYPE DE CARTE
 // Règle unique : "xxx-yy" = type "xxx" + langue "yy"
@@ -265,4 +286,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > Label auto-generate");
+console.log("core.js > id auto-generate + defaultType");
