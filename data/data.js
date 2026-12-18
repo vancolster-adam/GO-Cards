@@ -50,20 +50,6 @@ window.DECK_DATA.push(  {
         "detect-off": "ten, tuv"
       },
       {
-        "id": "1-7", "type": "voc-sv", 
-        "front": "Drömma",
-        "answer": "To dream ;; nt: grupp 1 ;; tr: drǿm-ma",
-        "detect": "drömmer, drömde, drömt",
-        "detect-all": "drøm"
-      },
-      {
-        "id": "1-8", "type": "voc-sv", 
-        "front": "Strand",
-        "answer": "Beach ;; tr: strand",
-        "detect": "strand, stranden, stränder",
-        "detect-all": "strand"
-      },
-      {
         "id": "1-9", "type": "voc-sv", 
         "front": "Pojke",
         "answer": "Boy ;; tr: póy-ke",
@@ -154,14 +140,6 @@ window.DECK_DATA.push(  {
         "sv": "Jag stängde dörren, men vinden öppnade den igen. ;; tr: yag sténg-de dǿr-ren, men vín-den ǿp-na-de den i-yén."
       },
       {
-        "id": "2-2", 
-        "type": "voc-sv", 
-        "front": "Stänga",
-        "answer": "To close;; tr: sténga",
-        "detect": "stänga, stängde",
-        "detect-all": "stäng"
-      },
-      {
         "id": "2-3", 
         "type": "trad", 
         "front": "I followed the sound of the phone when it rang.",
@@ -180,30 +158,13 @@ window.DECK_DATA.push(  {
         "front": "I wrote a letter and read it several times until I fell asleep. I sent it only the following day, when I finally woke up.",
         "sv": "Jag skrev ett brev och läste det flera gånger tills jag somnade. Jag skickade det först dagen därpå, när jag äntligen vaknade. ;; tr: yag skrev et brev o lés-te de flé-ra góng-er tils yag sóm-na-de. yag şík-ka-de de først dá-gen där-po, när yag ént-li-gen vák-na-de"
       },
-      {
-        "id": "2-6", "type": "voc-sv", 
-        "front": "Skriva",
-        "answer": "To write ;; tr: skríː-va",
-        "detect-all": "skriv, skrev"
-      },
+
       {
         "id": "2-7", "type": "voc-sv", 
         "front": "Läsa",
         "answer": "To read ;; tr: léː-sa",
         "detect": "läsa, läste, läst",
         "detect-off": "läs"
-      },
-      {
-        "id": "2-8", "type": "voc-sv", 
-        "front": "Somna",
-        "answer": "To fall asleep ;; tr: sóm-na",
-        "detect": "somna, somnade, somnat"
-      },
-      {
-        "id": "2-9", "type": "voc-sv", 
-        "front": "Skicka",
-        "answer": "To send ;; tr: şík-ka",
-        "detect": "skicka, skickade, skickat"
       },
       {
         "id": "2-10", "type": "voc-sv", 
@@ -244,17 +205,6 @@ window.DECK_DATA.push(  {
         "sv": "Jag trodde att saker skulle förändras snabbt, men jag hade fel. ;; tr: yag trod-de at sá-ker skú-le fø-rén-dras snapt, men yag há-de fel"
       },
       {
-        "id": "2-16", "type": "voc-sv", 
-        "front": "Saker",
-        "answer": "Things ;; tr: sá-ker",
-        "detect": "saker, sak"
-      },
-      {
-        "id": "2-17", "type": "voc-sv", 
-        "front": "Skulle",
-        "answer": "Would ;; tr: skú-le",
-        "detect": "skulle",
-      },
       {
         "id": "2-18", "type": "voc-sv", 
         "front": "Förändras",
@@ -406,12 +356,7 @@ window.DECK_DATA.push(  {
         "front": "How do you conjugate grupp 1 in Swedish?",
         "answer": "Group 1 is the largest regular verb group. The stem usually ends in &quot;a&quot;.<br>Endings -> Present: -ar | Past: -ade | Supine: -at | Imperative: -a. Example : ringa (to ring) -> ringar, ringade, ringat, ringa!"
       },
-      {
-        "id": "4-4", "type": "voc-sv", 
-        "front": "Som",
-        "answer": "As / That / Who / Which / Like",
-        "detect": "som"
-      }
+
     ] 
   },
                      );
