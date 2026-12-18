@@ -5,8 +5,9 @@
 // ==========================================
 const DATA_FILES = [
     'data/france_sauvage.js',
-    'data/data.js',
     'data/voc_fr_b.js',
     'data/voc_fr_c.js',
+    'data/sv_voc_d.js',
+    'data/sv_voc_s.js',
 ];
-console.log("list.js > NEW ADD : voc fr (c)");
+console.log("list.js > NEW ADD : sv_voc d & s );
