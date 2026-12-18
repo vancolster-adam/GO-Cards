@@ -2,15 +2,56 @@ window.DECK_DATA = window.DECK_DATA || [];
 window.DECK_DATA.push(  {
     "id": "sv_voc_s",
     "name": "Svenskas ordförråd : S",
-    "defaultDate": "18/12/2026",
+    "defaultType": "voc-sv",
+    "defaultDate": "04/11/2026",
     "cards": [
-      {
-        "id": "sv_voc_s_1", "type": "voc-sv", 
-        "front": "Strand",
-        "answer": "Beach ;; tr: strand",
-        "detect": "strand, stranden, stränder",
-        "detect-all": "strand"
-        "date": "04/11/2026"
-      },  
-    ]
-});
+// ==========================================
+//         SA
+// ==========================================
+        {             
+            "front": "Saker", "answer": "Things ;; tr: sá-ker",
+            "detect": "saker, sak"
+        },
+// ==========================================
+//         SK
+// ==========================================
+        {    
+            "front": "Skicka", "answer": "To send ;; tr: şík-ka",
+            "detect": "skicka, skickade, skickat"
+        },
+        {    
+            "front": "Skriva", "answer": "To write ;; tr: skríː-va",
+            "detect-all": "skriv, skrev"
+        },
+        {    
+            "front": "Skulle",
+            "answer": "Would ;; tr: skú-le",
+            "detect": "skulle",
+        },
+// ==========================================
+//         SO
+// ==========================================    
+        {
+            "front": "Som",
+            "answer": "As / That / Who / Which / Like",
+            "detect": "som", "date": "05/11/2026",
+        }
+        {    
+            "front": "Somna", "answer": "To fall asleep ;; tr: sóm-na",
+            "detect": "somna, somnade, somnat"
+        },
+// ==========================================
+//         ST
+// ==========================================        
+        {    
+            "front": "Stänga", "answer": "To close;; tr: sténga",
+            "detect": "stänga, stängde",
+            "detect-all": "stäng"
+        },
+        { 
+            "front": "Strand","answer": "Beach ;; tr: strand",
+            "detect": "strand, stranden, stränder",
+            "detect-all": "strand"
+        }, 
+    ]}
+);
