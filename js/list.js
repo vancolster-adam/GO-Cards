@@ -10,4 +10,4 @@ const DATA_FILES = [
     'data/sv_voc_d.js',
     'data/sv_voc_s.js',
 ];
-console.log("list.js > NEW ADD : sv_voc d & s );
+console.log("list.js > NEW ADD : sv_voc d & s ");
