@@ -101,6 +101,13 @@
     color: #10b981;
     border-color: #10b981;
 }
+/* Label relié (non coché) : couleur discrète */
+.pill span.related {
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+    border-color: rgba(59, 130, 246, 0.55);
+    border-style: dashed;
+}
 
 /* =========================================
    FRISE CHRONOLOGIQUE
