@@ -32,8 +32,7 @@ window.DECK_DATA.push(  {
 //         SO
 // ==========================================    
         {
-            "front": "Som",
-            "answer": "As / That / Who / Which / Like",
+            "front": "Som", "answer": "As / That / Who / Which / Like",
             "detect": "som", "date": "05/11/2026",
         },
         {    
