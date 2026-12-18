@@ -91,9 +91,10 @@ function renderFilterPills() {
         });
     });
     langContainer.querySelectorAll('.lang-filter').forEach(cb => {
-        cb.addEventListener('change', () => {
-            updateCounters();
-            updateSession();
+    cb.addEventListener('change', () => {
+        updateCounters();
+        updateSession();
+        updateRelatedPills();   // ⬅ NOUVEAU
         });
     });
     themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
@@ -172,11 +173,8 @@ function updateActiveDeck() {
         const themeMatch = hasTheme && card.theme && selectedThemes.includes(card.theme);
 
         let contentMatch;
-        if (!hasType && !hasTheme) {
-            contentMatch = true;               // aucune famille → tout passe
-        } else {
-            contentMatch = typeMatch || themeMatch;  // OR entre types et thèmes
-        }
+        if (!hasType && !hasTheme) contentMatch = true;
+        else contentMatch = typeMatch || themeMatch;
 
         return inRange && contentMatch;
     });
@@ -184,6 +182,7 @@ function updateActiveDeck() {
     buildVocabulary();
     initSession();
     updateToggleVisibility();
+    updateRelatedPills();   // ⬅ NOUVEAU
 }
 
 // ==========================================
@@ -416,4 +415,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > related colored");
+console.log("session.js > related colored v1");
