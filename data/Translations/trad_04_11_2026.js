@@ -38,8 +38,6 @@ window.DECK_DATA.push(  {
         "sv": "Jag trodde att saker skulle förändras snabbt, men jag hade fel. ;; tr: yag trod-de at sá-ker skú-le fø-rén-dras snapt, men yag há-de fel"
       },
       {
-
-      {
         "front": "I have already called the office twice this week.",
         "sv": "Jag har redan ringt kontoret två gånger den här veckan. ;; tr: yag har réː-dan ringt kon-túː-ret tvoː góng-er den här vé-kan"
       },
