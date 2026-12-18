@@ -49,16 +49,7 @@ window.DECK_DATA.push(  {
         "detect": "tiene, tener, tuvo",
         "detect-off": "ten, tuv"
       },
-      {
-        "id": "1-10", 
-        "type": "trad", 
-        "front": "Show me how you did it, I'm curious.",
-        "it": "Fammi vedere come l'hai fatto, sono curioso.",
-        "sv": "Visa mig hur du gjorde det, jag är nyfiken. ;; tr: víː-sa mey hüːr dü yóːr-de de, yag éːr nǘː-fi-ken",
-        "ar": "أرني كيف فعلت ذلك، أنا فضولي",
-        "es": "Muéstrame cómo lo hiciste, tengo curiosidad.",
-        "ja": "どうやったか見せてよ、気になるんだ。"
-      },
+
 
       {
         "id": "1-13", "type": "voc-ja", 
@@ -81,22 +72,7 @@ window.DECK_DATA.push(  {
         "detect": "憧れる, 憧れて, 憧れた, 憧れます",
         "detect-all": "憧れ"
       },
-            {
-        "id": "1-18", 
-        "type": "trad", 
-        "front": "Well, we worked really well today, huh!",
-        "it": "Beh, oggi abbiamo lavorato proprio bene, eh!",
-        "sv": "Ja, vi har verkligen jobbat bra idag, eller hur? ;; tr: ya, vi har vérk-li-gen yób-bat bra i-dág, él-ler hür",
-        "ar": "حسناً، لقد عملنا بشكل جيد اليوم، أليس كذلك؟",
-        "es": "Bueno, hoy hemos trabajado muy bien, ¿eh?",
-        "ja": "いやあ、今日はよく頑張ったね！"
-      },
-      {
-        "id": "1-19", "type": "voc-sv", 
-        "front": "Verkligen",
-        "answer": "Really / Truly ;; nt: adverb ;; tr: vérk-li-gen",
-        "detect": "verkligen"
-      },
+
 
     ]
   },
@@ -108,24 +84,7 @@ window.DECK_DATA.push(  {
     "name": "From Quizlet",
     "defaultDate": "04/11/2026",
     "cards": [
-      {
-        "id": "2-1", 
-        "type": "trad", 
-        "front": "I closed the door, but the wind opened it again.",
-        "sv": "Jag stängde dörren, men vinden öppnade den igen. ;; tr: yag sténg-de dǿr-ren, men vín-den ǿp-na-de den i-yén."
-      },
-      {
-        "id": "2-3", 
-        "type": "trad", 
-        "front": "I followed the sound of the phone when it rang.",
-        "sv": "Jag följde ljudet från telefonen när den ringde. ;; tr: yag fǿl-de yǘː-det fron te-le-fóː-nen nèːr den ríng-de"
-      },
-      {
-        "id": "2-5", 
-        "type": "trad", 
-        "front": "I wrote a letter and read it several times until I fell asleep. I sent it only the following day, when I finally woke up.",
-        "sv": "Jag skrev ett brev och läste det flera gånger tills jag somnade. Jag skickade det först dagen därpå, när jag äntligen vaknade. ;; tr: yag skrev et brev o lés-te de flé-ra góng-er tils yag sóm-na-de. yag şík-ka-de de først dá-gen där-po, när yag ént-li-gen vák-na-de"
-      },
+
 
       {
         "id": "2-7", "type": "voc-sv", 
@@ -133,12 +92,6 @@ window.DECK_DATA.push(  {
         "answer": "To read ;; tr: léː-sa",
         "detect": "läsa, läste, läst",
         "detect-off": "läs"
-      },
-      {
-        "id": "2-10", "type": "voc-sv", 
-        "front": "Vakna",
-        "answer": "To wake up ;; tr: vák-na",
-        "detect-all": "vakn"
       },
       {
         "id": "2-11", "type": "gr-sv", 
@@ -153,55 +106,7 @@ window.DECK_DATA.push(  {
         "detect": "ringa, ringde, ringt",
       },
       
-      {
-        "id": "2-15", 
-        "type": "trad", 
-        "front": "I thought things would change quickly, but I was wrong.",
-        "sv": "Jag trodde att saker skulle förändras snabbt, men jag hade fel. ;; tr: yag trod-de at sá-ker skú-le fø-rén-dras snapt, men yag há-de fel"
-      },
-      {
 
-            {
-        "id": "2-19", 
-        "type": "trad", 
-        "front": "I have already called the office twice this week.",
-        "sv": "Jag har redan ringt kontoret två gånger den här veckan. ;; tr: yag har réː-dan ringt kon-túː-ret tvoː góng-er den här vé-kan"
-      },
-      {
-        "id": "2-20", 
-        "type": "trad", 
-        "front": "A whole year has passed, and I'm still trying to get all of this started.",
-        "sv": "Ett helt år har gått, och jag försöker fortfarande få igång allt det här. ;; tr: et helt oːr har got, o yag føşǿːker fórtfarande foː i-góng alt de hár"
-      },
-
-      {
-        "id": "2-24", 
-        "type": "trad", 
-        "front": "It was a good day.",
-        "it": "È stata una bella giornata. ;; tr: eh stá-ta ú-na bél-la jor-ná-ta",
-        "sv": "Det var en bra dag. ;; tr: de var en brá dág"
-      },
-            {
-        "id": "2-25", 
-        "type": "trad", 
-        "front": "This is a book I read a long time ago.",
-        "it": "Questo è un libro che ho letto molto tempo fa. ;; tr: kwés-to e un lí-bro ke o lét-to mól-to tém-po fa",
-        "sv": "Det här är en bok som jag läste för länge sedan. ;; tr: de-hár er en buk som ya lés-te før lén-ge sé-dan"
-      },
-      {
-        "id": "2-26", 
-        "type": "trad", 
-        "front": "We are waiting at the subway station, holding hands.",
-        "it": "Stiamo aspettando alla stazione della metro, tenendoci per mano.",
-        "sv": "Vi väntar på tunnelbanestationen, hand i hand."
-      },
-      {
-        "id": "2-27", 
-        "type": "trad", 
-        "front": "She wants an ice cream but he wants something else.",
-        "it": "Lei vuole un gelato ma lui vuole qualcos'altro. ;; tr: lei vuó-le un dğe-lá-to ma lú-i vuó-le kwal-koz-ál-tro",
-        "sv": "Hon vill ha en glass men han vill ha något annat. ;; tr: hon vil ha en glas men han vil ha nó-got á-nat"
-      },
     ]
   },  
   // ==========================================
