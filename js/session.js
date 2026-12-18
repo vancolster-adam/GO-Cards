@@ -58,12 +58,13 @@ function renderFilterPills() {
     });
 
     // ---- LANGUES ----
-    langContainer.querySelectorAll('.lang-filter').forEach(cb => {
-        cb.addEventListener('change', () => {
-            updateCounters();
-            updateSession();
-            updateRelatedPills();   // ⬅ l'état checked change → recalcul
-        });
+    langContainer.innerHTML = '';
+    getPresentLangs().forEach(lang => {
+        const count = allCards.filter(c => getCardLangKeys(c).includes(lang)).length;
+        const label = LANGUAGES[lang] || lang;
+        langContainer.appendChild(
+            makePill('lang-filter', lang, `${label} (${count})`, false)
+        );
     });
 
     // ---- THÈMES ----
@@ -90,17 +91,16 @@ function renderFilterPills() {
         });
     });
     langContainer.querySelectorAll('.lang-filter').forEach(cb => {
-    cb.addEventListener('change', () => {
-        updateCounters();
-        updateSession();
-        updateRelatedPills();   // ⬅ NOUVEAU
+        cb.addEventListener('change', () => {
+            updateCounters();
+            updateSession();
+            updateRelatedPills();
         });
     });
     themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
         cb.addEventListener('change', () => updateActiveDeck());
     });
 }
-
 // ==========================================
 // MET EN ÉVIDENCE LES LABELS NON COCHÉS
 // selon la proportion de leurs cartes (dans la période)
@@ -419,4 +419,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > related colored v2");
+console.log("session.js > related colored v3");
