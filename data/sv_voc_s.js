@@ -35,7 +35,7 @@ window.DECK_DATA.push(  {
             "front": "Som",
             "answer": "As / That / Who / Which / Like",
             "detect": "som", "date": "05/11/2026",
-        }
+        },
         {    
             "front": "Somna", "answer": "To fall asleep ;; tr: sóm-na",
             "detect": "somna, somnade, somnat"
