@@ -58,13 +58,12 @@ function renderFilterPills() {
     });
 
     // ---- LANGUES ----
-    langContainer.innerHTML = '';
-    getPresentLangs().forEach(lang => {
-        const count = allCards.filter(c => getCardLangKeys(c).includes(lang)).length;
-        const label = LANGUAGES[lang] || lang;
-        langContainer.appendChild(
-            makePill('lang-filter', lang, `${label} (${count})`, false)
-        );
+    langContainer.querySelectorAll('.lang-filter').forEach(cb => {
+        cb.addEventListener('change', () => {
+            updateCounters();
+            updateSession();
+            updateRelatedPills();   // ⬅ l'état checked change → recalcul
+        });
     });
 
     // ---- THÈMES ----
@@ -103,55 +102,60 @@ function renderFilterPills() {
 }
 
 // ==========================================
-// MET EN ÉVIDENCE LES LABELS "RELIÉS"
-// Un label non coché s'allume discrètement s'il partage
-// au moins une carte avec le deck actif.
-// Ne s'applique que si un filtre de contenu (type ou thème)
-// est actif, sinon on allumerait tout.
+// MET EN ÉVIDENCE LES LABELS NON COCHÉS
+// selon la proportion de leurs cartes (dans la période)
+// qui sont dans activeDeck :
+//   - toutes         → vert (all-selected)
+//   - une partie     → discret (related)
+//   - aucune         → normal
 // ==========================================
 function updateRelatedPills() {
-    const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
-    const selectedThemes = Array.from(document.querySelectorAll('.theme-filter:checked')).map(cb => cb.value);
-    const contentFilterActive = selectedTypes.length > 0 || selectedThemes.length > 0;
+    const minVal = parseInt(dateMinInput.value);
+    const maxVal = parseInt(dateMaxInput.value);
+
+    const inPeriod = (card) => {
+        const t = parseDate(card.date).getTime();
+        return t >= minVal && t <= maxVal;
+    };
+    const activeIds = new Set(activeDeck.map(c => c.id));
+
+    const processPill = (input, cardsOfLabel) => {
+        const span = input.nextElementSibling;
+        if (!span) return;
+        span.classList.remove('related', 'all-selected');
+        if (input.checked) return; // déjà vert
+
+        const inPeriodCards = cardsOfLabel.filter(inPeriod);
+        if (inPeriodCards.length === 0) return;
+
+        const selectedCount = inPeriodCards.filter(c => activeIds.has(c.id)).length;
+        if (selectedCount === 0) return;
+
+        if (selectedCount === inPeriodCards.length) {
+            span.classList.add('all-selected');
+        } else {
+            span.classList.add('related');
+        }
+    };
 
     // Types
     document.querySelectorAll('.type-filter').forEach(input => {
-        const span = input.nextElementSibling;
-        if (!span) return;
-        if (!contentFilterActive || input.checked) {
-            span.classList.remove('related');
-            return;
-        }
-        const has = activeDeck.some(c => getTypeKeyOfCard(c) === input.value);
-        span.classList.toggle('related', has);
+        const cards = allCards.filter(c => getTypeKeyOfCard(c) === input.value);
+        processPill(input, cards);
+    });
+
+    // Langues
+    document.querySelectorAll('.lang-filter').forEach(input => {
+        const cards = allCards.filter(c => getCardLangKeys(c).includes(input.value));
+        processPill(input, cards);
     });
 
     // Thèmes
     document.querySelectorAll('.theme-filter').forEach(input => {
-        const span = input.nextElementSibling;
-        if (!span) return;
-        if (!contentFilterActive || input.checked) {
-            span.classList.remove('related');
-            return;
-        }
-        const has = activeDeck.some(c => c.theme === input.value);
-        span.classList.toggle('related', has);
-    });
-
-    // Langues (cohérent avec le reste : si une carte du deck actif
-    // contient cette langue, la pill s'allume discrètement)
-    document.querySelectorAll('.lang-filter').forEach(input => {
-        const span = input.nextElementSibling;
-        if (!span) return;
-        if (!contentFilterActive || input.checked) {
-            span.classList.remove('related');
-            return;
-        }
-        const has = activeDeck.some(c => getCardLangKeys(c).includes(input.value));
-        span.classList.toggle('related', has);
+        const cards = allCards.filter(c => c.theme === input.value);
+        processPill(input, cards);
     });
 }
-
 // ==========================================
 // DECK ACTIF (selon filtres)
 // Règle : sélection vide = pas de filtre sur cette famille
@@ -415,4 +419,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > related colored v1");
+console.log("session.js > related colored v2");
