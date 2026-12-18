@@ -5,6 +5,9 @@ window.DECK_DATA.push(  {
     "defaultType": "voc-sv",
     "defaultDate": "04/11/2026",
     "cards": [
+// ==========================================
+//         EL
+// ========================================== 
       {
         "front": "Eller", "answer": "Or ;; nt: conjunction ;; tr: él-ler",
         "detect": "eller"
