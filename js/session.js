@@ -92,9 +92,7 @@ function renderFilterPills() {
     });
     langContainer.querySelectorAll('.lang-filter').forEach(cb => {
         cb.addEventListener('change', () => {
-            updateCounters();
-            updateSession();
-            updateRelatedPills();
+            updateActiveDeck();   // recalcule le deck + compteurs + session + pills reliées
         });
     });
     themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
@@ -138,17 +136,18 @@ function updateRelatedPills() {
     });
 }
 // ==========================================
-// DECK ACTIF (selon filtres)
-// Règle : sélection vide = pas de filtre sur cette famille
+// DECK ACTIF 
 // ==========================================
 function updateActiveDeck() {
     const minVal = parseInt(dateMinInput.value);
     const maxVal = parseInt(dateMaxInput.value);
     const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
     const selectedThemes = Array.from(document.querySelectorAll('.theme-filter:checked')).map(cb => cb.value);
+    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
 
     const hasType = selectedTypes.length > 0;
     const hasTheme = selectedThemes.length > 0;
+    const hasLang = selectedLangs.length > 0;
 
     activeDeck = allCards.filter(card => {
         const cardTime = parseDate(card.date).getTime();
@@ -156,10 +155,11 @@ function updateActiveDeck() {
 
         const typeMatch = hasType && selectedTypes.includes(getTypeKeyOfCard(card));
         const themeMatch = hasTheme && card.theme && selectedThemes.includes(card.theme);
+        const langMatch = hasLang && getCardLangKeys(card).some(l => selectedLangs.includes(l));
 
         let contentMatch;
-        if (!hasType && !hasTheme) contentMatch = true;
-        else contentMatch = typeMatch || themeMatch;
+        if (!hasType && !hasTheme && !hasLang) contentMatch = true;
+        else contentMatch = typeMatch || themeMatch || langMatch;
 
         return inRange && contentMatch;
     });
@@ -167,7 +167,7 @@ function updateActiveDeck() {
     buildVocabulary();
     initSession();
     updateToggleVisibility();
-    updateRelatedPills();   // ⬅ NOUVEAU
+    updateRelatedPills();
 }
 
 // ==========================================
@@ -400,4 +400,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > related colored v3");
+console.log("session.js > corrected selection logic");
