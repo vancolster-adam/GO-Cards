@@ -1,19 +1,4 @@
-// data/deck-1.js
-window.DECK_DATA = window.DECK_DATA || [];
-window.DECK_DATA.push(  {
-    "id": "deck-1",
-    "name": "Phrases du quotidien",
-    "defaultDate": "04/11/2026",
-    "cards": [
-      {
-        "id": "1-14", "type": "voc-ar", 
-        "front": "فضولي",
-        "answer": "Curious",
-        "detect": "فضولي",
-        "detect-all": "فضول"
-      }, 
-    ]
-  },
+
   // ==========================================
   // DECK 2
   // ==========================================
