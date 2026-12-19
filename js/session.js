@@ -93,8 +93,23 @@ function renderFilterPills() {
 // ==========================================
 // MET EN ÉVIDENCE LES LABELS NON COCHÉS
 // bleu = au moins une carte du label est dans activeDeck
+// → si aucun filtre de contenu n'est coché : rien d'allumé
 // ==========================================
 function updateRelatedPills() {
+    const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
+    const selectedThemes = Array.from(document.querySelectorAll('.theme-filter:checked')).map(cb => cb.value);
+    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
+
+    const anyContentFilter = selectedTypes.length > 0
+        || selectedThemes.length > 0
+        || selectedLangs.length > 0;
+
+    // Rien de sélectionné → rien d'allumé
+    if (!anyContentFilter) {
+        document.querySelectorAll('.pill span').forEach(span => span.classList.remove('related'));
+        return;
+    }
+
     const activeIds = new Set(activeDeck.map(c => c.id));
 
     const processPill = (input, cardsOfLabel) => {
