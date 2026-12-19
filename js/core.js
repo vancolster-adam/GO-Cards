@@ -40,19 +40,19 @@ function buildFooter() {
 
     footer.innerHTML = `
         <div class="filter-row">
-            <span class="filter-label">Types :</span>
+            <span class="filter-label">Types</span>
             <div id="typeFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         </div>
         <div class="filter-row">
-            <span class="filter-label">Langues :</span>
+            <span class="filter-label">Languages</span>
             <div id="langFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         </div>
         <div class="filter-row">
-            <span class="filter-label">Thèmes :</span>
+            <span class="filter-label">Themes</span>
             <div id="themeFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         </div>
         <div class="filter-row date-row">
-            <span class="filter-label">Période :</span>
+            <span class="filter-label">Dates</span>
             <span id="dateDisplayStart" class="date-display">--/--/----</span>
             <div class="timeline-container">
                 <div class="timeline-years" id="timelineYears"></div>
