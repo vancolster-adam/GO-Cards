@@ -22,7 +22,7 @@ const DATA_FILES = [
 // ==========================================
 //         ES_VOC
 // ==========================================
-    'data/es_def_s.js', 'data/es_def_t.js',
+    'data/es_voc_s.js', 'data/es_voc_t.js',
 // ==========================================
 //         FR_DEF
 // ==========================================
@@ -47,4 +47,4 @@ const DATA_FILES = [
 // ==========================================
     'data/other_france_sauvage.js',
 ];
-console.log("list.js > processing ");
+console.log("list.js > v12 ");
