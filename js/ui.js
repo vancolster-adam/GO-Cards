@@ -202,12 +202,13 @@ function renderCard(card) {
     const singleAnswer = isSingleAnswerType(card.type);
     const languesCibles = getTargetLangs(card, selectedLangs);
 
-    // Badges au recto (langue)
-    if (!card.isReversed && (card.type === 'trad' || singleAnswer)) {
-        const displayLangs = new Set(languesCibles);
+    // Badges au recto (langue) — affichés aussi en mode inversé
+    if (card.type === 'trad' || singleAnswer) {
+        const displaySet = new Set(languesCibles);
         // Ajoute les langues exclues présentes sur la carte (pour pouvoir recliquer)
-        getCardLangKeys(card).forEach(l => { if (excludedLangs.has(l)) displayLangs.add(l); });
-    
+        getCardLangKeys(card).forEach(l => { if (excludedLangs.has(l)) displaySet.add(l); });
+        const displayLangs = [...displaySet].sort();
+
         displayLangs.forEach(langue => {
             const badge = createBadge(langue);
             if (!badge) return;
@@ -373,4 +374,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > renderCard");
+console.log("ui.js > v3");
