@@ -55,14 +55,14 @@
     /* ---- FILTRES ---- */
     .filter-banner {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;   /* 3 colonnes : types | langues | thèmes */
         gap: 6px;
         padding: 8px 6px;
         align-items: start;
     }
 
+    /* Chaque famille = une colonne (titre centré au-dessus, pills empilées) */
     .filter-row {
-        position: relative;          /* ⬅ pour le pseudo-élément blur */
         flex-direction: column;
         align-items: stretch;
         flex-wrap: nowrap;
@@ -71,7 +71,6 @@
         overflow: visible;
     }
 
-    /* 1. Titres centrés */
     .filter-label {
         min-width: auto;
         font-size: 0.62rem;
@@ -80,8 +79,11 @@
         text-align: center;
     }
 
-    /* 2. Colonnes défilantes SANS scrollbar apparente */
-    #typeFilters, #langFilters, #themeFilters {
+    /* Colonnes de pills : empilées verticalement, scroll sans scrollbar,
+       fondu progressif en bas */
+    #typeFilters,
+    #langFilters,
+    #themeFilters {
         flex-direction: column !important;
         flex-wrap: nowrap !important;
         max-height: 96px;
@@ -90,39 +92,28 @@
         -webkit-overflow-scrolling: touch;
         gap: 4px !important;
         min-width: 0;
-        scrollbar-width: none;        /* Firefox */
-        -ms-overflow-style: none;     /* IE/Edge */
+
+        /* Scrollbar masquée */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        /* Fondu du bas (18px) */
+        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent 100%);
     }
+
     #typeFilters::-webkit-scrollbar,
     #langFilters::-webkit-scrollbar,
     #themeFilters::-webkit-scrollbar {
-        display: none;                /* Chrome/Safari */
-    }
-
-    /* 3. Effet blur discret au pied de chaque colonne */
-    .filter-row::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 14px;                 /* pas trop haut : le dernier label reste lisible */
-        pointer-events: none;
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-    }
-    /* Pas de blur sur la ligne date (masquée de toute façon) */
-    .filter-row.date-row::after { display: none; }
-   
-    /* Filtre par date masqué sur mobile */
-    .filter-row.date-row {
         display: none;
     }
-   
+
+    /* Pills : pleine largeur de colonne, texte sur une ligne */
     .pill {
         flex: 0 0 auto;
         width: 100%;
     }
+
     .pill span {
         display: block;
         width: 100%;
@@ -133,6 +124,10 @@
         text-overflow: ellipsis;
     }
 
+    /* Filtre par date masqué sur mobile (emplacement à définir) */
+    .filter-row.date-row {
+        display: none;
+    }
     /* ---- TOOLTIP ---- */
     #global-tooltip {
         max-width: 240px;
