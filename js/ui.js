@@ -472,6 +472,28 @@ function renderCodingReversedBack(card) {
     answersContainer.appendChild(container);
 }
 
+function resetActionButtons() {
+    btnTrue.style.display = 'flex';
+    btnFalse.style.display = 'flex';
+    btnValidate.style.display = 'none';
+    btnRestart.style.display = 'none';
+}
+
+function updateActionButtons() {
+    if (!currentCard || currentCard.type !== 'trad' || currentCard.isReversed) return;
+    const checkboxes = answersContainer.querySelectorAll('input[type="checkbox"]');
+    if (checkboxes.length <= 1) return;
+
+    const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+    if (checkedCount > 0) {
+        btnTrue.style.display = 'none';
+        btnFalse.style.display = 'none';
+        btnValidate.style.display = 'flex';
+    } else {
+        resetActionButtons();
+    }
+}
+
 function flipCard() {
     if (isAnimating) return;
     document.querySelectorAll('.detect-word.active').forEach(el => el.classList.remove('active'));
@@ -479,4 +501,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v8");
+console.log("ui.js > v9");
