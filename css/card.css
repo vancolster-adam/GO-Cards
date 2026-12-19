@@ -242,3 +242,25 @@
 .tooltip-translit { font-size: 0.8rem; color: #94a3b8; margin-left: 5px; }
 .tooltip-def { color: #e2e8f0; margin-top: 4px; }
 .tooltip-note { font-size: 0.8rem; color: #fbbf24; font-style: italic; margin-top: 4px; display: block; }
+
+
+/* =========================================
+   CARTES CODE (type cd-*)
+   ========================================= */
+.question-text.code-front {
+    font-family: 'Consolas', 'Monaco', 'Menlo', 'SF Mono', 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.6px;          /* écarte légèrement les caractères, '' devient lisible */
+    text-align: left;               /* code aligné à gauche */
+    white-space: pre-wrap;          /* préserve les retours à la ligne et les espaces */
+    word-break: break-word;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px 22px;
+    max-width: 90%;
+    max-height: 70%;
+    overflow: auto;
+}
