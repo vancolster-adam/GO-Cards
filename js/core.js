@@ -242,6 +242,7 @@ const NON_LANG_KEYS = [
     'id', 'type', 'date', 'front', 'deckId', 'deckName', 'theme',
     'answer', 'detect', 'detect-all', 'detect-off',
     'isReversed', 'reversedLang', 'originalText', 'originalTrad'
+    'isCodingReversed', 'originalCode'
 ];
 
 // Type d'une carte (ex: "voc-sv" → "voc")
@@ -265,6 +266,16 @@ function getCardLangKeys(card) {
 // ==========================================
 // RÈGLES DE TYPES DE CARTES
 // ==========================================
+
+// Détection "carte coding"
+function isCodingType(type) {
+    return type.startsWith('cd');
+}
+
+// Desktop = PC (le breakpoint mobile CSS est à 768px)
+function isDesktopView() {
+    return window.matchMedia('(min-width: 769px)').matches;
+}
 
 // Types avec une seule réponse cible (une seule langue)
 function isSingleAnswerType(type) {
@@ -317,4 +328,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v7");
+console.log("core.js > v8");
