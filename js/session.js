@@ -2,7 +2,6 @@
 // PILLS DE FILTRES — générées depuis les cartes
 // ==========================================
 
-// Types présents dans les cartes (triés : connus d'abord, inconnus ensuite)
 function getPresentTypes() {
     const set = new Set(allCards.map(card => getTypeKeyOfCard(card)));
     const known = Object.keys(CARD_TYPES).filter(k => set.has(k));
@@ -10,7 +9,6 @@ function getPresentTypes() {
     return [...known, ...unknown];
 }
 
-// Langues présentes dans les cartes
 function getPresentLangs() {
     const set = new Set();
     allCards.forEach(card => getCardLangKeys(card).forEach(l => set.add(l)));
@@ -19,12 +17,10 @@ function getPresentLangs() {
     return [...known, ...unknown];
 }
 
-// Thèmes présents dans les cartes
 function getPresentThemes() {
     return [...new Set(allCards.filter(c => c.theme).map(c => c.theme))].sort();
 }
 
-// Fabrique une pill
 function makePill(className, value, text, checked) {
     const label = document.createElement('label');
     label.className = 'pill';
@@ -40,8 +36,6 @@ function makePill(className, value, text, checked) {
     return label;
 }
 
-// Construit / reconstruit les pills des 3 familles
-// et attache TOUS les listeners au même endroit.
 function renderFilterPills() {
     const typeContainer = document.getElementById('typeFilters');
     const langContainer = document.getElementById('langFilters');
@@ -49,11 +43,12 @@ function renderFilterPills() {
 
     // ---- TYPES ----
     typeContainer.innerHTML = '';
-    getPresentTypes().forEach(type => {
+    const presentTypes = getPresentTypes();
+    presentTypes.forEach((type, index) => {
         const count = allCards.filter(c => getTypeKeyOfCard(c) === type).length;
         const label = CARD_TYPES[type] || type;
         typeContainer.appendChild(
-            makePill('type-filter', type, `${label} (${count})`, type === 'trad')
+            makePill('type-filter', type, `${label} (${count})`, index === 0)
         );
     });
 
@@ -83,26 +78,21 @@ function renderFilterPills() {
         });
     }
 
-    // ---- LISTENERS (attachés une seule fois, ici) ----
+    // ---- LISTENERS — IDENTIQUES pour les 3 familles ----
     typeContainer.querySelectorAll('.type-filter').forEach(cb => {
-        cb.addEventListener('change', () => {
-            updateActiveDeck();
-            updateToggleVisibility();
-        });
+        cb.addEventListener('change', () => updateActiveDeck());
     });
     langContainer.querySelectorAll('.lang-filter').forEach(cb => {
-        cb.addEventListener('change', () => {
-            updateActiveDeck();   // recalcule le deck + compteurs + session + pills reliées
-        });
+        cb.addEventListener('change', () => updateActiveDeck());
     });
     themeContainer.querySelectorAll('.theme-filter').forEach(cb => {
         cb.addEventListener('change', () => updateActiveDeck());
     });
 }
+
 // ==========================================
 // MET EN ÉVIDENCE LES LABELS NON COCHÉS
 // bleu = au moins une carte du label est dans activeDeck
-// (peu importe combien)
 // ==========================================
 function updateRelatedPills() {
     const activeIds = new Set(activeDeck.map(c => c.id));
@@ -110,35 +100,33 @@ function updateRelatedPills() {
     const processPill = (input, cardsOfLabel) => {
         const span = input.nextElementSibling;
         if (!span) return;
-        span.classList.remove('related', 'all-selected');
-        if (input.checked) return; // coché = déjà vert
+        span.classList.remove('related');
+        if (input.checked) return;
         if (cardsOfLabel.some(c => activeIds.has(c.id))) {
             span.classList.add('related');
         }
     };
 
-    // Types
     document.querySelectorAll('.type-filter').forEach(input => {
         const cards = allCards.filter(c => getTypeKeyOfCard(c) === input.value);
         processPill(input, cards);
     });
-
-    // Langues
     document.querySelectorAll('.lang-filter').forEach(input => {
         const cards = allCards.filter(c => getCardLangKeys(c).includes(input.value));
         processPill(input, cards);
     });
-
-    // Thèmes
     document.querySelectorAll('.theme-filter').forEach(input => {
         const cards = allCards.filter(c => c.theme === input.value);
         processPill(input, cards);
     });
 }
+
 // ==========================================
-// DECK ACTIF 
+// CALCUL PUR DU DECK ACTIF (sans toucher à la session)
+// Union additive : types ∪ langues ∪ thèmes
+// + exclusion des cartes dont toutes les langues sont exclues
 // ==========================================
-function updateActiveDeck() {
+function recomputeActiveDeck() {
     const minVal = parseInt(dateMinInput.value);
     const maxVal = parseInt(dateMaxInput.value);
     const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
@@ -151,23 +139,82 @@ function updateActiveDeck() {
 
     activeDeck = allCards.filter(card => {
         const cardTime = parseDate(card.date).getTime();
-        const inRange = cardTime >= minVal && cardTime <= maxVal;
+        if (cardTime < minVal || cardTime > maxVal) return false;
+
+        const cardLangs = getCardLangKeys(card);
+        // Carte dont toutes les langues sont exclues → retirée
+        if (cardLangs.length > 0 && cardLangs.every(l => excludedLangs.has(l))) return false;
+
+        // Aucun filtre de contenu actif → tout passe
+        if (!hasType && !hasTheme && !hasLang) return true;
 
         const typeMatch = hasType && selectedTypes.includes(getTypeKeyOfCard(card));
         const themeMatch = hasTheme && card.theme && selectedThemes.includes(card.theme);
-        const langMatch = hasLang && getCardLangKeys(card).some(l => selectedLangs.includes(l));
+        const langMatch = hasLang && cardLangs.some(l => selectedLangs.includes(l));
 
-        let contentMatch;
-        if (!hasType && !hasTheme && !hasLang) contentMatch = true;
-        else contentMatch = typeMatch || themeMatch || langMatch;
-
-        return inRange && contentMatch;
+        return typeMatch || themeMatch || langMatch;
     });
+}
 
+// ==========================================
+// RECALCUL COMPLET après changement de filtre
+// (réinitialise la session : comportement existant)
+// ==========================================
+function updateActiveDeck() {
+    recomputeActiveDeck();
     buildVocabulary();
     initSession();
     updateToggleVisibility();
     updateRelatedPills();
+}
+
+// ==========================================
+// SYNCHRONISE sessionCards SANS réinitialiser langStatus
+// (utilisé après un clic sur un badge de langue)
+// ==========================================
+function syncSessionCards() {
+    const existingById = new Map(sessionCards.map(c => [c.id, c]));
+    sessionCards = activeDeck.map(card => {
+        const existing = existingById.get(card.id);
+        if (existing) return { ...card, langStatus: existing.langStatus };
+        return { ...card, langStatus: initLangStatus(card) };
+    });
+}
+
+// ==========================================
+// CLIC SUR UN BADGE DE LANGUE
+// → exclut / ré-inclut la langue
+// → ne réinitialise PAS la progression
+// ==========================================
+function onBadgeClick(langue) {
+    if (excludedLangs.has(langue)) excludedLangs.delete(langue);
+    else excludedLangs.add(langue);
+
+    recomputeActiveDeck();
+    syncSessionCards();
+    updateCounters();
+    updateToggleVisibility();
+    updateRelatedPills();
+
+    // Recalcule les dueTime (getTargetLangs tient compte des exclusions)
+    sessionCards.forEach(c => {
+        const langs = getTargetLangs(c);
+        c.overallDueTime = langs.length === 0
+            ? Infinity
+            : Math.min(...langs.map(l => c.langStatus[l].dueTime));
+    });
+
+    // Si la carte courante est encore valide → on la re-rend (badges mis à jour)
+    if (currentCard) {
+        const stillThere = sessionCards.find(c => c.id === currentCard.id);
+        if (stillThere && stillThere.overallDueTime !== Infinity) {
+            currentCard = stillThere;
+            renderCard(currentCard);
+            resetActionButtons();
+            return;
+        }
+    }
+    updateSession();
 }
 
 // ==========================================
@@ -245,7 +292,6 @@ function updateDateDisplay() {
 // ==========================================
 function initSession() {
     let deckToUse = [...activeDeck];
-    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
 
     // Inversion (trad et voc uniquement)
     if (reverseToggle.checked) {
@@ -253,7 +299,6 @@ function initSession() {
         deckToUse.forEach(card => {
             if (isReversibleType(card.type)) {
                 if (card.type.startsWith('voc')) {
-                    // voc-xx inversé
                     const parsedTrad = parseTranslation(card.answer);
                     const langKey = getLangKeyFromType(card.type);
                     const revCard = {
@@ -266,12 +311,9 @@ function initSession() {
                     revCard.answer = card.front;
                     reversedDeck.push(revCard);
                 } else {
-                    // trad inversé : une carte par langue cible
+                    // trad inversé : une carte par langue non exclue
                     const cardLangs = getCardLangKeys(card);
-                    const langues = selectedLangs.length
-                        ? cardLangs.filter(l => selectedLangs.includes(l))
-                        : cardLangs;
-
+                    const langues = cardLangs.filter(l => !excludedLangs.has(l));
                     if (langues.length === 0) reversedDeck.push(card);
                     else {
                         langues.forEach(lang => {
@@ -312,9 +354,8 @@ function initSession() {
 
 function updateCounters() {
     let enCours = 0, connus = 0;
-    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
     sessionCards.forEach(card => {
-        if (isCardMastered(card, selectedLangs)) connus++;
+        if (isCardMastered(card)) connus++;
         else enCours++;
     });
     countEnCours.textContent = enCours;
@@ -323,10 +364,9 @@ function updateCounters() {
 
 function updateSession() {
     const now = Date.now();
-    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
 
     sessionCards.forEach(c => {
-        const langs = getTargetLangs(c, selectedLangs);
+        const langs = getTargetLangs(c);
         if (langs.length === 0) c.overallDueTime = Infinity;
         else c.overallDueTime = Math.min(...langs.map(lang => c.langStatus[lang].dueTime));
     });
@@ -372,8 +412,7 @@ function updateSession() {
 
 function handleAnswer(action) {
     if (!currentCard || isAnimating) return;
-    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
-    const languesCibles = getTargetLangs(currentCard, selectedLangs);
+    const languesCibles = getTargetLangs(currentCard);
     const rows = answersContainer.querySelectorAll('.answer-row');
 
     languesCibles.forEach((lang, index) => {
@@ -400,4 +439,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > corrected selection logic");
+console.log("session.js > additive filters + badge exclusion");
