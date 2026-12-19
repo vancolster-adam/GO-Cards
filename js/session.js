@@ -103,37 +103,18 @@ function renderFilterPills() {
 }
 // ==========================================
 // MET EN ÉVIDENCE LES LABELS NON COCHÉS
-// selon la proportion de leurs cartes (dans la période)
-// qui sont dans activeDeck :
-//   - toutes         → vert (all-selected)
-//   - une partie     → discret (related)
-//   - aucune         → normal
+// bleu = au moins une carte du label est dans activeDeck
+// (peu importe combien)
 // ==========================================
 function updateRelatedPills() {
-    const minVal = parseInt(dateMinInput.value);
-    const maxVal = parseInt(dateMaxInput.value);
-
-    const inPeriod = (card) => {
-        const t = parseDate(card.date).getTime();
-        return t >= minVal && t <= maxVal;
-    };
     const activeIds = new Set(activeDeck.map(c => c.id));
 
     const processPill = (input, cardsOfLabel) => {
         const span = input.nextElementSibling;
         if (!span) return;
         span.classList.remove('related', 'all-selected');
-        if (input.checked) return; // déjà vert
-
-        const inPeriodCards = cardsOfLabel.filter(inPeriod);
-        if (inPeriodCards.length === 0) return;
-
-        const selectedCount = inPeriodCards.filter(c => activeIds.has(c.id)).length;
-        if (selectedCount === 0) return;
-
-        if (selectedCount === inPeriodCards.length) {
-            span.classList.add('all-selected');
-        } else {
+        if (input.checked) return; // coché = déjà vert
+        if (cardsOfLabel.some(c => activeIds.has(c.id))) {
             span.classList.add('related');
         }
     };
