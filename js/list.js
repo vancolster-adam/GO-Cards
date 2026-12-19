@@ -46,4 +46,4 @@ const DATA_FILES = [
 // ==========================================
     'data/other_france_sauvage.js',
 ];
-console.log("list.js > it-voc introduction ");
+console.log("list.js > processing ");
