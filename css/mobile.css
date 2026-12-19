@@ -135,3 +135,9 @@
         padding: 8px 10px;
     }
 }
+
+    .question-text.code-front {
+        font-size: 1.05rem;
+        padding: 10px 14px;
+        letter-spacing: 0.4px;
+    }
