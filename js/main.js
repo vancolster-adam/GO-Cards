@@ -28,11 +28,17 @@ btnTrue.onclick = () => handleAnswer('all_true');
 btnFalse.onclick = () => {
     if (!currentCard || isAnimating) return;
 
-    // Bouton rouge sans avoir retourné la carte → on retourne et on passe en mode "bleu"
+    // Carte non retournée → révéler la réponse et afficher le bouton bleu
     if (!cardInner.classList.contains('is-flipped') && btnFalse.style.display !== 'none') {
-        pendingFalseReveal = true;
-        flipCard();
-
+        if (currentCard.isCodingReversed) {
+            // Coding inversé : pas de saisie, on montre directement le code attendu
+            codingRevealAnswer = true;
+            renderCard(currentCard);              // re-render le verso avec la réponse
+            cardInner.classList.add('is-flipped'); // puis on retourne
+        } else {
+            pendingFalseReveal = true;
+            flipCard();
+        }
         btnTrue.style.display = 'none';
         btnFalse.style.display = 'none';
         btnValidate.style.display = 'flex';
@@ -43,8 +49,9 @@ btnFalse.onclick = () => {
 };
 
 btnValidate.onclick = () => {
-    if (pendingFalseReveal) {
+    if (pendingFalseReveal || codingRevealAnswer) {
         pendingFalseReveal = false;
+        codingRevealAnswer = false;
         handleAnswer('all_false');
         return;
     }
@@ -90,4 +97,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v3");
+console.log("main.js > v4");
