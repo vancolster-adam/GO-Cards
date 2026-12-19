@@ -199,6 +199,11 @@ function decodeHtmlEntities(str) {
     return temp.value;
 }
 
+// Normalise pour comparaison tolérante aux espaces
+function normalizeCode(str) {
+    return decodeHtmlEntities(str).trim().replace(/\s+/g, ' ');
+}
+
 // ==========================================
 // RENDU DE LA CARTE
 // ==========================================
@@ -386,4 +391,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v5");
+console.log("ui.js > v6");
