@@ -8,10 +8,10 @@ window.DECK_DATA.push(  {
 // ==========================================
 //         SO
 // ========================================== 
-    {
-        "front": "Sognare",
-        "answer": "To dream", "detect": "sogna, sognare, sognato", "detect-off": "sogn"
-    }, 
+        {
+            "front": "Sognare",
+            "answer": "To dream", "detect": "sogna, sognare, sognato", "detect-off": "sogn"
+        }, 
 // ==========================================
 //         SP
 // ========================================== 
