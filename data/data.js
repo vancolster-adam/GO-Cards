@@ -7,26 +7,6 @@ window.DECK_DATA.push(  {
     "cards": [
  
       {
-        "id": "1-2", "type": "voc-it", 
-        "front": "Sognare",
-        "answer": "To dream",
-        "detect": "sogna, sognare, sognato",
-        "detect-off": "sogn"
-      },
-      {
-        "id": "1-3", "type": "voc-it", 
-        "front": "Fare",
-        "answer": "To do / To make",
-        "detect": "fare, fatto",
-        "detect-off": "fa"
-      },
-      {
-        "id": "1-4", "type": "voc-it", 
-        "front": "Spiaggia",
-        "answer": "Beach",
-        "detect-all": "spiagg"
-      },
-      {
         "id": "1-5", "type": "voc-es", 
         "front": "Soñar",
         "answer": "To dream",
