@@ -54,35 +54,40 @@
 
     /* ---- FILTRES ---- */
     .filter-banner {
-        padding: 8px 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;   /* 3 colonnes */
         gap: 6px;
+        padding: 8px 6px;
+        align-items: start;
     }
 
-    /* Chaque famille = un bloc (label au-dessus, colonne de pills en dessous) */
+    /* Chaque famille = une colonne : titre au-dessus, pills empilées en dessous */
     .filter-row {
         flex-direction: column;
         align-items: stretch;
         flex-wrap: nowrap;
         gap: 3px;
+        min-width: 0;          /* empêche la colonne de déborder du grid */
         overflow: visible;
     }
 
     .filter-label {
         min-width: auto;
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         padding: 0;
         position: static;
     }
 
-    /* Pills en COLONNE, défilement vertical, hauteur limitée (~3 items visibles) */
+    /* Pills en colonne, défilement vertical dans chaque colonne */
     #typeFilters, #langFilters, #themeFilters {
         flex-direction: column !important;
         flex-wrap: nowrap !important;
-        max-height: 78px;
+        max-height: 96px;       /* ~4 pills visibles */
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
         gap: 4px !important;
+        min-width: 0;
     }
     #typeFilters::-webkit-scrollbar,
     #langFilters::-webkit-scrollbar,
@@ -98,8 +103,8 @@
     .pill span {
         display: block;
         width: 100%;
-        padding: 4px 8px;
-        font-size: 0.72rem;
+        padding: 4px 6px;
+        font-size: 0.68rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -109,6 +114,7 @@
     .filter-row.date-row {
         display: none;
     }
+   
 
     /* ---- TOOLTIP ---- */
     #global-tooltip {
