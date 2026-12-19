@@ -291,19 +291,19 @@ function initLangStatus(card) {
     return langStatus;
 }
 
-// Langues cibles d'une carte : toutes les langues non exclues
-// non maîtrisées (peu importe la sélection des pills langues en footer).
-function getTargetLangs(card, selectedLangs) {   // selectedLangs conservé pour compat mais ignoré
+function getTargetLangs(card, selectedLangs) {   // selectedLangs ignoré
     if (isSingleAnswerType(card.type)) {
         const langKey = getLangKeyFromType(card.type);
         if (excludedLangs.has(langKey)) return [];
         return (card.langStatus[langKey] && card.langStatus[langKey].stage < 3) ? [langKey] : [];
     }
-    return Object.keys(card.langStatus).filter(lang =>
-        !excludedLangs.has(lang)
-        && card.langStatus[lang]
-        && card.langStatus[lang].stage < 3
-    );
+    return Object.keys(card.langStatus)
+        .filter(lang =>
+            !excludedLangs.has(lang)
+            && card.langStatus[lang]
+            && card.langStatus[lang].stage < 3
+        )
+        .sort();
 }
 
 // Vrai si la carte est maîtrisée pour la sélection courante
@@ -311,4 +311,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > additive filters + badge exclusion");
+console.log("core.js > v6");
