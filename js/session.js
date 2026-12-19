@@ -169,12 +169,63 @@ function updateActiveDeck() {
 }
 
 // ==========================================
+// CONSTRUCTION DU DECK AVEC INVERSION
+// Utilisée par initSession() ET syncSessionCards()
+// pour préserver l'inversion lors des clics de badge.
+// ==========================================
+function buildDeckWithReversal(deck) {
+    if (!reverseToggle.checked) return [...deck];
+
+    const reversedDeck = [];
+    deck.forEach(card => {
+        if (isReversibleType(card.type)) {
+            if (card.type.startsWith('voc')) {
+                const parsedTrad = parseTranslation(card.answer);
+                const langKey = getLangKeyFromType(card.type);
+                const revCard = {
+                    id: card.id + "-rev", type: card.type, date: card.date,
+                    front: parsedTrad.text, isReversed: true, reversedLang: langKey,
+                    originalText: card.front, originalTrad: parsedTrad,
+                    deckId: card.deckId, deckName: card.deckName,
+                    theme: card.theme
+                };
+                revCard.answer = card.front;
+                reversedDeck.push(revCard);
+            } else {
+                // trad inversé : une carte par langue non exclue
+                const cardLangs = getCardLangKeys(card);
+                const langues = cardLangs.filter(l => !excludedLangs.has(l));
+                if (langues.length === 0) reversedDeck.push(card);
+                else {
+                    langues.forEach(lang => {
+                        const parsedTrad = parseTranslation(card[lang]);
+                        const revCard = {
+                            id: card.id + "-rev-" + lang, type: card.type, date: card.date,
+                            front: parsedTrad.text, isReversed: true, reversedLang: lang,
+                            originalText: card.front, originalTrad: parsedTrad,
+                            deckId: card.deckId, deckName: card.deckName,
+                            theme: card.theme
+                        };
+                        revCard[lang] = card.front;
+                        reversedDeck.push(revCard);
+                    });
+                }
+            }
+        } else {
+            reversedDeck.push(card);
+        }
+    });
+    return reversedDeck;
+}
+
+// ==========================================
 // SYNCHRONISE sessionCards SANS réinitialiser langStatus
 // (utilisé après un clic sur un badge de langue)
 // ==========================================
 function syncSessionCards() {
+    const deckToUse = buildDeckWithReversal(activeDeck);
     const existingById = new Map(sessionCards.map(c => [c.id, c]));
-    sessionCards = activeDeck.map(card => {
+    sessionCards = deckToUse.map(card => {
         const existing = existingById.get(card.id);
         if (existing) return { ...card, langStatus: existing.langStatus };
         return { ...card, langStatus: initLangStatus(card) };
@@ -185,6 +236,7 @@ function syncSessionCards() {
 // CLIC SUR UN BADGE DE LANGUE
 // → exclut / ré-inclut la langue
 // → ne réinitialise PAS la progression
+// → préserve l'inversion si le toggle est actif
 // ==========================================
 function onBadgeClick(langue) {
     if (excludedLangs.has(langue)) excludedLangs.delete(langue);
@@ -291,51 +343,7 @@ function updateDateDisplay() {
 // SESSION
 // ==========================================
 function initSession() {
-    let deckToUse = [...activeDeck];
-
-    // Inversion (trad et voc uniquement)
-    if (reverseToggle.checked) {
-        const reversedDeck = [];
-        deckToUse.forEach(card => {
-            if (isReversibleType(card.type)) {
-                if (card.type.startsWith('voc')) {
-                    const parsedTrad = parseTranslation(card.answer);
-                    const langKey = getLangKeyFromType(card.type);
-                    const revCard = {
-                        id: card.id + "-rev", type: card.type, date: card.date,
-                        front: parsedTrad.text, isReversed: true, reversedLang: langKey,
-                        originalText: card.front, originalTrad: parsedTrad,
-                        deckId: card.deckId, deckName: card.deckName,
-                        theme: card.theme
-                    };
-                    revCard.answer = card.front;
-                    reversedDeck.push(revCard);
-                } else {
-                    // trad inversé : une carte par langue non exclue
-                    const cardLangs = getCardLangKeys(card);
-                    const langues = cardLangs.filter(l => !excludedLangs.has(l));
-                    if (langues.length === 0) reversedDeck.push(card);
-                    else {
-                        langues.forEach(lang => {
-                            const parsedTrad = parseTranslation(card[lang]);
-                            const revCard = {
-                                id: card.id + "-rev-" + lang, type: card.type, date: card.date,
-                                front: parsedTrad.text, isReversed: true, reversedLang: lang,
-                                originalText: card.front, originalTrad: parsedTrad,
-                                deckId: card.deckId, deckName: card.deckName,
-                                theme: card.theme
-                            };
-                            revCard[lang] = card.front;
-                            reversedDeck.push(revCard);
-                        });
-                    }
-                }
-            } else {
-                reversedDeck.push(card);
-            }
-        });
-        deckToUse = reversedDeck;
-    }
+    let deckToUse = buildDeckWithReversal(activeDeck);
 
     // Mélange
     for (let i = deckToUse.length - 1; i > 0; i--) {
@@ -439,4 +447,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > additive filters + badge exclusion");
+console.log("session.js > additive filters + badge exclusion + reversal preserved");
