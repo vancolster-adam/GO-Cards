@@ -2,7 +2,7 @@ window.DECK_DATA = window.DECK_DATA || [];
 window.DECK_DATA.push(  {
     "id": "sv_gr_1",
     "name": "Svensk grammatik: Kortlek 1",
-    "defaultType": "voc-sv",
+    "defaultType": "gr-sv",
     "defaultDate": "05/11/2026",
     "cards": [
         {
