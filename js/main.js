@@ -34,6 +34,7 @@ reverseToggle.addEventListener('change', () => initSession());
 // CLAVIER
 // ==========================================
 document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'TEXTAREA') return;   // ⬅ AJOUT (avant le preventDefault !)
     if ([' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
         e.preventDefault();
     }
@@ -64,4 +65,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > Labels auto-generated");
+console.log("main.js > v2");
