@@ -215,6 +215,7 @@ function renderCard(card) {
     frontText.style.color = isCodeCard ? '#e2e8f0' : '#ffffff';
     frontFlags.innerHTML = '';
     answersContainer.innerHTML = '';
+    pendingFalseReveal = false;
 
     const singleAnswer = isSingleAnswerType(card.type);
     const languesCibles = getTargetLangs(card);
@@ -476,4 +477,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v6");
+console.log("ui.js > v7");
