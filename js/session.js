@@ -462,4 +462,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > additive filters + badge exclusion + reversal preserved");
+console.log("session.js > v12");
