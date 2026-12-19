@@ -48,7 +48,12 @@
     .theme-badge { font-size: 0.62rem; padding: 1px 7px; }
 
     /* ---- BOUTONS ---- */
-    .action-buttons { gap: 14px; margin-bottom: 12px; }
+   .action-buttons {
+        width: 268px;    /* 3 × 80px + 2 × 14px */
+        height: 40px;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
     .btn { width: 80px; height: 40px; font-size: 1.2rem; }
     .btn-validate, .btn-restart { font-size: 1.5rem; }
 
