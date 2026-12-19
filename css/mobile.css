@@ -55,46 +55,64 @@
     /* ---- FILTRES ---- */
     .filter-banner {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;   /* 3 colonnes */
+        grid-template-columns: 1fr 1fr 1fr;
         gap: 6px;
         padding: 8px 6px;
         align-items: start;
     }
 
-    /* Chaque famille = une colonne : titre au-dessus, pills empilées en dessous */
     .filter-row {
+        position: relative;          /* ⬅ pour le pseudo-élément blur */
         flex-direction: column;
         align-items: stretch;
         flex-wrap: nowrap;
         gap: 3px;
-        min-width: 0;          /* empêche la colonne de déborder du grid */
+        min-width: 0;
         overflow: visible;
     }
 
+    /* 1. Titres centrés */
     .filter-label {
         min-width: auto;
         font-size: 0.62rem;
         padding: 0;
         position: static;
+        text-align: center;
     }
 
-    /* Pills en colonne, défilement vertical dans chaque colonne */
+    /* 2. Colonnes défilantes SANS scrollbar apparente */
     #typeFilters, #langFilters, #themeFilters {
         flex-direction: column !important;
         flex-wrap: nowrap !important;
-        max-height: 96px;       /* ~4 pills visibles */
+        max-height: 96px;
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
         gap: 4px !important;
         min-width: 0;
+        scrollbar-width: none;        /* Firefox */
+        -ms-overflow-style: none;     /* IE/Edge */
     }
     #typeFilters::-webkit-scrollbar,
     #langFilters::-webkit-scrollbar,
-    #themeFilters::-webkit-scrollbar { width: 4px; }
-    #typeFilters::-webkit-scrollbar-thumb,
-    #langFilters::-webkit-scrollbar-thumb,
-    #themeFilters::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+    #themeFilters::-webkit-scrollbar {
+        display: none;                /* Chrome/Safari */
+    }
+
+    /* 3. Effet blur discret au pied de chaque colonne */
+    .filter-row::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 14px;                 /* pas trop haut : le dernier label reste lisible */
+        pointer-events: none;
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+    }
+    /* Pas de blur sur la ligne date (masquée de toute façon) */
+    .filter-row.date-row::after { display: none; }
 
     .pill {
         flex: 0 0 auto;
@@ -109,12 +127,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
     }
-
-    /* Filtre par date masqué sur mobile */
-    .filter-row.date-row {
-        display: none;
-    }
-   
 
     /* ---- TOOLTIP ---- */
     #global-tooltip {
