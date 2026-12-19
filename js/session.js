@@ -424,6 +424,7 @@ function updateSession() {
 
     if (cardsToReview.length === 0) {
         currentCard = null;
+        codingRevealAnswer = false;        // ⬅ AJOUT
         frontText.classList.remove('code-front');
         frontText.textContent = "🎉 Terminé pour cette sélection !";
         frontText.style.color = "#94a3b8";
@@ -441,6 +442,7 @@ function updateSession() {
     const nextCard = cardsToReview[0];
     if (nextCard.overallDueTime > now) nextCard.overallDueTime = now;
     currentCard = nextCard;
+    codingRevealAnswer = false;
 
     if (cardInner.classList.contains('is-flipped')) {
         isAnimating = true;
@@ -489,4 +491,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v14");
+console.log("session.js > v15");
