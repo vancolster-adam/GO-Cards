@@ -187,6 +187,13 @@ function updateActiveDeck() {
 // CONSTRUCTION DU DECK AVEC INVERSION
 // Utilisée par initSession() ET syncSessionCards()
 // pour préserver l'inversion lors des clics de badge.
+//
+// Types inversables :
+//   - trad         : une carte inversée par langue non exclue
+//   - voc-xx       : inversion simple (recto ↔ verso)
+//   - cd-xx (PC)   : inversion "saisie de code" (front = explication,
+//                    originalCode = code à retrouver)
+// Sur mobile, cd-xx n'est PAS inversé.
 // ==========================================
 function buildDeckWithReversal(deck) {
     if (!reverseToggle.checked) return [...deck];
@@ -226,6 +233,24 @@ function buildDeckWithReversal(deck) {
                     });
                 }
             }
+        } else if (isCodingType(card.type) && isDesktopView()) {
+            // cd-xx inversé (PC uniquement) :
+            // recto = explication, verso = champ de saisie
+            // pour retrouver le code original (card.front)
+            const parsedAns = parseTranslation(card.answer);
+            const revCard = {
+                id: card.id + "-rev",
+                type: card.type,
+                date: card.date,
+                front: parsedAns.text,
+                isReversed: true,
+                isCodingReversed: true,
+                originalCode: card.front,
+                deckId: card.deckId,
+                deckName: card.deckName,
+                theme: card.theme
+            };
+            reversedDeck.push(revCard);
         } else {
             reversedDeck.push(card);
         }
@@ -288,8 +313,9 @@ function onBadgeClick(langue) {
 // VISIBILITÉ DU TOGGLE "INVERSER"
 // ==========================================
 function updateToggleVisibility() {
-    toggleContainer.style.display =
-        activeDeck.some(c => isReversibleType(c.type)) ? 'flex' : 'none';
+    const hasNormalReversible = activeDeck.some(c => isReversibleType(c.type));
+    const hasCoding = isDesktopView() && activeDeck.some(c => isCodingType(c.type));
+    toggleContainer.style.display = (hasNormalReversible || hasCoding) ? 'flex' : 'none';
 }
 
 // ==========================================
@@ -463,4 +489,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v13");
+console.log("session.js > v14");
