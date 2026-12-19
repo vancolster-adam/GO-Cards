@@ -15,6 +15,11 @@ const DATA_FILES = [
 // ==========================================
     'data/fr_def_b.js', 'data/fr_def_c.js',
 // ==========================================
+//         IT_VOC
+// ==========================================
+    'data/it_voc_f.js', 
+    'data/it_voc_s.js',   
+// ==========================================
 //         SV_VOC
 // ==========================================
     'data/sv_voc_d.js', 'data/sv_voc_e.js', 'data/sv_voc_f.js', 'data/sv_voc_g.js', 
@@ -26,4 +31,4 @@ const DATA_FILES = [
     'data/france_sauvage.js',
     'data/xyz.js',
 ];
-console.log("list.js > corrected data ");
+console.log("list.js > it-voc introduction ");
