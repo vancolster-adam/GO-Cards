@@ -11,6 +11,13 @@ window.DECK_DATA.push(  {
     {
         "front": "Sognare",
         "answer": "To dream", "detect": "sogna, sognare, sognato", "detect-off": "sogn"
-    },  
+    }, 
+// ==========================================
+//         SP
+// ========================================== 
+        { 
+            "front": "Spiaggia","answer": "Beach",
+            "detect-all": "spiagg"
+        },
     ]
 });
