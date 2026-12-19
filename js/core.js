@@ -15,6 +15,8 @@ const LANGUAGES = {
     'ar': 'العربية', 'pt': 'Português', 'ru': 'Русский', 'el': 'Ελληνικά'
 };
 
+const excludedLangs = new Set();
+
 // (DATA_FILES est défini dans list.js, chargé avant core.js)
 
 // ==========================================
@@ -289,16 +291,18 @@ function initLangStatus(card) {
     return langStatus;
 }
 
-// Langues cibles non maîtrisées pour une carte.
-// Règle : si selectedLangs est vide → pas de filtre (toutes les langues passent).
-function getTargetLangs(card, selectedLangs) {
+// Langues cibles d'une carte : toutes les langues non exclues
+// non maîtrisées (peu importe la sélection des pills langues en footer).
+function getTargetLangs(card, selectedLangs) {   // selectedLangs conservé pour compat mais ignoré
     if (isSingleAnswerType(card.type)) {
         const langKey = getLangKeyFromType(card.type);
+        if (excludedLangs.has(langKey)) return [];
         return (card.langStatus[langKey] && card.langStatus[langKey].stage < 3) ? [langKey] : [];
     }
-    const effective = selectedLangs.length ? selectedLangs : Object.keys(card.langStatus);
-    return effective.filter(lang =>
-        card.langStatus[lang] && card.langStatus[lang].stage < 3
+    return Object.keys(card.langStatus).filter(lang =>
+        !excludedLangs.has(lang)
+        && card.langStatus[lang]
+        && card.langStatus[lang].stage < 3
     );
 }
 
@@ -307,4 +311,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > id auto-generate + defaultType");
+console.log("core.js > additive filters + badge exclusion");
