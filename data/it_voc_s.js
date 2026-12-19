@@ -5,9 +5,12 @@ window.DECK_DATA.push(  {
     "defaultType": "voc-it",
     "defaultDate": "04/11/2026",
     "cards": [
-      {
+// ==========================================
+//         SO
+// ========================================== 
+    {
         "front": "Sognare",
         "answer": "To dream", "detect": "sogna, sognare, sognato", "detect-off": "sogn"
-      },  
+    },  
     ]
 });
