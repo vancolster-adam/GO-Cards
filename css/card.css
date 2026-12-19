@@ -264,3 +264,86 @@
     max-height: 70%;
     overflow: auto;
 }
+
+
+/* =========================================
+   CODING INVERSÉ (saisie de code au verso)
+   ========================================= */
+.coding-reverse {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.coding-reverse-label {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.coding-reverse-input {
+    width: 100%;
+    min-height: 80px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: 'Consolas', 'Monaco', 'Menlo', 'SF Mono', 'Courier New', monospace;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+}
+.coding-reverse-input:focus { border-color: #3b82f6; }
+
+.coding-reverse-validate {
+    align-self: flex-end;
+    padding: 8px 22px;
+    border-radius: 20px;
+    border: 2px solid #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.coding-reverse-validate:hover { background: rgba(59, 130, 246, 0.2); }
+
+.coding-reverse-result { display: none; }
+.coding-reverse-result.is-visible { display: block; }
+
+.coding-correct {
+    color: #10b981;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.coding-wrong {
+    color: #ef4444;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.coding-correct-answer {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.coding-code-block {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'Consolas', 'Monaco', 'Menlo', 'SF Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+}
