@@ -44,6 +44,16 @@
 }
 .btn-validate:hover { background-color: rgba(59, 130, 246, 0.2); }
 
+.flag-badge {
+    cursor: pointer;
+}
+
+.flag-badge.excluded {
+    background-color: #64748b !important;
+    color: #e2e8f0;
+    opacity: 0.65;
+}
+
 .btn-restart {
     background-color: rgba(59, 130, 246, 0.1);
     color: #3b82f6;
