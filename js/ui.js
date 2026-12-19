@@ -190,10 +190,20 @@ function createThemeBadge(theme) {
 }
 
 // ==========================================
+// DÉCODAGE DES ENTITÉS HTML (pour textContent)
+// ==========================================
+function decodeHtmlEntities(str) {
+    if (typeof str !== 'string' || !str.includes('&')) return str;
+    const temp = document.createElement('textarea');
+    temp.innerHTML = str;
+    return temp.value;
+}
+
+// ==========================================
 // RENDU DE LA CARTE
 // ==========================================
 function renderCard(card) {
-    frontText.textContent = card.front;
+    frontText.textContent = decodeHtmlEntities(card.front);
     frontText.style.color = "#ffffff";
     frontFlags.innerHTML = '';
     answersContainer.innerHTML = '';
@@ -276,7 +286,7 @@ function renderCard(card) {
             if (card.originalTrad.note) {
                 const ns = document.createElement('span');
                 ns.className = 'answer-note';
-                ns.textContent = `Note: ${card.originalTrad.note}`;
+                ns.innerHTML = `Note: ${card.originalTrad.note}`;
                 textDiv.appendChild(ns);
             }
             ans2.appendChild(textDiv);
@@ -320,7 +330,7 @@ function renderCard(card) {
             if (parsed.note) {
                 const ns = document.createElement('span');
                 ns.className = 'answer-note';
-                ns.textContent = `Note: ${parsed.note}`;
+                ns.innerHTML = `Note: ${parsed.note}`;
                 textDiv.appendChild(ns);
             }
 
@@ -374,4 +384,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v3");
+console.log("ui.js > v4");
