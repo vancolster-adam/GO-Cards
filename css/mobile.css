@@ -1,0 +1,137 @@
+/* =========================================
+   MOBILE (<= 768px)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* Fix hauteur sur navigateurs mobiles (barre d'URL) */
+    body {
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        gap: 8px;
+        align-items: center;
+    }
+    .counter .count {
+        font-size: 0.75rem;
+        padding: 1px 8px;
+    }
+    .toggle-container {
+        font-size: 0.78rem;
+        gap: 6px;
+    }
+    .toggle-switch { width: 42px; height: 22px; }
+    .slider:before { height: 16px; width: 16px; left: 3px; bottom: 3px; }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* ---- ZONE CARTE ---- */
+    .main-content {
+        gap: 12px;
+        padding: 0 10px;
+    }
+    .card-container {
+        height: 54vh;
+        min-height: 240px;
+        max-width: 100%;
+    }
+    .card-face {
+        padding: 16px 12px;
+        border-radius: 14px;
+    }
+
+    /* Écriture plus petite, surtout pour la carte */
+    .question-text {
+        font-size: 1.4rem;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+    .answers-container {
+        max-width: 100%;
+        gap: 8px;
+    }
+    .answer-row {
+        padding: 9px 11px;
+        gap: 9px;
+        border-radius: 10px;
+    }
+    .answer-text {
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+    .answer-translit { font-size: 0.8rem; }
+    .answer-note { font-size: 0.72rem; }
+    .answer-row input[type="checkbox"] { width: 18px; height: 18px; }
+
+    .flags-container { bottom: 12px; gap: 6px; }
+    .flag-badge { width: 28px; height: 21px; font-size: 0.62rem; border-radius: 4px; }
+    .theme-badge { font-size: 0.62rem; padding: 1px 7px; }
+
+    /* ---- BOUTONS ---- */
+    .action-buttons {
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+    .btn {
+        width: 80px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    .btn-validate, .btn-restart { font-size: 1.5rem; }
+
+    /* ---- FILTRES ---- */
+    .filter-banner {
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    .filter-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+        padding-bottom: 2px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    /* Le label reste visible pendant le défilement */
+    .filter-label {
+        flex: 0 0 auto;
+        min-width: auto;
+        font-size: 0.65rem;
+        padding-right: 6px;
+        position: sticky;
+        left: 0;
+        background: #0f172a;
+        z-index: 1;
+    }
+
+    /* Conteneurs de pills : surchargent les styles inline de buildFooter() */
+    #typeFilters, #langFilters, #themeFilters {
+        flex-wrap: nowrap !important;
+        flex: 0 0 auto;
+        gap: 6px !important;
+    }
+    .pill { flex: 0 0 auto; }
+    .pill span {
+        padding: 3px 8px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+
+    /* Filtre par date masqué sur mobile (emplacement à définir plus tard) */
+    .filter-row.date-row {
+        display: none;
+    }
+
+    /* ---- TOOLTIP ---- */
+    #global-tooltip {
+        max-width: 240px;
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+}
