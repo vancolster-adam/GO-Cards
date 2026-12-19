@@ -24,8 +24,33 @@ async function initApp() {
 // BOUTONS
 // ==========================================
 btnTrue.onclick = () => handleAnswer('all_true');
-btnFalse.onclick = () => handleAnswer('all_false');
-btnValidate.onclick = () => handleAnswer('mixed');
+
+btnFalse.onclick = () => {
+    if (!currentCard || isAnimating) return;
+
+    // Bouton rouge sans avoir retourné la carte → on retourne et on passe en mode "bleu"
+    if (!cardInner.classList.contains('is-flipped') && btnFalse.style.display !== 'none') {
+        pendingFalseReveal = true;
+        flipCard();
+
+        btnTrue.style.display = 'none';
+        btnFalse.style.display = 'none';
+        btnValidate.style.display = 'flex';
+        return;
+    }
+
+    handleAnswer('all_false');
+};
+
+btnValidate.onclick = () => {
+    if (pendingFalseReveal) {
+        pendingFalseReveal = false;
+        handleAnswer('all_false');
+        return;
+    }
+    handleAnswer('mixed');
+};
+
 btnRestart.onclick = () => initSession();
 
 reverseToggle.addEventListener('change', () => initSession());
