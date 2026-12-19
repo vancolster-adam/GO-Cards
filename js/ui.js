@@ -204,7 +204,9 @@ function decodeHtmlEntities(str) {
 // ==========================================
 function renderCard(card) {
     frontText.textContent = decodeHtmlEntities(card.front);
-    frontText.style.color = "#ffffff";
+    const isCodeCard = card.type.startsWith('cd');
+    frontText.classList.toggle('code-front', isCodeCard);
+    frontText.style.color = isCodeCard ? '#e2e8f0' : '#ffffff';
     frontFlags.innerHTML = '';
     answersContainer.innerHTML = '';
 
@@ -384,4 +386,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v4");
+console.log("ui.js > v5");
