@@ -177,14 +177,10 @@ function processDeckData() {
 
         if (deck.cards && Array.isArray(deck.cards)) {
             deck.cards.forEach((card, cardIndex) => {
-                const type = card.type || deckType;
-                if (!type) {
-                    console.warn(`Carte sans type (deck "${deck.name}", index ${cardIndex})`, card);
-                }
                 allCards.push({
                     ...card,
                     id: generateCardId(deckId, cardIndex),
-                    type: type || '',                        // ⬅ hérite de defaultType
+                    type: card.type || deckType,   // direct ou défaut du deck
                     date: card.date || deckDate,
                     theme: card.theme || deckTheme,
                     deckId,
