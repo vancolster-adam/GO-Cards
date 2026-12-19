@@ -386,6 +386,29 @@ function renderCodingReversedBack(card) {
         answersContainer.appendChild(themeHeader);
     }
 
+    // === RÉVÉLATION DIRECTE : clic ✕ sans avoir retourné la carte ===
+    // L'utilisateur a indiqué ne pas savoir : on n'affiche pas le champ de saisie,
+    // on lui montre directement le code attendu.
+    if (codingRevealAnswer) {
+        const container = document.createElement('div');
+        container.className = 'coding-reverse';
+
+        const lab = document.createElement('div');
+        lab.className = 'coding-correct-answer';
+        lab.textContent = 'Correct answer:';
+
+        const pre = document.createElement('pre');
+        pre.className = 'coding-code-block';
+        pre.textContent = decodeHtmlEntities(card.originalCode);
+
+        container.appendChild(lab);
+        container.appendChild(pre);
+        container.addEventListener('click', (e) => e.stopPropagation());
+        answersContainer.appendChild(container);
+        return;
+    }
+
+    // === CAS NORMAL : champ de saisie + bouton Check ===
     const container = document.createElement('div');
     container.className = 'coding-reverse';
 
@@ -447,28 +470,6 @@ function renderCodingReversedBack(card) {
     container.addEventListener('click', (e) => e.stopPropagation());
 
     answersContainer.appendChild(container);
-}
-
-function resetActionButtons() {
-    btnTrue.style.display = 'flex';
-    btnFalse.style.display = 'flex';
-    btnValidate.style.display = 'none';
-    btnRestart.style.display = 'none';
-}
-
-function updateActionButtons() {
-    if (!currentCard || currentCard.type !== 'trad' || currentCard.isReversed) return;
-    const checkboxes = answersContainer.querySelectorAll('input[type="checkbox"]');
-    if (checkboxes.length <= 1) return;
-
-    const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
-    if (checkedCount > 0) {
-        btnTrue.style.display = 'none';
-        btnFalse.style.display = 'none';
-        btnValidate.style.display = 'flex';
-    } else {
-        resetActionButtons();
-    }
 }
 
 function flipCard() {
