@@ -204,9 +204,16 @@ function renderCard(card) {
 
     // Badges au recto (langue)
     if (!card.isReversed && (card.type === 'trad' || singleAnswer)) {
-        languesCibles.forEach(langue => {
+        const displayLangs = new Set(languesCibles);
+        // Ajoute les langues exclues présentes sur la carte (pour pouvoir recliquer)
+        getCardLangKeys(card).forEach(l => { if (excludedLangs.has(l)) displayLangs.add(l); });
+    
+        displayLangs.forEach(langue => {
             const badge = createBadge(langue);
-            if (badge) frontFlags.appendChild(badge);
+            if (!badge) return;
+            if (excludedLangs.has(langue)) badge.classList.add('excluded');
+            badge.onclick = (e) => { e.stopPropagation(); onBadgeClick(langue); };
+            frontFlags.appendChild(badge);
         });
     }
 
@@ -285,6 +292,8 @@ function renderCard(card) {
                     badge.style.width = '32px';
                     badge.style.height = '24px';
                     badge.style.fontSize = '0.7rem';
+                    if (excludedLangs.has(langue)) badge.classList.add('excluded');
+                    badge.onclick = (e) => { e.stopPropagation(); onBadgeClick(langue); };
                     row.appendChild(badge);
                 }
             }
@@ -364,4 +373,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v1");
+console.log("ui.js > renderCard");
