@@ -6,7 +6,7 @@ window.DECK_DATA.push({
     "defaultDate": "26/11/2026",
     "cards": [
         {
-            "front": "function x (a, b, c) { /* recette */ }",
+            "front": "function x (a, b, c) {recette}",
             "answer": "La fonction nommée &quot;x&quot; est une recette qui utilise les éléments a, b et c."
         },
         {
@@ -18,7 +18,7 @@ window.DECK_DATA.push({
             "answer": "Prépare une boîte vide appelée &quot;x&quot;, dont le contenu pourra changer plus tard (à remplir grâce aux instructions à venir). ;; nt: let = variable réassignable."
         },
         {
-            "front": "x.forEach(y => { /* recette */ })",
+            "front": "x.forEach(y => {recette})",
             "answer": "Parcourir la liste &quot;x&quot; et exécuter la recette sur chacun de ses éléments qu'on appellera &quot;y&quot; à chaque fois."
         }
     ]
