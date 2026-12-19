@@ -5,30 +5,6 @@ window.DECK_DATA.push(  {
     "name": "Phrases du quotidien",
     "defaultDate": "04/11/2026",
     "cards": [
- 
-      {
-        "id": "1-5", "type": "voc-es", 
-        "front": "Soñar",
-        "answer": "To dream",
-        "detect": "sueña, soñar, soñó",
-        "detect-all": "soñ, sueñ"
-      },
-      {
-        "id": "1-6", "type": "voc-es", 
-        "front": "Tener",
-        "answer": "To have",
-        "detect": "tiene, tener, tuvo",
-        "detect-off": "ten, tuv"
-      },
-
-
-      {
-        "id": "1-13", "type": "voc-ja", 
-        "front": "気になる",
-        "answer": "To be curious / To be on one's mind",
-        "detect": "気になる, 気になった",
-        "detect-all": "気になる"
-      },
       {
         "id": "1-14", "type": "voc-ar", 
         "front": "فضولي",
@@ -36,13 +12,6 @@ window.DECK_DATA.push(  {
         "detect": "فضولي",
         "detect-all": "فضول"
       }, 
-      {
-        "id": "1-17", "type": "voc-ja", 
-        "front": "憧れる",
-        "answer": "To long for / To aspire to ;; nt: 一段動詞 ;; tr: あこがれる",
-        "detect": "憧れる, 憧れて, 憧れた, 憧れます",
-        "detect-all": "憧れ"
-      },
 
 
     ]
