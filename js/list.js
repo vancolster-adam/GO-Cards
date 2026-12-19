@@ -29,6 +29,5 @@ const DATA_FILES = [
 //         BOOKS
 // ==========================================
     'data/france_sauvage.js',
-    'data/xyz.js',
 ];
 console.log("list.js > it-voc introduction ");
