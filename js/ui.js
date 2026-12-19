@@ -208,22 +208,24 @@ function normalizeCode(str) {
 // RENDU DE LA CARTE
 // ==========================================
 function renderCard(card) {
+    // Recto : texte (avec décodage des entités HTML)
     frontText.textContent = decodeHtmlEntities(card.front);
-    const isCodeCard = card.type.startsWith('cd');
+    const isCodeCard = isCodingType(card.type) && !card.isCodingReversed;
     frontText.classList.toggle('code-front', isCodeCard);
     frontText.style.color = isCodeCard ? '#e2e8f0' : '#ffffff';
     frontFlags.innerHTML = '';
     answersContainer.innerHTML = '';
 
-    const selectedLangs = Array.from(document.querySelectorAll('.lang-filter:checked')).map(cb => cb.value);
     const singleAnswer = isSingleAnswerType(card.type);
-    const languesCibles = getTargetLangs(card, selectedLangs);
+    const languesCibles = getTargetLangs(card);
 
-    // Badges au recto (langue) — affichés aussi en mode inversé
+    // Badges de langue au recto (affichés aussi en mode inversé)
     if (card.type === 'trad' || singleAnswer) {
         const displaySet = new Set(languesCibles);
         // Ajoute les langues exclues présentes sur la carte (pour pouvoir recliquer)
-        getCardLangKeys(card).forEach(l => { if (excludedLangs.has(l)) displaySet.add(l); });
+        getCardLangKeys(card).forEach(l => {
+            if (excludedLangs.has(l)) displaySet.add(l);
+        });
         const displayLangs = [...displaySet].sort();
 
         displayLangs.forEach(langue => {
@@ -235,9 +237,15 @@ function renderCard(card) {
         });
     }
 
-    // Badge de thème au recto — TOUTES les cartes qui ont un thème
+    // Badge de thème au recto (cartes non inversées uniquement)
     if (!card.isReversed && card.theme) {
         frontFlags.appendChild(createThemeBadge(card.theme));
+    }
+
+    // === CAS SPÉCIAL : CODING INVERSÉ ===
+    if (card.isCodingReversed) {
+        renderCodingReversedBack(card);
+        return;
     }
 
     // Badge de thème au verso — une seule fois, centré au-dessus des réponses
@@ -253,7 +261,9 @@ function renderCard(card) {
         const parsed = parseTranslation(card[textKey]);
         const row = document.createElement('div');
 
-        // CAS 1 : carte inversée
+        // ==========================================
+        // CAS 1 : CARTE INVERSÉE (trad / voc uniquement)
+        // ==========================================
         if (card.isReversed) {
             row.style.display = 'flex';
             row.style.flexDirection = 'column';
@@ -301,7 +311,9 @@ function renderCard(card) {
             row.onclick = (e) => e.stopPropagation();
 
         } else {
-            // CAS 2 : carte normale
+            // ==========================================
+            // CAS 2 : CARTE NORMALE
+            // ==========================================
             row.className = 'answer-row';
 
             if (card.type === 'trad' || singleAnswer) {
@@ -362,6 +374,79 @@ function renderCard(card) {
 // ==========================================
 // BOUTONS & FLIP
 // ==========================================
+
+function renderCodingReversedBack(card) {
+    // Badge de thème en haut du verso
+    if (card.theme) {
+        const themeHeader = document.createElement('div');
+        themeHeader.style.cssText = 'display:flex;justify-content:center;margin-bottom:10px;';
+        themeHeader.appendChild(createThemeBadge(card.theme));
+        answersContainer.appendChild(themeHeader);
+    }
+
+    const container = document.createElement('div');
+    container.className = 'coding-reverse';
+
+    const label = document.createElement('div');
+    label.className = 'coding-reverse-label';
+    label.textContent = 'Write the code:';
+
+    const textarea = document.createElement('textarea');
+    textarea.className = 'coding-reverse-input';
+    textarea.placeholder = 'Type the code...';
+    textarea.rows = 3;
+    textarea.spellcheck = false;
+
+    const btn = document.createElement('button');
+    btn.className = 'coding-reverse-validate';
+    btn.type = 'button';
+    btn.textContent = 'Check';
+
+    const result = document.createElement('div');
+    result.className = 'coding-reverse-result';
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const userVal = normalizeCode(textarea.value);
+        const correctVal = normalizeCode(card.originalCode);
+
+        result.innerHTML = '';
+        if (userVal === correctVal) {
+            const ok = document.createElement('div');
+            ok.className = 'coding-correct';
+            ok.textContent = '✓ Correct!';
+            result.appendChild(ok);
+        } else {
+            const ko = document.createElement('div');
+            ko.className = 'coding-wrong';
+            ko.textContent = '✕ Incorrect';
+
+            const lab = document.createElement('div');
+            lab.className = 'coding-correct-answer';
+            lab.textContent = 'Correct answer:';
+
+            const pre = document.createElement('pre');
+            pre.className = 'coding-code-block';
+            pre.textContent = decodeHtmlEntities(card.originalCode);
+
+            result.appendChild(ko);
+            result.appendChild(lab);
+            result.appendChild(pre);
+        }
+        result.classList.add('is-visible');
+    });
+
+    container.appendChild(label);
+    container.appendChild(textarea);
+    container.appendChild(btn);
+    container.appendChild(result);
+
+    // Empêche le clic sur l'UI de retourner la carte
+    container.addEventListener('click', (e) => e.stopPropagation());
+
+    answersContainer.appendChild(container);
+}
+
 function resetActionButtons() {
     btnTrue.style.display = 'flex';
     btnFalse.style.display = 'flex';
