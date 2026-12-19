@@ -86,7 +86,7 @@
     #themeFilters {
         flex-direction: column !important;
         flex-wrap: nowrap !important;
-        max-height: 96px;
+        height: 96px;
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
