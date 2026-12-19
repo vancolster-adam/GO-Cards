@@ -101,20 +101,13 @@
     color: #10b981;
     border-color: #10b981;
 }
-/* Label relié : une partie seulement des cartes est sélectionnée */
+/* Label relié : une partie ou la totalité des cartes est sélectionnée */
 .pill span.related {
     background-color: rgba(59, 130, 246, 0.12);
     color: #93c5fd;
     border-color: rgba(59, 130, 246, 0.55);
 }
 
-/* Label dont TOUTES les cartes (dans la période) sont sélectionnées,
-   sans être coché → même vert que coché */
-.pill span.all-selected {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10b981;
-    border-color: #10b981;
-}
 /* =========================================
    FRISE CHRONOLOGIQUE
    ========================================= */
