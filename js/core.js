@@ -6,13 +6,15 @@ const CARD_TYPES = {
     'voc': 'Vocabulary',
     'gr': 'Grammar',
     'read': 'Reading',
-    'def': 'Definition'
+    'def': 'Definition',
+    'cd': 'Coding'
 };
 
 const LANGUAGES = {
     'sv': 'Svenska', 'en': 'English', 'fr': 'Français', 'es': 'Español',
     'it': 'Italiano', 'ja': '日本語', 'zh': '中文', 'he': 'עברית',
-    'ar': 'العربية', 'pt': 'Português', 'ru': 'Русский', 'el': 'Ελληνικά'
+    'ar': 'العربية', 'pt': 'Português', 'ru': 'Русский', 'el': 'Ελληνικά',
+    'js': 'JavaScript', 'css': 'CSS', 'html': 'HTML'
 };
 
 const excludedLangs = new Set();
@@ -91,7 +93,10 @@ const langInfo = {
     'zh': { label: 'ZH', class: 'badge-zh' }, 'he': { label: 'HE', class: 'badge-he' },
     'ar': { label: 'AR', class: 'badge-ar' }, 'pt': { label: 'PT', class: 'badge-pt' },
     'en': { label: 'EN', class: 'badge-en' }, 'fr': { label: 'FR', class: 'badge-fr' },
-    'ru': { label: 'RU', class: 'badge-ru' }, 'el': { label: 'EL', class: 'badge-el' }
+    'ru': { label: 'RU', class: 'badge-ru' }, 'el': { label: 'EL', class: 'badge-el' },
+    'js': { label: 'JS', class: 'badge-js' },
+    'css': { label: 'CSS', class: 'badge-css' },
+    'html': { label: 'HTML', class: 'badge-html' }
 };
 
 // ==========================================
@@ -264,7 +269,8 @@ function getCardLangKeys(card) {
 // Types avec une seule réponse cible (une seule langue)
 function isSingleAnswerType(type) {
     return type.startsWith('voc') || type.startsWith('gr')
-        || type.startsWith('read') || type.startsWith('def');
+        || type.startsWith('read') || type.startsWith('def')
+        || type.startsWith('cd');
 }
 
 // Types inversables (recto/verso) : trad et voc-xx
@@ -311,4 +317,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v6");
+console.log("core.js > v7");
