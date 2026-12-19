@@ -241,7 +241,7 @@ function parseCardType(type) {
 const NON_LANG_KEYS = [
     'id', 'type', 'date', 'front', 'deckId', 'deckName', 'theme',
     'answer', 'detect', 'detect-all', 'detect-off',
-    'isReversed', 'reversedLang', 'originalText', 'originalTrad'
+    'isReversed', 'reversedLang', 'originalText', 'originalTrad',
     'isCodingReversed', 'originalCode'
 ];
 
@@ -328,4 +328,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v8");
+console.log("core.js > v9");
