@@ -9,11 +9,11 @@ const DATA_FILES = [
 // ==========================================
 //         Trad_other
 // ==========================================
-    'data/Translations/trad_00_daring-translations.js',
+//    'data/Translations/trad_00_daring-translations.js',
 // ==========================================
 //         FR_DEF
 // ==========================================
-    'data/voc_fr_b.js', 'data/voc_fr_c.js',
+    'data/fr_def_b.js', 'data/fr_def_c.js',
 // ==========================================
 //         SV_VOC
 // ==========================================
