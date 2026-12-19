@@ -172,6 +172,9 @@
 .badge-el { background-color: #0d5eaf; }
 .badge-en { background-color: #012169; }
 .badge-fr { background-color: #002395; }
+.badge-js   { background-color: #F7DF1E; color: #1e293b; }  /* jaune JS — texte foncé */
+.badge-css  { background-color: #264DE4; }                    /* bleu CSS — texte blanc */
+.badge-html { background-color: #E34F26; }                    /* orange HTML — texte blanc */
 
 .theme-badge {
     display: inline-flex;
