@@ -117,15 +117,40 @@ const tooltipEl = document.getElementById('global-tooltip');
 // CHARGEMENT DES DONNÉES
 // ==========================================
 function loadDataFiles() {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         if (DATA_FILES.length === 0) { resolve(); return; }
-        let loaded = 0;
+
+        let done = 0;
+        const missing = [];
+
+        const finishOne = () => {
+            done++;
+            if (done === DATA_FILES.length) {
+                if (missing.length > 0) {
+                    console.warn(
+                        `⚠️ ${missing.length} fichier(s) de données introuvable(s) :\n` +
+                        missing.map(f => `   - "${f}"`).join('\n') +
+                        `\nCes fichiers ont été ignorés. Vérifie les noms dans js/list.js.`
+                    );
+                }
+                resolve();
+            }
+        };
+
         DATA_FILES.forEach(file => {
             const script = document.createElement('script');
             script.src = file;
             script.async = false;
-            script.onload = () => { loaded++; if (loaded === DATA_FILES.length) resolve(); };
-            script.onerror = () => reject(new Error(`Impossible de charger ${file}`));
+
+            script.onload = () => finishOne();
+
+            script.onerror = () => {
+                console.error(`❌ Fichier de données introuvable : "${file}" (ignoré)`);
+                missing.push(file);
+                script.remove();          // nettoyage de la balise inutile
+                finishOne();
+            };
+
             document.head.appendChild(script);
         });
     });
