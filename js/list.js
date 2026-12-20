@@ -39,7 +39,7 @@ const DATA_FILES = [
 // ==========================================
 //         JA_VOC
 // ==========================================
-    'data/ja_voc_あ.js', 'data/ja_voc_き.js', 'data/ja_voc_け.js',
+    'data/ja_voc_あ.js', 'data/ja_voc_き.js', 'data/ja_voc_け.js?=v2',
     'data/ja_voc_す.js',
 // ==========================================
 //         SV_VOC
@@ -52,4 +52,4 @@ const DATA_FILES = [
 // ==========================================
     'data/other_france_sauvage.js',
 ];
-console.log("list.js > v16");
+console.log("list.js > v17");
