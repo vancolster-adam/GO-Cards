@@ -10,7 +10,7 @@ window.DECK_DATA.push(  {
 // ========================================== 
       {
         "front": "健康的",
-        "answer": "Healthy / Healthful / Hygienic ;; nt: 形容動詞 ;; tr: ケンコウテキ",
+        "answer": "Healthy, Hygienic ;; nt: 形容動詞 ;; tr: ケンコウテキ",
         "detect": "健康的, 健康的な"
       }
     ]
