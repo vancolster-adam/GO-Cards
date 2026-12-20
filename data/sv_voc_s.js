@@ -32,7 +32,7 @@ window.DECK_DATA.push(  {
 //         SN
 // ==========================================
         {             
-          "front": "Snygg", "answer": "Good-looking, attractive, nice ;; tr: snǘg",
+          "front": "Snygg", "answer": "Good-looking, attractive, nice ;; tr: snǘg ;; nt: adjektiv",
           "detect-all": "snygg", "date" : "20/12/2026",
         },
 // ==========================================
