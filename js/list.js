@@ -14,7 +14,7 @@ const DATA_FILES = [
 // ==========================================
 //         Trad_date
 // ==========================================
-    'data/Translations/trad_04_11_2026.js',
+    'data/Translations/trad_04_11_2026.js', 'data/Translations/trad_20_12_2026.js',
 // ==========================================
 //         Trad_other
 // ==========================================
@@ -40,6 +40,7 @@ const DATA_FILES = [
 //         JA_VOC
 // ==========================================
     'data/ja_voc_あ.js', 'data/ja_voc_き.js',
+    'data/ja_voc_す.js',
 // ==========================================
 //         SV_VOC
 // ==========================================
@@ -51,4 +52,4 @@ const DATA_FILES = [
 // ==========================================
     'data/other_france_sauvage.js',
 ];
-console.log("list.js > v14 ");
+console.log("list.js > v15 ");
