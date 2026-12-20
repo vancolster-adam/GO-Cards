@@ -9,7 +9,7 @@ window.DECK_DATA.push(  {
 //         す + T
 // ========================================== 
       {
-        "front": "素敵な", "answer": "Lovely, nice, wonderful",
+        "front": "素敵", "answer": "Lovely, nice, wonderful ;; tr: すてき ;; nt: 形容動詞",
         "detect-all": "素敵, すてき",
       }
     ]
