@@ -39,7 +39,7 @@ const DATA_FILES = [
 // ==========================================
 //         JA_VOC
 // ==========================================
-    'data/ja_voc_あ.js', 'data/ja_voc_き.js',
+    'data/ja_voc_あ.js', 'data/ja_voc_き.js', 'data/ja_voc_け.js',
     'data/ja_voc_す.js',
 // ==========================================
 //         SV_VOC
