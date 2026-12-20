@@ -9,7 +9,7 @@ window.DECK_DATA.push(  {
 // ========================================== 
         {
             "front": "赤ん坊",
-            "answer": "Baby / Infant ;; nt: 名詞 ;; tr: あかんボウ",
+            "answer": "Baby, Infant ;; nt: 名詞 ;; tr: あかんボウ",
             "detect": "赤ん坊", "date": "20/12/2026"
         },
         {
