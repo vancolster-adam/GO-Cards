@@ -78,7 +78,7 @@ function renderFilterPills() {
         });
     }
 
-    // ---- LISTENERS — IDENTIQUES pour les 3 familles ----
+    // ---- LISTENERS ----
     typeContainer.querySelectorAll('.type-filter').forEach(cb => {
         cb.addEventListener('change', () => updateActiveDeck());
     });
@@ -92,8 +92,6 @@ function renderFilterPills() {
 
 // ==========================================
 // MET EN ÉVIDENCE LES LABELS NON COCHÉS
-// bleu = au moins une carte du label est dans activeDeck
-// → si aucun filtre de contenu n'est coché : rien d'allumé
 // ==========================================
 function updateRelatedPills() {
     const selectedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
@@ -104,7 +102,6 @@ function updateRelatedPills() {
         || selectedThemes.length > 0
         || selectedLangs.length > 0;
 
-    // Rien de sélectionné → rien d'allumé
     if (!anyContentFilter) {
         document.querySelectorAll('.pill span').forEach(span => span.classList.remove('related'));
         return;
@@ -138,8 +135,6 @@ function updateRelatedPills() {
 
 // ==========================================
 // CALCUL PUR DU DECK ACTIF (sans toucher à la session)
-// Union additive : types ∪ langues ∪ thèmes
-// + exclusion des cartes dont toutes les langues sont exclues
 // ==========================================
 function recomputeActiveDeck() {
     const minVal = parseInt(dateMinInput.value);
@@ -157,10 +152,8 @@ function recomputeActiveDeck() {
         if (cardTime < minVal || cardTime > maxVal) return false;
 
         const cardLangs = getCardLangKeys(card);
-        // Carte dont toutes les langues sont exclues → retirée
         if (cardLangs.length > 0 && cardLangs.every(l => excludedLangs.has(l))) return false;
 
-        // Aucun filtre de contenu actif → tout passe
         if (!hasType && !hasTheme && !hasLang) return true;
 
         const typeMatch = hasType && selectedTypes.includes(getTypeKeyOfCard(card));
@@ -173,7 +166,6 @@ function recomputeActiveDeck() {
 
 // ==========================================
 // RECALCUL COMPLET après changement de filtre
-// (réinitialise la session : comportement existant)
 // ==========================================
 function updateActiveDeck() {
     recomputeActiveDeck();
@@ -185,15 +177,6 @@ function updateActiveDeck() {
 
 // ==========================================
 // CONSTRUCTION DU DECK AVEC INVERSION
-// Utilisée par initSession() ET syncSessionCards()
-// pour préserver l'inversion lors des clics de badge.
-//
-// Types inversables :
-//   - trad         : une carte inversée par langue non exclue
-//   - voc-xx       : inversion simple (recto ↔ verso)
-//   - cd-xx (PC)   : inversion "saisie de code" (front = explication,
-//                    originalCode = code à retrouver)
-// Sur mobile, cd-xx n'est PAS inversé.
 // ==========================================
 function buildDeckWithReversal(deck) {
     if (!reverseToggle.checked) return [...deck];
@@ -214,7 +197,6 @@ function buildDeckWithReversal(deck) {
                 revCard.answer = card.front;
                 reversedDeck.push(revCard);
             } else {
-                // trad inversé : une carte par langue non exclue
                 const cardLangs = getCardLangKeys(card);
                 const langues = cardLangs.filter(l => !excludedLangs.has(l));
                 if (langues.length === 0) reversedDeck.push(card);
@@ -234,9 +216,6 @@ function buildDeckWithReversal(deck) {
                 }
             }
         } else if (isCodingType(card.type) && isDesktopView()) {
-            // cd-xx inversé (PC uniquement) :
-            // recto = explication, verso = champ de saisie
-            // pour retrouver le code original (card.front)
             const parsedAns = parseTranslation(card.answer);
             const revCard = {
                 id: card.id + "-rev",
@@ -260,7 +239,6 @@ function buildDeckWithReversal(deck) {
 
 // ==========================================
 // SYNCHRONISE sessionCards SANS réinitialiser langStatus
-// (utilisé après un clic sur un badge de langue)
 // ==========================================
 function syncSessionCards() {
     const deckToUse = buildDeckWithReversal(activeDeck);
@@ -274,9 +252,6 @@ function syncSessionCards() {
 
 // ==========================================
 // CLIC SUR UN BADGE DE LANGUE
-// → exclut / ré-inclut la langue
-// → ne réinitialise PAS la progression
-// → préserve l'inversion si le toggle est actif
 // ==========================================
 function onBadgeClick(langue) {
     if (excludedLangs.has(langue)) excludedLangs.delete(langue);
@@ -288,7 +263,6 @@ function onBadgeClick(langue) {
     updateToggleVisibility();
     updateRelatedPills();
 
-    // Recalcule les dueTime (getTargetLangs tient compte des exclusions)
     sessionCards.forEach(c => {
         const langs = getTargetLangs(c);
         c.overallDueTime = langs.length === 0
@@ -296,10 +270,9 @@ function onBadgeClick(langue) {
             : Math.min(...langs.map(l => c.langStatus[l].dueTime));
     });
 
-    // Si la carte courante est encore valide → on la re-rend (badges mis à jour)
     if (currentCard) {
         const stillThere = sessionCards.find(c => c.id === currentCard.id);
-        if (stillThere && stillThere.overallDueTime !== Infinity) {
+        if (stillThere && matchesLevelFilter(stillThere) && stillThere.overallDueTime !== Infinity) {
             currentCard = stillThere;
             renderCard(currentCard);
             resetActionButtons();
@@ -319,6 +292,74 @@ function updateToggleVisibility() {
 }
 
 // ==========================================
+// FILTRE DE NIVEAUX (PC uniquement)
+// ==========================================
+function matchesLevelFilter(card) {
+    if (selectedLevel === null) return true;
+    if (!card.level) return true;
+    return card.level === selectedLevel;
+}
+
+function buildLevelFilter() {
+    const cardContainer = document.querySelector('.card-container');
+    if (!cardContainer || document.getElementById('levelFilter')) return;
+
+    const stage = document.createElement('div');
+    stage.className = 'card-stage';
+    cardContainer.parentNode.insertBefore(stage, cardContainer);
+
+    const panel = document.createElement('div');
+    panel.id = 'levelFilter';
+    panel.className = 'level-filter';
+
+    const title = document.createElement('span');
+    title.className = 'level-filter-title';
+    title.textContent = 'Levels';
+    panel.appendChild(title);
+
+    const makeBtn = (label, level) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'level-btn';
+        btn.dataset.level = level === null ? 'all' : String(level);
+        btn.textContent = label;
+        btn.onclick = (e) => {
+            e.stopPropagation();
+            setLevelFilter(level);
+        };
+        return btn;
+    };
+
+    panel.appendChild(makeBtn('All', null));
+    [1, 2, 3, 4].forEach(lv => panel.appendChild(makeBtn('Level ' + lv, lv)));
+
+    stage.appendChild(panel);
+    stage.appendChild(cardContainer);
+    updateLevelFilterButtons();
+}
+
+function updateLevelFilterButtons() {
+    document.querySelectorAll('#levelFilter .level-btn').forEach(btn => {
+        const val = btn.dataset.level === 'all' ? null : Number(btn.dataset.level);
+        btn.classList.toggle('active', val === selectedLevel);
+    });
+}
+
+function setLevelFilter(level) {
+    if (level === null) {
+        selectedLevel = null;
+    } else {
+        selectedLevel = (selectedLevel === level) ? null : level;
+    }
+    updateLevelFilterButtons();
+    updateCounters();
+
+    if (!currentCard || !matchesLevelFilter(currentCard)) {
+        updateSession();
+    }
+}
+
+// ==========================================
 // FRISE CHRONOLOGIQUE
 // ==========================================
 function initTimeline() {
@@ -333,7 +374,6 @@ function initTimeline() {
     dateMinInput.min = minTime; dateMinInput.max = maxTime; dateMinInput.value = minTime;
     dateMaxInput.min = minTime; dateMaxInput.max = maxTime; dateMaxInput.value = maxTime;
 
-    // Années
     const yearsContainer = document.getElementById('timelineYears');
     yearsContainer.innerHTML = '';
     const startYear = new Date(minTime).getFullYear();
@@ -354,7 +394,6 @@ function initTimeline() {
         }
     }
 
-    // Ticks
     const ticksContainer = document.getElementById('timelineTicks');
     ticksContainer.innerHTML = '';
     allCards.forEach(card => {
@@ -386,7 +425,6 @@ function updateDateDisplay() {
 function initSession() {
     let deckToUse = buildDeckWithReversal(activeDeck);
 
-    // Mélange
     for (let i = deckToUse.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deckToUse[i], deckToUse[j]] = [deckToUse[j], deckToUse[i]];
@@ -404,8 +442,11 @@ function initSession() {
 function updateCounters() {
     let enCours = 0, connus = 0;
     sessionCards.forEach(card => {
-        if (isCardMastered(card)) connus++;
-        else enCours++;
+        if (isCardMastered(card)) {
+            connus++;
+        } else if (matchesLevelFilter(card)) {
+            enCours++;
+        }
     });
     countEnCours.textContent = enCours;
     countConnus.textContent = connus;
@@ -420,11 +461,13 @@ function updateSession() {
         else c.overallDueTime = Math.min(...langs.map(lang => c.langStatus[lang].dueTime));
     });
 
-    const cardsToReview = sessionCards.filter(c => c.overallDueTime !== Infinity);
+    const cardsToReview = sessionCards.filter(c =>
+        matchesLevelFilter(c) && c.overallDueTime !== Infinity
+    );
 
     if (cardsToReview.length === 0) {
         currentCard = null;
-        codingRevealAnswer = false;        // ⬅ AJOUT
+        codingRevealAnswer = false;
         frontText.classList.remove('code-front');
         frontText.textContent = "🎉 Terminé pour cette sélection !";
         frontText.style.color = "#94a3b8";
@@ -491,4 +534,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v15");
+console.log("session.js > v16");
