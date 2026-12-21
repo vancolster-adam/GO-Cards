@@ -348,3 +348,10 @@
     word-break: break-word;
     margin: 0;
 }
+
+/* Zone de saisie au recto des cartes forms */
+#formsInputContainer .coding-reverse-input {
+    min-height: 46px;
+    font-size: 1.1rem;
+    text-align: center;
+}
