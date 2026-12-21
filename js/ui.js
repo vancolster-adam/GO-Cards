@@ -59,16 +59,16 @@ function findGrammarNode(lang, pos) {
     const langRules = GRAMMAR_RULES[lang];
     if (!langRules) return null;
 
-    function search(node, parent) {
+    function search(node) {
         if (!node || typeof node !== 'object') return null;
         for (const [key, val] of Object.entries(node)) {
-            if (key === pos) return { node: val, parent };
-            const found = search(val, node);
+            if (key === pos) return { node: val, parent: node }; // ⬅ parent: node
+            const found = search(val);
             if (found) return found;
         }
         return null;
     }
-    return search(langRules, null);
+    return search(langRules);
 }
 
 // Retourne toutes les formes générées à partir de `base` + règles [lang][pos].
