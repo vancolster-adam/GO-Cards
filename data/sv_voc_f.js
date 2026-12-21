@@ -13,7 +13,7 @@ window.DECK_DATA.push(  {
       "base": "följ"
     }, 
     {
-      "front": "Förändras", "answer": "To change ;; nt: grupp 1 ;; tr: fø-rén-dras",
+      "front": "Förändra", "answer": "To change ;; nt: grupp 1 ;; tr: fø-rén-dra",
       "base": "förändr"
     },
     {
