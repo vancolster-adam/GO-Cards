@@ -65,9 +65,9 @@ const GRAMMAR_RULES = {
       'grupp 1': {
         base_change: null,
         variations: [
-          { suffix: 'a',    tags: ['inf', 'imp'] },
+          { suffix: 'a',    tags: ['inf', 'imp'], level: 1 },
           { suffix: 'ad',   tags: ['part', 'pret', 'utr'] },
-          { suffix: 'ade',  tags: ['pret', 'part', 'pl'] },
+          { suffix: 'ade',  tags: ['pret', 'part', 'pl'], level: 1 },
           { suffix: 'ades', tags: ['pret', 'pass'] },
           { suffix: 'ande', tags: ['part', 'pres'] },
           { suffix: 'ar',   tags: ['pres'] },
@@ -117,4 +117,4 @@ const GRAMMAR_RULES = {
     }
   }
 };
-console.log("gr_rules.js > v4");
+console.log("gr_rules.js > v5");
