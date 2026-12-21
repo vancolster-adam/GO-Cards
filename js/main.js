@@ -28,6 +28,12 @@ btnTrue.onclick = () => handleAnswer('all_true');
 
 btnFalse.onclick = () => {
     if (!currentCard || isAnimating) return;
+    
+    // FORMS : pas de reveal/flip, notation directe
+    if (currentCard.type && currentCard.type.startsWith('forms')) {
+        handleAnswer('all_false');
+        return;
+    }
 
     // Carte non retournée → révéler la réponse et afficher le bouton bleu
     if (!cardInner.classList.contains('is-flipped') && btnFalse.style.display !== 'none') {
@@ -98,4 +104,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v5");
+console.log("main.js > v6");
