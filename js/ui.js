@@ -152,6 +152,7 @@ function generateFormsCards() {
 
         baseList.forEach((base, bIdx) => {
             variations.forEach((v, idx) => {
+                if (!v.level) return;   // pas de niveau → pas de carte
                 let stem = base;
                 if (v.row && isGodan) {
                     if (!lastKana || !GODAN_STEMS[lastKana]) return;
@@ -172,7 +173,8 @@ function generateFormsCards() {
                     date: card.date,
                     deckId: card.deckId,
                     deckName: card.deckName,
-                    theme: card.theme
+                    theme: card.theme,
+                    level: v.level,
                 });
             });
         });
@@ -853,4 +855,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v17");
+console.log("ui.js > v18");
