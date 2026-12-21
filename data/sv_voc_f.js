@@ -9,12 +9,12 @@ window.DECK_DATA.push(  {
 //         FÖ
 // ========================================== 
     { 
-      "front": "Följa", "answer": "To follow ;; tr: fǿl-ya",
-      "detect-all": "följ"
+      "front": "Följa", "answer": "To follow ;; nt: grupp 2 ;; tr: fǿl-ya",
+      "base": "följ"
     }, 
     {
-      "front": "Förändras", "answer": "To change ;; tr: fø-rén-dras",
-      "detect-all": "förändr"
+      "front": "Förändras", "answer": "To change ;; nt: grupp 1 ;; tr: fø-rén-dras",
+      "base": "förändr"
     },
     {
       "front": "Försöka", "answer": "To try ;; tr: føşǿː-ka",
