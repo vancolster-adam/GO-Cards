@@ -82,15 +82,15 @@ const GRAMMAR_RULES = {
   ja: {
     '動詞': {
       common: [
-        { row: 'i', suffix: 'ます',         tags: ['honor', 'pres'] },
-        { row: 'i', suffix: 'ました',       tags: ['honor', 'past'] },
-        { row: 'i', suffix: 'ません',       tags: ['honor', 'neg', 'pres'] },
-        { row: 'i', suffix: 'ませんでした',  tags: ['honor', 'neg', 'past'] },
-        { row: 'i', suffix: 'ましょう',     tags: ['honor', 'vol'] },
-        { row: 'a', suffix: 'ない',         tags: ['neg', 'pres'] },
-        { row: 'a', suffix: 'なかった',     tags: ['neg', 'past'] },
-        { row: 't', suffix: 'た',           tags: ['past'] },
-        { row: 't', suffix: 'て',           tags: ['te'] }
+        { row: 'i', suffix: 'ます',         tags: ['honor', 'pres'], level: 1 },
+        { row: 'i', suffix: 'ました',       tags: ['honor', 'past'], level: 1  },
+        { row: 'i', suffix: 'ません',       tags: ['honor', 'neg', 'pres'], level: 1  },
+        { row: 'i', suffix: 'ませんでした',  tags: ['honor', 'neg', 'past'], level: 1  },
+        { row: 'i', suffix: 'ましょう',     tags: ['honor', 'vol'], , level: 1  },
+        { row: 'a', suffix: 'ない',         tags: ['neg', 'pres'], level: 1  },
+        { row: 'a', suffix: 'なかった',     tags: ['neg', 'past'], level: 1  },
+        { row: 't', suffix: 'た',           tags: ['past'], level: 1  },
+        { row: 't', suffix: 'て',           tags: ['te'], level: 1  }
       ],
 
       '一段動詞': {
@@ -99,8 +99,8 @@ const GRAMMAR_RULES = {
           { suffix: 'る',     tags: ['term', 'attr'] },
           { suffix: 'れば',   tags: ['cond'] },
           { suffix: 'よう',   tags: ['vol'] },
-          { suffix: 'ろ',     tags: ['imp'] },
-          { suffix: 'られる', tags: ['potential'] }
+          { suffix: 'ろ',     tags: ['imp'], level: 2 },
+          { suffix: 'られる', tags: ['potential'], level: 3}
         ]
       },
 
@@ -117,4 +117,4 @@ const GRAMMAR_RULES = {
     }
   }
 };
-console.log("gr_rules.js > v2");
+console.log("gr_rules.js > v3");
