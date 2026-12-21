@@ -17,8 +17,8 @@ window.DECK_DATA.push(  {
       "base": "förändr"
     },
     {
-      "front": "Försöka", "answer": "To try ;; tr: føşǿː-ka",
-      "detect": "försöka, försöker, försökte, försökt", "detect-all": "försök"
+      "front": "Försöka", "answer": "To try ;; nt: grupp 2 ;; tr: føşǿː-ka",
+      "base": "försök"
     },
 // ==========================================
 //         FÅ
