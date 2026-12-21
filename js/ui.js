@@ -41,7 +41,7 @@ function buildVocabulary() {
 
         vocabDictionary.push({
             word: card.front, definition, note, translit,
-            base: parseList(card.base),
+            base: parseList(card.base).length > 0 ? parseList(card.base) : [card.front],
             detectOnly: parseList(card['detect-only']),
             detectAll: parseList(card['detect-all']),
             detectOff: parseList(card['detect-off']),
