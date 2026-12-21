@@ -86,6 +86,7 @@ let isAnimating = false;
 let vocabDictionary = [];
 let pendingFalseReveal = false;
 let codingRevealAnswer = false;   // ✕ sans retour (coding inversé : affichage direct)
+let selectedLevel = null;   // null = tous les niveaux
 
 const DELAY_10M = 10 * 1000;
 const DELAY_20M = 20 * 1000;
@@ -332,4 +333,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v12");
+console.log("core.js > v13");
