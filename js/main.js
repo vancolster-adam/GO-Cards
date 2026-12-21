@@ -11,6 +11,7 @@ async function initApp() {
 
         processDeckData();
         generateFormsCards();
+        buildLevelFilter();  
         renderFilterPills();   // ⬅ remplace updateFilterCounts()
         initTimeline();
         updateToggleVisibility();
@@ -104,4 +105,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v6");
+console.log("main.js > v7");
