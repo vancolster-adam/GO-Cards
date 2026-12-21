@@ -146,3 +146,11 @@
         padding: 10px 14px;
         letter-spacing: 0.4px;
     }
+
+    .level-filter { display: none !important; }
+    .card-stage {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
