@@ -1,3 +1,4 @@
+//ui.js > v12
 // ==========================================
 // CONSTANTES & HELPERS DE DÉTECTION
 // ==========================================
@@ -50,33 +51,57 @@ function buildVocabulary() {
     });
 }
 
-// Parcourt GRAMMAR_RULES[lang] récursivement et renvoie le nœud dont la clé === pos
+// Parcourt GRAMMAR_RULES[lang] récursivement et renvoie
+// { node, parent } pour la clé === pos (parent utile pour `common`).
 function findGrammarNode(lang, pos) {
     if (!pos) return null;
     if (typeof GRAMMAR_RULES === 'undefined') return null;
     const langRules = GRAMMAR_RULES[lang];
     if (!langRules) return null;
 
-    function search(node) {
+    function search(node, parent) {
         if (!node || typeof node !== 'object') return null;
         for (const [key, val] of Object.entries(node)) {
-            if (key === pos) return val;
-            const found = search(val);
+            if (key === pos) return { node: val, parent };
+            const found = search(val, node);
             if (found) return found;
         }
         return null;
     }
-    return search(langRules);
+    return search(langRules, null);
 }
 
-// Retourne toutes les formes générées à partir de `base` + règles [lang][pos]
-function getGeneratedForms(base, lang, pos) {
+// Retourne toutes les formes générées à partir de `base` + règles [lang][pos].
+// - fusionne `parent.common` + `node.variations`
+// - applique `row` (via GODAN_STEMS) uniquement si `node.base_change === 'godan'`
+// - `front` sert à déterminer la dernière kana (godan uniquement)
+function getGeneratedForms(base, lang, pos, front) {
     if (!base || !lang || !pos) return [];
-    const node = findGrammarNode(lang, pos);
-    if (!node || !node.variations) return [];
-    return node.variations
-        .filter(v => typeof v.suffix === 'string')
-        .map(v => base + v.suffix);
+    const found = findGrammarNode(lang, pos);
+    if (!found) return [];
+    const { node, parent } = found;
+
+    const common = (parent && Array.isArray(parent.common)) ? parent.common : [];
+    const variations = [...common, ...(node.variations || [])];
+
+    const isGodan = node.base_change === 'godan';
+    const lastKana = front ? front.slice(-1) : null;
+
+    const results = [];
+    variations.forEach(v => {
+        let stem = base;
+        if (v.row && isGodan) {
+            if (!lastKana) return;
+            const rowMap = (typeof GODAN_STEMS !== 'undefined') ? GODAN_STEMS[lastKana] : null;
+            if (!rowMap) return;
+            const rowChar = rowMap[v.row];
+            if (!rowChar) return;
+            stem = base + rowChar;
+        }
+        results.push(stem + (v.suffix || ''));
+    });
+
+    return results;
 }
 
 // ==========================================
@@ -156,7 +181,7 @@ function collectMatchesInText(text) {
 
         // BASE : formes générées par grammaire, mot entier
         vocab.base.forEach(b => {
-            getGeneratedForms(b, vocab.lang, vocab.pos).forEach(form => {
+            getGeneratedForms(b, vocab.lang, vocab.pos, vocab.word).forEach(form => {
                 findTermOccurrences(text, form, vocab.lang, true, false)
                     .forEach(o => matches.push({ ...o, source: 'base' }));
             });
@@ -215,7 +240,7 @@ function findWordInfo(word) {
         if (vocab.detectOff.some(t => lowerWord.includes(t.toLowerCase()))) return;
 
         const isBase = vocab.base.some(b =>
-            getGeneratedForms(b, vocab.lang, vocab.pos)
+            getGeneratedForms(b, vocab.lang, vocab.pos, vocab.word)
                 .some(f => f.toLowerCase() === lowerWord));
         const isOnly = vocab.detectOnly.some(t => lowerWord.includes(t.toLowerCase()));
         const isAll  = vocab.detectAll.some(t => lowerWord.includes(t.toLowerCase()));
@@ -672,4 +697,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v11");
+console.log("ui.js > v12");
