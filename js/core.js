@@ -247,7 +247,7 @@ const NON_LANG_KEYS = [
     'answer', 'detect', 'detect-only', 'detect-all', 'detect-off', 'base',
     'isReversed', 'reversedLang', 'originalText', 'originalTrad',
     'isCodingReversed', 'originalCode',
-    'tags', 'grammarSourceId'
+    'tags', 'grammarSourceId', 'level'
 ];
 
 // Type d'une carte (ex: "voc-sv" → "voc")
@@ -333,4 +333,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v13");
+console.log("core.js > v14");
