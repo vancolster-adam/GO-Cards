@@ -355,3 +355,60 @@
     font-size: 1.1rem;
     text-align: center;
 }
+
+/* =========================================
+   FORMES : input inline
+   ========================================= */
+#formsInputContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+}
+
+.forms-row {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 14px;
+    gap: 10px;
+}
+
+.forms-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1.15rem;
+    font-family: inherit;
+    text-align: center;
+    padding: 4px 6px;
+}
+.forms-input::placeholder { color: #64748b; font-size: 0.95rem; }
+
+.forms-check {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.forms-check:hover { background: rgba(59, 130, 246, 0.2); }
+
+.forms-feedback {
+    font-size: 0.85rem;
+    min-height: 1.1em;
+    opacity: 0;
+    transition: opacity 0.2s;
+    text-align: center;
+}
+.forms-feedback.is-visible { opacity: 1; }
+.forms-feedback.ok { color: #10b981; }
+.forms-feedback.ko { color: #ef4444; }
