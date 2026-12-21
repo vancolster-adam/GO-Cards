@@ -9,55 +9,52 @@ window.DECK_DATA.push(  {
 //         SA
 // ==========================================
         {             
-            "front": "Saker", "answer": "Things ;; tr: sá-ker",
-            "detect": "saker, sak"
+            "front": "Sak", 
+            "answer": "Things ;; nt: substantiv ;; tr: sá-ker",
         },
 // ==========================================
 //         SK
 // ==========================================
         {    
-            "front": "Skicka", "answer": "To send ;; tr: şík-ka",
-            "detect": "skicka, skickade, skickat"
+            "front": "Skicka", "answer": "To send ;; nt: grupp 1 ;; tr: şík-ka",
+            "base": "skick"
         },
         {    
-            "front": "Skriva", "answer": "To write ;; tr: skríː-va",
-            "detect-all": "skriv, skrev"
+            "front": "Skriva", "answer": "To write ;; nt: grupp 4 ;; tr: skríː-va",
+            "base": "skriv"
         },
         {    
             "front": "Skulle",
-            "answer": "Would ;; tr: skú-le",
-            "detect": "skulle",
+            "answer": "Would ;; nt: modal ;; tr: skú-le",
         },
 // ==========================================
 //         SN
 // ==========================================
         {             
           "front": "Snygg", "answer": "Good-looking, attractive, nice ;; tr: snǘg ;; nt: adjektiv",
-          "detect-all": "snygg", "date" : "20/12/2026",
+          "date" : "20/12/2026",
         },
 // ==========================================
 //         SO
 // ==========================================    
         {
-            "front": "Som", "answer": "As / That / Who / Which / Like",
-            "detect": "som", "date": "05/11/2026",
+            "front": "Som", "answer": "As, That, Who, Which, Like",
+            "detect-off": "somn", "date": "05/11/2026",
         },
         {    
-            "front": "Somna", "answer": "To fall asleep ;; tr: sóm-na",
-            "detect": "somna, somnade, somnat"
+            "front": "Somna", "answer": "To fall asleep ;; nt: grupp 1 ;; tr: sóm-na",
+            "base": "somn"
         },
 // ==========================================
 //         ST
 // ==========================================        
         {    
-            "front": "Stänga", "answer": "To close;; tr: sténga",
-            "detect": "stänga, stängde",
-            "detect-all": "stäng"
+            "front": "Stänga", "answer": "To close;; nt: grupp 2 ;; tr: sténga",
+            "base": "stäng"
         },
         { 
-            "front": "Strand","answer": "Beach ;; tr: strand",
-            "detect": "strand, stranden, stränder",
-            "detect-all": "strand"
+            "front": "Strand",
+            "answer": "Beach ;; nt: substantiv ;; tr: strand",
         }, 
     ]}
 );
