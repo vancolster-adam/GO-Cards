@@ -14,7 +14,7 @@ window.DECK_DATA.push(  {
         },
         {
             "front": "憧れる", "answer": "To long for / To aspire to ;; nt: 一段動詞 ;; tr: あこがれる",
-            "detect": "憧れる, 憧れて, 憧れた, 憧れます, 憧れ", "date": "04/11/2026",
+            "base": "憧れ", "date": "04/11/2026",
         },
     ]
 });
