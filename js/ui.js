@@ -494,6 +494,11 @@ function renderCard(card) {
     frontText.style.color = isCodeCard ? '#e2e8f0' : '#ffffff';
     frontFlags.innerHTML = '';
     answersContainer.innerHTML = '';
+    const frontFace = frontText.closest('.card-face');
+    if (frontFace) {
+        const oldForms = frontFace.querySelector('#formsInputContainer');
+        if (oldForms) oldForms.remove();
+    }
 
     const singleAnswer = isSingleAnswerType(card.type);
     const languesCibles = getTargetLangs(card);
@@ -530,6 +535,12 @@ function renderCard(card) {
             span.textContent = getTagLabel(tag, langKey);
             frontFlags.appendChild(span);
         });
+    }
+
+    // === CAS SPÉCIAL : FORMS ===
+    if (card.type.startsWith('forms')) {
+        renderFormsInput(card);
+        return;
     }
 
     // === CAS SPÉCIAL : CODING INVERSÉ ===
@@ -661,6 +672,85 @@ function renderCard(card) {
     });
 }
 
+// Affiche la zone de saisie sur le recto pour les cartes forms (pas de flip)
+function renderFormsInput(card) {
+    const frontFace = frontText.closest('.card-face');
+    if (!frontFace) return;
+
+    const old = frontFace.querySelector('#formsInputContainer');
+    if (old) old.remove();
+
+    const container = document.createElement('div');
+    container.id = 'formsInputContainer';
+    container.className = 'coding-reverse';
+    container.style.marginTop = '20px';
+    container.style.maxWidth = '500px';
+
+    const textarea = document.createElement('textarea');
+    textarea.className = 'coding-reverse-input';
+    textarea.placeholder = 'Type the form...';
+    textarea.rows = 1;
+    textarea.spellcheck = false;
+
+    const btn = document.createElement('button');
+    btn.className = 'coding-reverse-validate';
+    btn.type = 'button';
+    btn.textContent = 'Check';
+
+    const result = document.createElement('div');
+    result.className = 'coding-reverse-result';
+
+    const doCheck = () => {
+        const userVal = normalizeCode(textarea.value).toLowerCase();
+        const correctVal = normalizeCode(card.answer || '').toLowerCase();
+
+        result.innerHTML = '';
+        if (userVal === correctVal) {
+            const ok = document.createElement('div');
+            ok.className = 'coding-correct';
+            ok.textContent = '✓ Correct!';
+            result.appendChild(ok);
+        } else {
+            const ko = document.createElement('div');
+            ko.className = 'coding-wrong';
+            ko.textContent = '✕ Incorrect';
+
+            const lab = document.createElement('div');
+            lab.className = 'coding-correct-answer';
+            lab.textContent = 'Correct answer:';
+
+            const pre = document.createElement('pre');
+            pre.className = 'coding-code-block';
+            pre.textContent = card.answer || '';
+
+            result.appendChild(ko);
+            result.appendChild(lab);
+            result.appendChild(pre);
+        }
+        result.classList.add('is-visible');
+    };
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        doCheck();
+    });
+
+    textarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            e.stopPropagation();
+            doCheck();
+        }
+    });
+
+    container.appendChild(textarea);
+    container.appendChild(btn);
+    container.appendChild(result);
+    container.addEventListener('click', (e) => e.stopPropagation());
+
+    frontFace.appendChild(container);
+}
+
 // ==========================================
 // CODING INVERSÉ (verso)
 // ==========================================
@@ -781,9 +871,10 @@ function updateActionButtons() {
 
 function flipCard() {
     if (isAnimating) return;
+    if (currentCard && currentCard.type && currentCard.type.startsWith('forms')) return;
     document.querySelectorAll('.detect-word.active').forEach(el => el.classList.remove('active'));
     hideTooltip();
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v14");
+console.log("ui.js > v15");
