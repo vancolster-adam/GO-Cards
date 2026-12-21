@@ -7,7 +7,8 @@ const CARD_TYPES = {
     'gr': 'Grammar',
     'read': 'Reading',
     'def': 'Definition',
-    'cd': 'Coding'
+    'cd': 'Coding',
+    'forms': 'Forms'
 };
 
 const LANGUAGES = {
@@ -242,9 +243,10 @@ function parseCardType(type) {
 // Clés qui ne sont JAMAIS des langues
 const NON_LANG_KEYS = [
     'id', 'type', 'date', 'front', 'deckId', 'deckName', 'theme',
-    'answer', 'detect', 'detect-all', 'detect-off',
+    'answer', 'detect', 'detect-only', 'detect-all', 'detect-off', 'base',
     'isReversed', 'reversedLang', 'originalText', 'originalTrad',
-    'isCodingReversed', 'originalCode'
+    'isCodingReversed', 'originalCode',
+    'tags', 'grammarSourceId'
 ];
 
 // Type d'une carte (ex: "voc-sv" → "voc")
@@ -283,7 +285,7 @@ function isDesktopView() {
 function isSingleAnswerType(type) {
     return type.startsWith('voc') || type.startsWith('gr')
         || type.startsWith('read') || type.startsWith('def')
-        || type.startsWith('cd');
+        || type.startsWith('cd') || type.startsWith('forms');
 }
 
 // Types inversables (recto/verso) : trad et voc-xx
@@ -330,4 +332,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v11");
+console.log("core.js > v12");
