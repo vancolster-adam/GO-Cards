@@ -6,8 +6,8 @@ window.DECK_DATA.push(  {
     "defaultDate": "04/11/2026",
     "cards": [
       {
-        "front": "Drömma", "answer": "To dream ;; nt: grupp 1 ;; tr: drǿm-ma",
-        "detect": "drömmer, drömde, drömt", "detect-all": "drøm"
+        "front": "Drömma", "answer": "To dream ;; nt: grupp 2a ;; tr: drǿm-ma",
+        "detect": "dröm"
       },  
     ]
 });
