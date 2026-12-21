@@ -15,22 +15,140 @@ function buildVocabulary() {
             definition = parsed.text; note = parsed.note; translit = parsed.translit;
         }
 
+        const { langKey } = parseCardType(card.type);
+
         vocabDictionary.push({
             word: card.front, definition, note, translit,
-            detect: detectList, detectAll: detectAllList, detectOff: detectOffList
+            detect: detectList, detectAll: detectAllList, detectOff: detectOffList,
+            lang: langKey
         });
     });
 }
 
 function findWordInfo(word) {
+    const lowerWord = word.toLowerCase();
     const results = [];
     vocabDictionary.forEach(vocab => {
-        if (vocab.detectOff.some(offWord => offWord === word)) return;
-        const isExact = vocab.detect.includes(word);
-        const isAll = vocab.detectAll.some(allWord => word.includes(allWord));
+        if (vocab.detectOff.some(offWord => offWord.toLowerCase() === lowerWord)) return;
+        const isExact = vocab.detect.some(d => d.toLowerCase() === lowerWord);
+        const isAll = vocab.detectAll.some(allWord => lowerWord.includes(allWord.toLowerCase()));
         if (isExact || isAll) results.push(vocab);
     });
     return results;
+}
+
+// ==========================================
+// DÉTECTION DE MOTS-CLÉS (v2)
+// ==========================================
+
+// Langues CJK : matching par sous-chaîne pure (pas de frontière de mot)
+const CJK_LANGS = new Set(['ja', 'zh']);
+
+// Séparateurs pour les langues à espaces (non-CJK)
+const WORD_SEPARATORS = new Set([
+    ' ', '\t', '\n', '\r', '\u00a0',
+    '.', ',', ';', ':', '!', '?', '…',
+    '"', "'", '«', '»', '„', '“', '”', '‹', '›',
+    '-', '–', '—',
+    '(', ')', '[', ']', '{', '}',
+    '/', '\\', '|',
+    '@', '&', '*', '+', '='
+]);
+
+function isCjkLang(lang) {
+    return CJK_LANGS.has(lang);
+}
+
+function isSeparatorChar(ch) {
+    return WORD_SEPARATORS.has(ch);
+}
+
+// Trouve toutes les occurrences de `term` dans `text` (insensible à la casse).
+// - requireBoundary=true  : mode "mot" (frontières obligatoires)
+// - requireBoundary=false : mode sous-chaîne pure
+// - CJK : frontière jamais vérifiée
+function findTermOccurrences(text, term, lang, requireBoundary) {
+    if (!term) return [];
+    const lowerText = text.toLowerCase();
+    const lowerTerm = term.toLowerCase();
+    const checkBoundary = requireBoundary && !isCjkLang(lang);
+
+    // Bornes "mot" du terme (ignore les séparateurs en début/fin du terme)
+    let firstNonSep = 0;
+    while (firstNonSep < term.length && isSeparatorChar(term[firstNonSep])) firstNonSep++;
+    let lastNonSep = term.length - 1;
+    while (lastNonSep >= 0 && isSeparatorChar(term[lastNonSep])) lastNonSep--;
+    if (firstNonSep > lastNonSep) return [];
+
+    const results = [];
+    let idx = 0;
+    while ((idx = lowerText.indexOf(lowerTerm, idx)) !== -1) {
+        const start = idx;
+        const end = idx + term.length;
+        let valid = true;
+        if (checkBoundary) {
+            const beforeOk = (firstNonSep > 0)
+                ? true
+                : (start === 0 || isSeparatorChar(text[start - 1]));
+            const afterOk = (lastNonSep < term.length - 1)
+                ? true
+                : (end === text.length || isSeparatorChar(text[end]));
+            valid = beforeOk && afterOk;
+        }
+        if (valid) results.push({ start, end });
+        idx += 1;
+    }
+    return results;
+}
+
+// Collecte tous les matches valides dans un texte.
+function collectMatchesInText(text) {
+    if (!text) return [];
+
+    const offOccurrences = [];
+    vocabDictionary.forEach(vocab => {
+        vocab.detectOff.forEach(term => {
+            findTermOccurrences(text, term, vocab.lang, true)
+                .forEach(o => offOccurrences.push(o));
+        });
+    });
+
+    const matches = [];
+    vocabDictionary.forEach(vocab => {
+        const isCjk = isCjkLang(vocab.lang);
+        vocab.detect.forEach(term => {
+            findTermOccurrences(text, term, vocab.lang, true)
+                .forEach(o => matches.push({ ...o, source: 'detect' }));
+        });
+        // detect-all : ignoré pour CJK, sous-chaîne pure pour non-CJK
+        if (!isCjk) {
+            vocab.detectAll.forEach(term => {
+                findTermOccurrences(text, term, vocab.lang, false)
+                    .forEach(o => matches.push({ ...o, source: 'detect-all' }));
+            });
+        }
+    });
+
+    const filtered = matches.filter(m =>
+        !offOccurrences.some(off => m.start < off.end && m.end > off.start)
+    );
+
+    filtered.sort((a, b) => {
+        const lenDiff = (b.end - b.start) - (a.end - a.start);
+        if (lenDiff !== 0) return lenDiff;
+        if (a.source !== b.source) return a.source === 'detect' ? -1 : 1;
+        return a.start - b.start;
+    });
+
+    const accepted = [];
+    filtered.forEach(m => {
+        if (!accepted.some(acc => m.start < acc.end && m.end > acc.start)) {
+            accepted.push(m);
+        }
+    });
+
+    accepted.sort((a, b) => a.start - b.start);
+    return accepted;
 }
 
 function highlightText(html) {
@@ -38,55 +156,37 @@ function highlightText(html) {
     const div = document.createElement('div');
     div.innerHTML = html;
 
-    let detectTerms = [], detectAllTerms = [], offTerms = [];
-    vocabDictionary.forEach(vocab => {
-        detectTerms = detectTerms.concat(vocab.detect);
-        detectAllTerms = detectAllTerms.concat(vocab.detectAll);
-        offTerms = offTerms.concat(vocab.detectOff);
-    });
-    detectTerms = [...new Set(detectTerms.filter(t => t))];
-    detectAllTerms = [...new Set(detectAllTerms.filter(t => t))];
-    offTerms = [...new Set(offTerms.filter(t => t))];
-
-    if (detectTerms.length === 0 && detectAllTerms.length === 0) return html;
-
-    const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
     const walker = document.createTreeWalker(div, NodeFilter.SHOW_TEXT, null, false);
-    let node; const nodesToReplace = [];
-    while (node = walker.nextNode()) nodesToReplace.push(node);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) textNodes.push(node);
 
-    nodesToReplace.forEach(textNode => {
+    textNodes.forEach(textNode => {
         const text = textNode.nodeValue;
-        const segments = segmenter.segment(text);
+        if (!text) return;
+
+        const matches = collectMatchesInText(text);
+        if (matches.length === 0) return;
+
         const fragment = document.createDocumentFragment();
-        let hasMatch = false;
-
-        for (const { segment } of segments) {
-            const word = segment;
-            const isExact = detectTerms.includes(word);
-            const isAll = detectAllTerms.some(term => word.includes(term));
-
-            if (isExact || isAll) {
-                let isOff = false;
-                if (!isExact) {
-                    for (const offWord of offTerms) {
-                        if (word.includes(offWord)) { isOff = true; break; }
-                    }
-                }
-                if (!isOff) {
-                    const span = document.createElement('span');
-                    span.className = 'detect-word';
-                    span.setAttribute('data-text', word);
-                    span.textContent = word;
-                    fragment.appendChild(span);
-                    hasMatch = true;
-                    continue;
-                }
+        let cursor = 0;
+        matches.forEach(m => {
+            if (m.start > cursor) {
+                fragment.appendChild(document.createTextNode(text.slice(cursor, m.start)));
             }
-            fragment.appendChild(document.createTextNode(word));
+            const span = document.createElement('span');
+            span.className = 'detect-word';
+            span.setAttribute('data-text', text.slice(m.start, m.end));
+            span.textContent = text.slice(m.start, m.end);
+            fragment.appendChild(span);
+            cursor = m.end;
+        });
+        if (cursor < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(cursor)));
         }
-        if (hasMatch) textNode.parentNode.replaceChild(fragment, textNode);
+        textNode.parentNode.replaceChild(fragment, textNode);
     });
+
     return div.innerHTML;
 }
 
@@ -501,4 +601,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v9");
+console.log("ui.js > v10");
