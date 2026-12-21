@@ -104,6 +104,83 @@ function getGeneratedForms(base, lang, pos, front) {
     return results;
 }
 
+// Traduit un tag via TAG_INFO dans la langue cible
+function getTagLabel(tag, lang) {
+    if (typeof TAG_INFO === 'undefined') return tag;
+    for (const group of Object.values(TAG_INFO)) {
+        if (group[tag]) {
+            return group[tag][lang] || group[tag].en || tag;
+        }
+    }
+    return tag;
+}
+
+// Génère les cartes forms-xx à partir des cartes voc-xx
+function generateFormsCards() {
+    if (typeof GRAMMAR_RULES === 'undefined') return;
+    if (typeof GODAN_STEMS === 'undefined') return;
+
+    const vocCards = allCards.filter(c => c.type.startsWith('voc'));
+    const generated = [];
+
+    vocCards.forEach(card => {
+        const { langKey } = parseCardType(card.type);
+        if (!langKey) return;
+
+        const parsedAns = card.answer ? parseTranslation(card.answer) : null;
+        const pos = parsedAns ? parsedAns.note : null;
+        if (!pos) return;
+
+        const found = findGrammarNode(langKey, pos);
+        if (!found) return;
+        const { node, parent } = found;
+
+        const common = (parent && Array.isArray(parent.common)) ? parent.common : [];
+        const variations = [...common, ...(node.variations || [])];
+        if (variations.length === 0) return;
+
+        let baseList = [];
+        if (typeof card.base === 'string') {
+            baseList = card.base.split(',').map(s => s.trim()).filter(Boolean);
+        } else if (Array.isArray(card.base)) {
+            baseList = card.base;
+        }
+        if (baseList.length === 0) baseList = [card.front];
+
+        const isGodan = node.base_change === 'godan';
+        const lastKana = card.front ? card.front.slice(-1) : null;
+
+        baseList.forEach((base, bIdx) => {
+            variations.forEach((v, idx) => {
+                let stem = base;
+                if (v.row && isGodan) {
+                    if (!lastKana || !GODAN_STEMS[lastKana]) return;
+                    const rowChar = GODAN_STEMS[lastKana][v.row];
+                    if (!rowChar) return;
+                    stem = base + rowChar;
+                }
+                const form = stem + (v.suffix || '');
+                if (!form) return;
+
+                generated.push({
+                    id: `${card.id}_forms_${bIdx}_${idx}`,
+                    type: `forms-${langKey}`,
+                    front: card.front,
+                    answer: form,
+                    tags: Array.isArray(v.tags) ? v.tags : [],
+                    grammarSourceId: card.id,
+                    date: card.date,
+                    deckId: card.deckId,
+                    deckName: card.deckName,
+                    theme: card.theme
+                });
+            });
+        });
+    });
+
+    allCards = allCards.concat(generated);
+}
+
 // ==========================================
 // RECHERCHE DE TERMES
 // ==========================================
@@ -443,6 +520,18 @@ function renderCard(card) {
         frontFlags.appendChild(createThemeBadge(card.theme));
     }
 
+        // Tags pour les cartes forms
+    if (card.type.startsWith('forms') && Array.isArray(card.tags)) {
+        const langKey = getLangKeyFromType(card.type);
+        card.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'theme-badge';
+            span.style.marginRight = '4px';
+            span.textContent = getTagLabel(tag, langKey);
+            frontFlags.appendChild(span);
+        });
+    }
+
     // === CAS SPÉCIAL : CODING INVERSÉ ===
     if (card.isCodingReversed) {
         renderCodingReversedBack(card);
@@ -697,4 +786,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v13");
+console.log("ui.js > v14");
