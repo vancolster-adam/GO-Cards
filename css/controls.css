@@ -49,6 +49,17 @@
 }
 .btn-validate:hover { background-color: rgba(59, 130, 246, 0.2); }
 
+.btn-restart {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 2px solid #3b82f6;
+    font-size: 2rem;
+}
+.btn-restart:hover { background-color: rgba(59, 130, 246, 0.2); }
+
+/* =========================================
+   BADGES CLIQUABLES (exclusion langue)
+   ========================================= */
 .flag-badge {
     cursor: pointer;
 }
@@ -59,20 +70,12 @@
     opacity: 0.65;
 }
 
-.btn-restart {
-    background-color: rgba(59, 130, 246, 0.1);
-    color: #3b82f6;
-    border: 2px solid #3b82f6;
-    font-size: 2rem;
-}
-.btn-restart:hover { background-color: rgba(59, 130, 246, 0.2); }
-
 /* =========================================
    BANDEAU DE FILTRES
    ========================================= */
 .filter-banner {
     background-color: #0f172a;
-    padding: 10px 20px 22px 20px;   /* ⬅ 22px en bas au lieu de 10px */
+    padding: 10px 20px 22px 20px;
     border-top: 1px solid #1e293b;
     display: flex;
     flex-direction: column;
@@ -235,61 +238,71 @@
    FILTRE DE NIVEAUX (PC)
    ========================================= */
 .card-stage {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 24px;
+    position: relative;
     width: 100%;
-    max-width: 1120px;
+    max-width: min(900px, calc(100vw - 180px)); /* garde la place pour le panneau à droite */
     height: 55vh;
+    flex-shrink: 0;
 }
 
 .card-stage .card-container {
+    width: 100%;
+    max-width: 100%;
     height: 100%;
-    flex: 1;
-    min-width: 0;
 }
 
 .level-filter {
-    width: 170px;
-    flex-shrink: 0;
-    background-color: #1e293b;
-    border-radius: 20px;
-    padding: 18px 12px;
+    position: absolute;
+    left: calc(100% + 20px);   /* flotte à droite sans décaler la carte */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 96px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    gap: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    gap: 4px;
+    padding: 8px 6px;
+    background: rgba(30, 41, 59, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    opacity: 0.75;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+.level-filter:hover {
+    opacity: 1;
+    background: rgba(30, 41, 59, 0.65);
 }
 
 .level-filter-title {
-    font-size: 0.75rem;
-    color: #94a3b8;
+    font-size: 0.58rem;
+    color: #64748b;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     text-align: center;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
 }
 
 .level-btn {
-    padding: 10px 8px;
-    border-radius: 12px;
+    padding: 4px 6px;
+    border-radius: 7px;
     border: 1px solid transparent;
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #cbd5e1;
-    font-size: 0.9rem;
+    background-color: transparent;
+    color: #64748b;
+    font-size: 0.72rem;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
+    text-align: center;
 }
+
 .level-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
 }
+
 .level-btn.active {
-    background-color: rgba(16, 185, 129, 0.15);
+    background-color: rgba(16, 185, 129, 0.14);
     color: #10b981;
-    border-color: #10b981;
+    border-color: rgba(16, 185, 129, 0.45);
 }
