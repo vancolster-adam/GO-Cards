@@ -672,85 +672,61 @@ function renderCard(card) {
     });
 }
 
-// Affiche la zone de saisie sur le recto pour les cartes forms (pas de flip)
 function renderFormsInput(card) {
     const frontFace = frontText.closest('.card-face');
     if (!frontFace) return;
-
     const old = frontFace.querySelector('#formsInputContainer');
     if (old) old.remove();
 
     const container = document.createElement('div');
     container.id = 'formsInputContainer';
-    container.className = 'coding-reverse';
-    container.style.marginTop = '20px';
-    container.style.maxWidth = '500px';
 
-    const textarea = document.createElement('textarea');
-    textarea.className = 'coding-reverse-input';
-    textarea.placeholder = 'Type the form...';
-    textarea.rows = 1;
-    textarea.spellcheck = false;
+    const row = document.createElement('div');
+    row.className = 'answer-row forms-row';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'forms-input';
+    input.placeholder = 'Type the form...';
+    input.spellcheck = false;
+    input.autocomplete = 'off';
 
     const btn = document.createElement('button');
-    btn.className = 'coding-reverse-validate';
     btn.type = 'button';
-    btn.textContent = 'Check';
+    btn.className = 'forms-check';
+    btn.textContent = '✓';
 
-    const result = document.createElement('div');
-    result.className = 'coding-reverse-result';
+    row.appendChild(input);
+    row.appendChild(btn);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'forms-feedback';
 
     const doCheck = () => {
-        const userVal = normalizeCode(textarea.value).toLowerCase();
+        const userVal = normalizeCode(input.value).toLowerCase();
         const correctVal = normalizeCode(card.answer || '').toLowerCase();
+        if (!userVal) return;
 
-        result.innerHTML = '';
+        feedback.classList.remove('ok', 'ko', 'is-visible');
         if (userVal === correctVal) {
-            const ok = document.createElement('div');
-            ok.className = 'coding-correct';
-            ok.textContent = '✓ Correct!';
-            result.appendChild(ok);
+            feedback.classList.add('ok', 'is-visible');
+            feedback.textContent = '✓ Correct';
         } else {
-            const ko = document.createElement('div');
-            ko.className = 'coding-wrong';
-            ko.textContent = '✕ Incorrect';
-
-            const lab = document.createElement('div');
-            lab.className = 'coding-correct-answer';
-            lab.textContent = 'Correct answer:';
-
-            const pre = document.createElement('pre');
-            pre.className = 'coding-code-block';
-            pre.textContent = card.answer || '';
-
-            result.appendChild(ko);
-            result.appendChild(lab);
-            result.appendChild(pre);
+            feedback.classList.add('ko', 'is-visible');
+            feedback.textContent = '✕ ' + (card.answer || '');
         }
-        result.classList.add('is-visible');
     };
 
-    btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        doCheck();
+    btn.addEventListener('click', (e) => { e.stopPropagation(); doCheck(); });
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); doCheck(); }
     });
+    row.addEventListener('click', (e) => e.stopPropagation());
 
-    textarea.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            e.stopPropagation();
-            doCheck();
-        }
-    });
-
-    container.appendChild(textarea);
-    container.appendChild(btn);
-    container.appendChild(result);
-    container.addEventListener('click', (e) => e.stopPropagation());
-
+    container.appendChild(row);
+    container.appendChild(feedback);
     frontFace.appendChild(container);
 }
-
 // ==========================================
 // CODING INVERSÉ (verso)
 // ==========================================
@@ -877,4 +853,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v15");
+console.log("ui.js > v17");
