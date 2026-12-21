@@ -9,8 +9,6 @@ window.DECK_DATA.push(  {
 //         EL
 // ========================================== 
       {
-        "front": "Eller", "answer": "Or ;; nt: conjunction ;; tr: él-ler",
-        "detect": "eller"
-      }
+        "front": "Eller", "answer": "Or ;; nt: conjunction ;; tr: él-ler",      }
     ]
 });
