@@ -86,7 +86,7 @@ const GRAMMAR_RULES = {
         { row: 'i', suffix: 'ました',       tags: ['honor', 'past'], level: 1  },
         { row: 'i', suffix: 'ません',       tags: ['honor', 'neg', 'pres'], level: 1  },
         { row: 'i', suffix: 'ませんでした',  tags: ['honor', 'neg', 'past'], level: 1  },
-        { row: 'i', suffix: 'ましょう',     tags: ['honor', 'vol'], , level: 1  },
+        { row: 'i', suffix: 'ましょう',     tags: ['honor', 'vol'], level: 1  },
         { row: 'a', suffix: 'ない',         tags: ['neg', 'pres'], level: 1  },
         { row: 'a', suffix: 'なかった',     tags: ['neg', 'past'], level: 1  },
         { row: 't', suffix: 'た',           tags: ['past'], level: 1  },
@@ -100,7 +100,7 @@ const GRAMMAR_RULES = {
           { suffix: 'れば',   tags: ['cond'] },
           { suffix: 'よう',   tags: ['vol'] },
           { suffix: 'ろ',     tags: ['imp'], level: 2 },
-          { suffix: 'られる', tags: ['potential'], level: 3}
+          { suffix: 'られる', tags: ['potential'], level: 3 }
         ]
       },
 
