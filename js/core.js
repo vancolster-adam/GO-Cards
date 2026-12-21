@@ -244,10 +244,10 @@ function parseCardType(type) {
 // Clés qui ne sont JAMAIS des langues
 const NON_LANG_KEYS = [
     'id', 'type', 'date', 'front', 'deckId', 'deckName', 'theme',
-    'answer', 'detect', 'detect-only', 'detect-all', 'detect-off', 'base',
+    'answer', 'detect', 'detect-only', 'detect-all', 'detect-off',
+    'base', 'level', 'tags', 'grammarSourceId',
     'isReversed', 'reversedLang', 'originalText', 'originalTrad',
-    'isCodingReversed', 'originalCode',
-    'tags', 'grammarSourceId', 'level'
+    'isCodingReversed', 'originalCode'
 ];
 
 // Type d'une carte (ex: "voc-sv" → "voc")
