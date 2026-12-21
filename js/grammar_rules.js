@@ -1,23 +1,117 @@
-// grammar_rules.js
-// Tags courts (anglais) :
-//   inf, imp, pres, pret, sup, pres_pass, pret_pass, sup_pass, inf_pass,
-//   pres_part, ppart_utr, ppart_neu, ppart_pl
-// (la correspondance tag -> mot complet par langue viendra plus tard)
+// ==========================================
+// TAGS : 1 tag = 1 notion (atomique)
+// ==========================================
+const TAG_INFO = {
+  tense: {
+    pres: { sv: 'presens',    ja: '現在' },
+    pret: { sv: 'preteritum' },
+    past: { ja: '過去' }
+  },
+  polarity: {
+    neg: { sv: 'negation', ja: '否定' }
+  },
+  honorific: {
+    honor: { sv: 'artig', ja: '丁寧形' }
+  },
+  mood: {
+    imp:       { sv: 'imperativ', ja: '命令形' },
+    cond:      { ja: '条件形' },
+    vol:       { ja: '意志形' },
+    potential: { ja: '可能形' }
+  },
+  voice: {
+    pass: { sv: 'passiv', ja: '受身' }
+  },
+  nonfinite: {
+    inf:  { sv: 'infinitiv' },
+    sup:  { sv: 'supinum' },
+    part: { sv: 'particip' },
+    te:   { ja: 'て形' }
+  },
+  form: {
+    term: { ja: '終止形' },
+    attr: { ja: '連体形' }
+  },
+  number: {
+    pl: { sv: 'plural' }
+  },
+  gender: {
+    utr:  { sv: 'utrum' },
+    neut: { sv: 'neutrum' }
+  }
+};
 
+// ==========================================
+// GODAN : transformation de la base selon la rangée
+// ==========================================
+const GODAN_STEMS = {
+  'う': { u: 'う', i: 'い', a: 'わ', e: 'え', o: 'お', t: 'っ' },
+  'く': { u: 'く', i: 'き', a: 'か', e: 'け', o: 'こ', t: 'い' },
+  'ぐ': { u: 'ぐ', i: 'ぎ', a: 'が', e: 'げ', o: 'ご', t: 'い' },
+  'す': { u: 'す', i: 'し', a: 'さ', e: 'せ', o: 'そ', t: 'し' },
+  'つ': { u: 'つ', i: 'ち', a: 'た', e: 'て', o: 'と', t: 'っ' },
+  'ぬ': { u: 'ぬ', i: 'に', a: 'な', e: 'ね', o: 'の', t: 'ん' },
+  'ぶ': { u: 'ぶ', i: 'び', a: 'ば', e: 'べ', o: 'ぼ', t: 'ん' },
+  'む': { u: 'む', i: 'み', a: 'ま', e: 'め', o: 'も', t: 'ん' },
+  'る': { u: 'る', i: 'り', a: 'ら', e: 'れ', o: 'ろ', t: 'っ' }
+};
+
+// ==========================================
+// RÈGLES DE GÉNÉRATION
+// ==========================================
 const GRAMMAR_RULES = {
   sv: {
     verb: {
       'grupp 1': {
+        base_change: null,
         variations: [
           { suffix: 'a',    tags: ['inf', 'imp'] },
-          { suffix: 'ad',   tags: ['ppart_utr'] },
-          { suffix: 'ade',  tags: ['pret', 'ppart_pl'] },
-          { suffix: 'ades', tags: ['pret_pass'] },
-          { suffix: 'ande', tags: ['pres_part'] },
+          { suffix: 'ad',   tags: ['part', 'pret', 'utr'] },
+          { suffix: 'ade',  tags: ['pret', 'part', 'pl'] },
+          { suffix: 'ades', tags: ['pret', 'pass'] },
+          { suffix: 'ande', tags: ['part', 'pres'] },
           { suffix: 'ar',   tags: ['pres'] },
-          { suffix: 'as',   tags: ['inf_pass', 'pres_pass'] },
-          { suffix: 'at',   tags: ['sup', 'ppart_neu'] },
-          { suffix: 'ats',  tags: ['sup_pass'] },
+          { suffix: 'as',   tags: ['inf', 'pres', 'pass'] },
+          { suffix: 'at',   tags: ['sup', 'part', 'pret', 'neut'] },
+          { suffix: 'ats',  tags: ['sup', 'pass'] }
+        ]
+      }
+    }
+  },
+
+  ja: {
+    '動詞': {
+      common: [
+        { row: 'i', suffix: 'ます',         tags: ['honor', 'pres'] },
+        { row: 'i', suffix: 'ました',       tags: ['honor', 'past'] },
+        { row: 'i', suffix: 'ません',       tags: ['honor', 'neg', 'pres'] },
+        { row: 'i', suffix: 'ませんでした',  tags: ['honor', 'neg', 'past'] },
+        { row: 'i', suffix: 'ましょう',     tags: ['honor', 'vol'] },
+        { row: 'a', suffix: 'ない',         tags: ['neg', 'pres'] },
+        { row: 'a', suffix: 'なかった',     tags: ['neg', 'past'] },
+        { row: 't', suffix: 'た',           tags: ['past'] },
+        { row: 't', suffix: 'て',           tags: ['te'] }
+      ],
+
+      '一段動詞': {
+        base_change: null,
+        variations: [
+          { suffix: 'る',     tags: ['term', 'attr'] },
+          { suffix: 'れば',   tags: ['cond'] },
+          { suffix: 'よう',   tags: ['vol'] },
+          { suffix: 'ろ',     tags: ['imp'] },
+          { suffix: 'られる', tags: ['potential'] }
+        ]
+      },
+
+      '五段動詞': {
+        base_change: 'godan',
+        variations: [
+          { row: 'u', suffix: '',   tags: ['term', 'attr'] },
+          { row: 'e', suffix: 'ば', tags: ['cond'] },
+          { row: 'o', suffix: 'う', tags: ['vol'] },
+          { row: 'e', suffix: '',   tags: ['imp'] },
+          { row: 'e', suffix: 'る', tags: ['potential'] }
         ]
       }
     }
