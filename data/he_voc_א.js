@@ -5,9 +5,16 @@ window.DECK_DATA.push(  {
     "defaultType": "voc-he",
     "defaultDate": "23/12/2026", // from quizlet around 2025 or early 2026
     "cards": [
-      {
-        "front": "אדמה", "answer": "Land, earth ;; tr: adama",
-        "detect-only": "אדמה"
-      },  
+// ==========================================
+//         A+D
+// ========================================== 
+        {
+            "front": "אדמה", "answer": "Land, earth ;; tr: adama",
+            "detect-only": "אדמה"
+        },  
+        {
+            "front": "לאכול", "answer": "To eat ;; tr: le-aχol",
+            "base": "אכול", 
+        }
     ]
 });
