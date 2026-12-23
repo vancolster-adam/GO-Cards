@@ -556,14 +556,6 @@ function renderCard(card) {
         return;
     }
 
-    // Badge de thème au verso
-    if (card.theme) {
-        const themeHeader = document.createElement('div');
-        themeHeader.style.cssText = 'display:flex;justify-content:center;margin-bottom:10px;';
-        themeHeader.appendChild(createThemeBadge(card.theme));
-        answersContainer.appendChild(themeHeader);
-    }
-
     languesCibles.forEach(langue => {
         const textKey = singleAnswer ? 'answer' : langue;
         const parsed = parseTranslation(card[textKey]);
@@ -741,12 +733,6 @@ function renderFormsInput(card) {
 // CODING INVERSÉ (verso)
 // ==========================================
 function renderCodingReversedBack(card) {
-    if (card.theme) {
-        const themeHeader = document.createElement('div');
-        themeHeader.style.cssText = 'display:flex;justify-content:center;margin-bottom:10px;';
-        themeHeader.appendChild(createThemeBadge(card.theme));
-        answersContainer.appendChild(themeHeader);
-    }
 
     // Révélation directe (clic ✕ sans flip)
     if (uiState === 'revealed') {
@@ -869,4 +855,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v3");
+console.log("ui.js > v3.1");
