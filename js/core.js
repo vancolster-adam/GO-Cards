@@ -108,6 +108,7 @@ const langInfo = {
 // ==========================================
 const frontText = document.getElementById('frontText');
 const frontFlags = document.getElementById('frontFlags');
+const backFlags = document.getElementById('backFlags');
 const answersContainer = document.getElementById('answersContainer');
 const cardInner = document.getElementById('cardInner');
 const btnTrue = document.getElementById('btnTrue');
@@ -289,9 +290,9 @@ function isSingleAnswerType(type) {
         || type.startsWith('cd') || type.startsWith('forms');
 }
 
-// Types inversables (recto/verso) : trad et voc-xx
+// Types inversables (recto/verso) : trad, voc et def
 function isReversibleType(type) {
-    return type === 'trad' || type.startsWith('voc');
+    return type === 'trad' || type.startsWith('voc') || type.startsWith('def');
 }
 
 // Langue cible pour les types mono-réponse
@@ -333,4 +334,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v2");
+console.log("core.js > v3");
