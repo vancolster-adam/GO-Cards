@@ -84,8 +84,8 @@ let sessionCards = [];
 let currentCard = null;
 let isAnimating = false;
 let vocabDictionary = [];
-let pendingFalseReveal = false;
-let codingRevealAnswer = false;   // ✕ sans retour (coding inversé : affichage direct)
+let uiState = 'question';    // 'question' | 'revealed' | 'checked' | 'done' | 'hidden'
+let formsCheckResult = null; // null | 'correct' | 'wrong'
 let selectedLevel = null;   // null = tous les niveaux
 
 const DELAY_10M = 10 * 1000;
@@ -333,4 +333,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v15");
+console.log("core.js > v16");
