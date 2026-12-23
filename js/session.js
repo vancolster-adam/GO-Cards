@@ -274,8 +274,9 @@ function onBadgeClick(langue) {
         const stillThere = sessionCards.find(c => c.id === currentCard.id);
         if (stillThere && matchesLevelFilter(stillThere) && stillThere.overallDueTime !== Infinity) {
             currentCard = stillThere;
+            formsCheckResult = null;
+            setButtons('question');
             renderCard(currentCard);
-            resetActionButtons();
             return;
         }
     }
@@ -467,16 +468,13 @@ function updateSession() {
 
     if (cardsToReview.length === 0) {
         currentCard = null;
-        codingRevealAnswer = false;
+        formsCheckResult = null;
         frontText.classList.remove('code-front');
         frontText.textContent = "🎉 Terminé pour cette sélection !";
         frontText.style.color = "#94a3b8";
         frontFlags.innerHTML = '';
         answersContainer.innerHTML = '';
-        btnTrue.style.display = 'none';
-        btnFalse.style.display = 'none';
-        btnValidate.style.display = 'none';
-        btnRestart.style.display = 'flex';
+        setButtons('done');
         if (cardInner.classList.contains('is-flipped')) cardInner.classList.remove('is-flipped');
         return;
     }
@@ -485,23 +483,20 @@ function updateSession() {
     const nextCard = cardsToReview[0];
     if (nextCard.overallDueTime > now) nextCard.overallDueTime = now;
     currentCard = nextCard;
-    codingRevealAnswer = false;
+    formsCheckResult = null;
 
     if (cardInner.classList.contains('is-flipped')) {
         isAnimating = true;
         cardInner.classList.remove('is-flipped');
-        btnTrue.style.display = 'none';
-        btnFalse.style.display = 'none';
-        btnValidate.style.display = 'none';
-        btnRestart.style.display = 'none';
+        setButtons('hidden');
         setTimeout(() => {
+            setButtons('question');
             renderCard(currentCard);
-            resetActionButtons();
             isAnimating = false;
         }, 600);
     } else {
+        setButtons('question');
         renderCard(currentCard);
-        resetActionButtons();
     }
 }
 
@@ -534,4 +529,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v16");
+console.log("session.js > v2");
