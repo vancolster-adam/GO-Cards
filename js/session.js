@@ -184,7 +184,7 @@ function buildDeckWithReversal(deck) {
     const reversedDeck = [];
     deck.forEach(card => {
         if (isReversibleType(card.type)) {
-            if (card.type.startsWith('voc')) {
+            if (card.type.startsWith('voc') || card.type.startsWith('def')) {
                 const parsedTrad = parseTranslation(card.answer);
                 const langKey = getLangKeyFromType(card.type);
                 const revCard = {
@@ -529,4 +529,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v2");
+console.log("session.js > v3");
