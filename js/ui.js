@@ -489,7 +489,6 @@ function normalizeCode(str) {
 // RENDU DE LA CARTE
 // ==========================================
 function renderCard(card) {
-    pendingFalseReveal = false;
     frontText.textContent = decodeHtmlEntities(card.front);
     const isCodeCard = isCodingType(card.type) && !card.isCodingReversed;
     frontText.classList.toggle('code-front', isCodeCard);
@@ -713,10 +712,13 @@ function renderFormsInput(card) {
         if (userVal === correctVal) {
             feedback.classList.add('ok', 'is-visible');
             feedback.textContent = '✓ Correct';
+            formsCheckResult = 'correct';
         } else {
             feedback.classList.add('ko', 'is-visible');
             feedback.textContent = '✕ ' + (card.answer || '');
+            formsCheckResult = 'wrong';
         }
+        setButtons('checked');
     };
 
     btn.addEventListener('click', (e) => { e.stopPropagation(); doCheck(); });
@@ -741,7 +743,7 @@ function renderCodingReversedBack(card) {
     }
 
     // Révélation directe (clic ✕ sans flip)
-    if (codingRevealAnswer) {
+    if (uiState === 'revealed') {
         const container = document.createElement('div');
         container.className = 'coding-reverse';
 
@@ -793,6 +795,7 @@ function renderCodingReversedBack(card) {
             ok.className = 'coding-correct';
             ok.textContent = '✓ Correct!';
             result.appendChild(ok);
+            formsCheckResult = 'correct';
         } else {
             const ko = document.createElement('div');
             ko.className = 'coding-wrong';
@@ -809,8 +812,10 @@ function renderCodingReversedBack(card) {
             result.appendChild(ko);
             result.appendChild(lab);
             result.appendChild(pre);
+            formsCheckResult = 'wrong';
         }
         result.classList.add('is-visible');
+        setButtons('checked');
     });
 
     container.appendChild(label);
@@ -825,11 +830,12 @@ function renderCodingReversedBack(card) {
 // ==========================================
 // BOUTONS & FLIP
 // ==========================================
-function resetActionButtons() {
-    btnTrue.style.display = 'flex';
-    btnFalse.style.display = 'flex';
-    btnValidate.style.display = 'none';
-    btnRestart.style.display = 'none';
+function setButtons(state) {
+    uiState = state;
+    btnTrue.style.display = (state === 'question') ? 'flex' : 'none';
+    btnFalse.style.display = (state === 'question') ? 'flex' : 'none';
+    btnValidate.style.display = (state === 'revealed' || state === 'checked') ? 'flex' : 'none';
+    btnRestart.style.display = (state === 'done') ? 'flex' : 'none';
 }
 
 function updateActionButtons() {
@@ -838,13 +844,15 @@ function updateActionButtons() {
     if (checkboxes.length <= 1) return;
 
     const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
-    if (checkedCount > 0) {
-        btnTrue.style.display = 'none';
-        btnFalse.style.display = 'none';
-        btnValidate.style.display = 'flex';
-    } else {
-        resetActionButtons();
-    }
+    setButtons(checkedCount > 0 ? 'checked' : 'question');
+}
+
+function revealFormsAnswer() {
+    const feedback = document.querySelector('#formsInputContainer .forms-feedback');
+    if (!feedback) return;
+    feedback.classList.remove('ok', 'ko', 'is-visible');
+    feedback.classList.add('ko', 'is-visible');
+    feedback.textContent = '✕ ' + (currentCard.answer || '');
 }
 
 function flipCard() {
@@ -855,4 +863,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v19");
+console.log("ui.js > v2");
