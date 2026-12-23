@@ -44,6 +44,9 @@
     }
 
     .card-face { padding: 16px 12px; border-radius: 14px; }
+    .card-back { padding: 0; }
+    .card-back-scroll { padding: 16px 12px; }
+    .card-back .badges-container { padding: 0 0 10px; }
 
     .question-text {
         font-size: 1.4rem;
@@ -63,7 +66,7 @@
     .answer-note { font-size: 0.72rem; }
     .answer-row input[type="checkbox"] { width: 18px; height: 18px; }
 
-    .flags-container { bottom: 12px; gap: 6px; }
+    .badges-container { bottom: 12px; gap: 6px; }
     .flag-badge { width: 28px; height: 21px; font-size: 0.62rem; border-radius: 4px; }
     .theme-badge { font-size: 0.62rem; padding: 1px 7px; }
 
