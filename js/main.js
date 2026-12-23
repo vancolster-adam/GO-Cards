@@ -29,41 +29,51 @@ btnTrue.onclick = () => handleAnswer('all_true');
 
 btnFalse.onclick = () => {
     if (!currentCard || isAnimating) return;
-    
-    // FORMS : pas de reveal/flip, notation directe
+    if (uiState !== 'question') return;
+
+    // FORMS : révéler la réponse dans le feedback, puis ➔
     if (currentCard.type && currentCard.type.startsWith('forms')) {
-        handleAnswer('all_false');
+        revealFormsAnswer();
+        setButtons('revealed');
         return;
     }
 
-    // Carte non retournée → révéler la réponse et afficher le bouton bleu
-    if (!cardInner.classList.contains('is-flipped') && btnFalse.style.display !== 'none') {
-        if (currentCard.isCodingReversed) {
-            // Coding inversé : pas de saisie, on montre directement le code attendu
-            codingRevealAnswer = true;
-            renderCard(currentCard);              // re-render le verso avec la réponse
-            cardInner.classList.add('is-flipped'); // puis on retourne
-        } else {
-            pendingFalseReveal = true;
-            flipCard();
-        }
-        btnTrue.style.display = 'none';
-        btnFalse.style.display = 'none';
-        btnValidate.style.display = 'flex';
+    // CODING INVERSÉ : toujours révéler (le texte de la question n'est pas la réponse)
+    if (currentCard.isCodingReversed) {
+        uiState = 'revealed';
+        renderCard(currentCard);
+        cardInner.classList.add('is-flipped');
+        setButtons('revealed');
         return;
     }
 
+    // CARTES NORMAles (trad/voc/gr/read/def)
+    if (!cardInner.classList.contains('is-flipped')) {
+        flipCard();
+        setButtons('revealed');
+        return;
+    }
+
+    // Déjà retournée → réponse déjà visible → marquer faux directement
     handleAnswer('all_false');
 };
 
 btnValidate.onclick = () => {
-    if (pendingFalseReveal || codingRevealAnswer) {
-        pendingFalseReveal = false;
-        codingRevealAnswer = false;
+    if (!currentCard || isAnimating) return;
+
+    if (uiState === 'revealed') {
         handleAnswer('all_false');
         return;
     }
-    handleAnswer('mixed');
+
+    if (uiState === 'checked') {
+        if (currentCard.type === 'trad' && !currentCard.isReversed) {
+            handleAnswer('mixed');
+        } else {
+            handleAnswer(formsCheckResult === 'correct' ? 'all_true' : 'all_false');
+        }
+        return;
+    }
 };
 
 btnRestart.onclick = () => initSession();
@@ -105,4 +115,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v7");
+console.log("main.js > v2");
