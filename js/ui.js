@@ -494,6 +494,7 @@ function renderCard(card) {
     frontText.classList.toggle('code-front', isCodeCard);
     frontText.style.color = isCodeCard ? '#e2e8f0' : '#ffffff';
     frontFlags.innerHTML = '';
+    backFlags.innerHTML = '';
     answersContainer.innerHTML = '';
     const frontFace = frontText.closest('.card-face');
     if (frontFace) {
@@ -521,9 +522,14 @@ function renderCard(card) {
         });
     }
 
-    // Badge de thème au recto (cartes non inversées uniquement)
-    if (!card.isReversed && card.theme) {
+    // Badge de thème au recto (toujours si thème)
+    if (card.theme) {
         frontFlags.appendChild(createThemeBadge(card.theme));
+    }
+
+    // Badge de thème au verso (toujours si thème)
+    if (card.theme) {
+        backFlags.appendChild(createThemeBadge(card.theme));
     }
 
         // Tags pour les cartes forms
@@ -553,7 +559,7 @@ function renderCard(card) {
     // Badge de thème au verso
     if (card.theme) {
         const themeHeader = document.createElement('div');
-        themeHeader.style.cssText = 'display:flex;justify-content:center;margin-bottom:5px;';
+        themeHeader.style.cssText = 'display:flex;justify-content:center;margin-bottom:10px;';
         themeHeader.appendChild(createThemeBadge(card.theme));
         answersContainer.appendChild(themeHeader);
     }
@@ -863,4 +869,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v2");
+console.log("ui.js > v3");
