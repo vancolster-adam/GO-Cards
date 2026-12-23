@@ -39,6 +39,10 @@ window.DECK_DATA.push(  {
         "type": "read-he", "front": "אייל זמיר", 
         "answer": "Eyal Zamir : Appointed Chief of Staff of the IDF in 2024."
       },
+      {
+        "type": "read-he", "front": "בנימין נתניהו", 
+        "answer": "tr: binyamin netanyahu"
+      },
 // ==========================================
 //         Russian
 // ========================================== 
