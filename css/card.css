@@ -159,7 +159,7 @@
 /* =========================================
    BADGES (langue + thème)
    ========================================= */
-.flags-container {
+.badges-container {
     display: flex;
     gap: 10px;
     position: absolute;
