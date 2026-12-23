@@ -41,7 +41,7 @@ window.DECK_DATA.push(  {
       },
       {
         "type": "read-he", "front": "בנימין נתניהו", 
-        "answer": "tr: binyamin netanyahu"
+        "answer": "Benyamin Netanyahou ;; tr: binyamin netanyahu"
       },
 // ==========================================
 //         Russian
