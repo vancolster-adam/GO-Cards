@@ -297,6 +297,13 @@
     border-color: rgba(16, 185, 129, 0.5);
 }
 
+.level-btn.unavailable {
+    background-color: transparent;
+    color: #475569;
+    cursor: default;
+    pointer-events: none;
+}
+
 /* =========================================
    SECTIONS DU POST-SESSION-FILTER
    (Levels / Excluded) — pliage animé via grid rows
