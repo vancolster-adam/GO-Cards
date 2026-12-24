@@ -639,7 +639,7 @@ function updateSession() {
         formsCheckResult = null;
         frontText.classList.remove('code-front');
         frontText.textContent = "🎉 Terminé pour cette sélection !";
-        frontText.style.color = "#94a3b8";
+        frontText.style.color = 'var(--text-subtle)';
         frontFlags.innerHTML = '';
         answersContainer.innerHTML = '';
         setButtons('done');
@@ -697,4 +697,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v14");
+console.log("session.js > v1");
