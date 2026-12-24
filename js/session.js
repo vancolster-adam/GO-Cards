@@ -351,10 +351,14 @@ function buildPostSessionFilter() {
     panel.id = 'postSessionFilter';
     panel.className = 'post-session-filter';
 
-    const title = document.createElement('span');
-    title.className = 'post-session-filter-title';
-    title.textContent = 'Levels';
-    panel.appendChild(title);
+    // === Section 1 : Levels ===
+    const levelsSection = document.createElement('div');
+    levelsSection.className = 'post-session-section';
+
+    const levelsTitle = document.createElement('span');
+    levelsTitle.className = 'post-session-filter-title';
+    levelsTitle.textContent = 'Levels';
+    levelsSection.appendChild(levelsTitle);
 
     const makeBtn = (label, level) => {
         const btn = document.createElement('button');
@@ -369,12 +373,18 @@ function buildPostSessionFilter() {
         return btn;
     };
 
-    panel.appendChild(makeBtn('All', null));
-    [1, 2, 3, 4].forEach(lv => panel.appendChild(makeBtn('Level ' + lv, lv)));
+    levelsSection.appendChild(makeBtn('All', null));
+    [1, 2, 3, 4].forEach(lv => levelsSection.appendChild(makeBtn('Level ' + lv, lv)));
+    panel.appendChild(levelsSection);
 
-    // ---- Section sous-filtre : badges rejetés ----
-    const subSection = document.createElement('div');
-    subSection.className = 'subfilter-section';
+    // === Section 2 : Excluded ===
+    const excludedSection = document.createElement('div');
+    excludedSection.className = 'post-session-section';
+
+    const excludedTitle = document.createElement('span');
+    excludedTitle.className = 'post-session-filter-title';
+    excludedTitle.textContent = 'Excluded';
+    excludedSection.appendChild(excludedTitle);
 
     const rejectedLangs = document.createElement('div');
     rejectedLangs.className = 'badge-filter-container';
@@ -384,9 +394,9 @@ function buildPostSessionFilter() {
     rejectedThemes.className = 'badge-filter-container';
     rejectedThemes.id = 'rejectedThemesFilter';
 
-    subSection.appendChild(rejectedLangs);
-    subSection.appendChild(rejectedThemes);
-    panel.appendChild(subSection);
+    excludedSection.appendChild(rejectedLangs);
+    excludedSection.appendChild(rejectedThemes);
+    panel.appendChild(excludedSection);
 
     stage.appendChild(panel);
     stage.appendChild(cardContainer);
@@ -583,4 +593,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v8");
+console.log("session.js > v9");
