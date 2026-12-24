@@ -10,7 +10,7 @@ window.DECK_DATA.push(  {
 // ========================================== 
       {
         "front": "素敵", "answer": "Lovely, nice, wonderful ;; tr: すてき ;; nt: 形容動詞",
-        "detect-all": "素敵, すてき",
+        "detect-all": "素敵, すてき", "level": "JLPT 3",
       }
     ]
 });
