@@ -379,7 +379,7 @@ function buildPostSessionFilter() {
     panel.id = 'postSessionFilter';
     panel.className = 'post-session-filter';
 
-    // === Section 1 : Levels ===
+    // === Section 1 : Levels (une colonne par système détecté) ===
     const levelsSection = document.createElement('div');
     levelsSection.className = 'post-session-section';
     levelsSection.dataset.section = 'levels';
@@ -392,24 +392,42 @@ function buildPostSessionFilter() {
     levelsHeader.appendChild(levelsTitle);
 
     const levelsContent = document.createElement('div');
-    levelsContent.className = 'post-session-section-content';
+    levelsContent.className = 'post-session-section-content levels-columns';
 
-    const makeBtn = (label, level) => {
+    const makeBtn = (label, dataLevel, system) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'level-btn';
-        btn.dataset.level = level === null ? 'all' : String(level);
+        btn.dataset.level = dataLevel;
+        btn.dataset.system = system;
         btn.textContent = label;
         btn.onclick = (e) => {
             e.stopPropagation();
-            setLevelFilter(level);
+            setLevelFilter(dataLevel === 'all' ? null : dataLevel);
         };
         return btn;
     };
 
-    levelsContent.appendChild(makeBtn('All', null));
-    allLevels.forEach(lv => levelsContent.appendChild(makeBtn('Level ' + lv, lv)));
-    levelsContent.appendChild(makeBtn('Unspecified', 'none'));
+    // Une colonne par système présent dans les données
+    Object.keys(levelsBySystem).forEach(sysKey => {
+        const sys = LEVEL_SYSTEMS[sysKey];
+        const column = document.createElement('div');
+        column.className = 'level-column';
+        column.dataset.system = sysKey;
+
+        const colTitle = document.createElement('span');
+        colTitle.className = 'level-column-title';
+        colTitle.textContent = sys.label;
+        column.appendChild(colTitle);
+
+        column.appendChild(makeBtn('All', 'all', sysKey));
+        levelsBySystem[sysKey].forEach(lv => {
+            column.appendChild(makeBtn(String(lv), String(lv), sysKey));
+        });
+        column.appendChild(makeBtn('Unassigned', 'none', sysKey));
+
+        levelsContent.appendChild(column);
+    });
 
     levelsSection.appendChild(levelsHeader);
     levelsSection.appendChild(levelsContent);
@@ -679,4 +697,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v13");
+console.log("session.js > v14");
