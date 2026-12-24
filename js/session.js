@@ -46,7 +46,7 @@ function renderFilterPills() {
     const presentTypes = getPresentTypes();
     presentTypes.forEach((type, index) => {
         const count = allCards.filter(c => getTypeKeyOfCard(c) === type).length;
-        const label = CARD_TYPES[type] || type;
+        const label = (CARD_TYPES[type] && CARD_TYPES[type].label) || type;
         typeContainer.appendChild(
             makePill('type-filter', type, `${label} (${count})`, index === 0)
         );
@@ -183,8 +183,10 @@ function buildDeckWithReversal(deck) {
 
     const reversedDeck = [];
     deck.forEach(card => {
-        if (isReversibleType(card.type)) {
-            if (card.type.startsWith('voc') || card.type.startsWith('def')) {
+        const kind = getReversalKind(card.type);
+
+        if (kind === 'swap' && isSingleAnswerType(card.type)) {
+            // voc, def : échange Q/R, une seule langue
                 const parsedTrad = parseTranslation(card.answer);
                 const langKey = getLangKeyFromType(card.type);
                 const revCard = {
@@ -196,7 +198,8 @@ function buildDeckWithReversal(deck) {
                 };
                 revCard.answer = card.front;
                 reversedDeck.push(revCard);
-            } else {
+        } else if (kind === 'swap') {
+            // trad : échange Q/R, toutes les langues
                 const cardLangs = getCardLangKeys(card);
                 const langues = cardLangs.filter(l => !excludedLangs.has(l));
                 if (langues.length === 0) reversedDeck.push(card);
@@ -215,7 +218,8 @@ function buildDeckWithReversal(deck) {
                     });
                 }
             }
-        } else if (isCodingType(card.type) && isDesktopView()) {
+        } else if (kind === 'exercise' && isDesktopView()) {
+            // coding : échange d'exercice, PC uniquement
             const parsedAns = parseTranslation(card.answer);
             const revCard = {
                 id: card.id + "-rev",
@@ -287,9 +291,9 @@ function onBadgeClick(langue) {
 // VISIBILITÉ DU TOGGLE "INVERSER"
 // ==========================================
 function updateToggleVisibility() {
-    const hasNormalReversible = activeDeck.some(c => isReversibleType(c.type));
-    const hasCoding = isDesktopView() && activeDeck.some(c => isCodingType(c.type));
-    toggleContainer.style.display = (hasNormalReversible || hasCoding) ? 'flex' : 'none';
+    const hasSwap = activeDeck.some(c => getReversalKind(c.type) === 'swap');
+    const hasExercise = isDesktopView() && activeDeck.some(c => getReversalKind(c.type) === 'exercise');
+    toggleContainer.style.display = (hasSwap || hasExercise) ? 'flex' : 'none';
 }
 
 // ==========================================
@@ -529,4 +533,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v3");
+console.log("session.js > v4");
