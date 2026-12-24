@@ -44,8 +44,8 @@ ensureTooltip();
 // CONSTRUCTION DU FOOTER (structure seule)
 // Les pills sont créées plus tard par renderFilterPills()
 // ==========================================
-function buildFooter() {
-    const footer = document.getElementById('filterBanner');
+function buildPreSessionFilter() {
+    const footer = document.getElementById('preSessionFilter');
     if (!footer) return;
 
     footer.innerHTML = `
@@ -78,7 +78,7 @@ function buildFooter() {
         </div>
     `;
 }
-buildFooter();
+buildPreSessionFilter();
 
 // ==========================================
 // ÉTAT GLOBAL
@@ -109,7 +109,7 @@ const langInfo = {
 };
 
 // ==========================================
-// RÉFÉRENCES DOM (après buildFooter + ensureTooltip)
+// RÉFÉRENCES DOM (après buildPreSessionFilter + ensureTooltip)
 // ==========================================
 const frontText = document.getElementById('frontText');
 const frontFlags = document.getElementById('frontFlags');
@@ -361,4 +361,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v5");
+console.log("core.js > v6");
