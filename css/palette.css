@@ -15,6 +15,7 @@
     --bg-transparent-hover:   rgba(255, 255, 255, 0.08);
     --bg-transparent-medium:  rgba(255, 255, 255, 0.09);
     --bg-transparent-faint:   rgba(255, 255, 255, 0.10);
+    --bg-transparent-faintest: rgba(255, 255, 255, 0.03);
 
     /* ---- TEXTES ---- */
     --text-primary:           #ffffff;
