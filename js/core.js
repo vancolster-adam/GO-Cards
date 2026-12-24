@@ -22,6 +22,40 @@ const LANGUAGES = {
     'js': 'JavaScript', 'css': 'CSS', 'html': 'HTML'
 };
 
+// ==========================================
+// LEVEL SYSTEMS
+// ==========================================
+
+const LEVEL_SYSTEMS = {
+    cefr: {
+        label: 'CEFR',
+        fullName: 'Common European Framework of Reference for Languages',
+        levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
+    },
+    jlpt: {
+        label: 'JLPT',
+        fullName: 'Japanese-Language Proficiency Test',
+        levels: ['JLPT 5', 'JLPT 4', 'JLPT 3', 'JLPT 2', 'JLPT 1'],
+    },
+    hsk: {
+        label: 'HSK',
+        fullName: 'Hanyu Shuiping Kaoshi',
+        levels: ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6'],
+    },
+    numeric: {
+        label: 'Numeric',
+        fullName: 'Numeric levels',
+        levels: null,   // détecté dynamiquement
+    },
+};
+
+// Vrai si la valeur de level est un entier (ex. "1", 2, "3")
+// Utilisé pour le système `numeric` (levels: null)
+function isNumericLevel(level) {
+    if (level === undefined || level === null) return false;
+    return /^\d+$/.test(String(level).trim());
+}
+
 const excludedLangs = new Set();
 const excludedThemes = new Set();
 
@@ -93,6 +127,7 @@ let uiState = 'question';    // 'question' | 'revealed' | 'checked' | 'done' | '
 let formsCheckResult = null; // null | 'correct' | 'wrong'
 let selectedLevel = null;   // null = tous les niveaux
 let allLevels = [];          // ← AJOUT : liste exhaustive (strings, triées)
+let levelsBySystem = {};   // { cefr: [...], jlpt: [...], numeric: [...] }
 
 const DELAY_10M = 10 * 1000;
 const DELAY_20M = 20 * 1000;
@@ -362,4 +397,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v7");
+console.log("core.js > v8");
