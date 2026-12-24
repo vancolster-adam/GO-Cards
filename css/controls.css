@@ -348,6 +348,10 @@
     padding: 0;
 }
 
+.badge-filter-container:empty {
+    display: none;
+}
+
 /* Badges compacts dans le panneau de sous-filtre */
 .badge-filter-container .flag-badge {
     width: 28px;
