@@ -181,6 +181,19 @@ function updateActiveDeck() {
 // ==========================================
 // CONSTRUCTION DU DECK AVEC INVERSION
 // ==========================================
+
+// Copie les métadonnées communes d'une carte (utilisé par les cartes inversées)
+function cardMeta(card) {
+    return {
+        type: card.type,
+        date: card.date,
+        deckId: card.deckId,
+        deckName: card.deckName,
+        theme: card.theme,
+        level: card.level,
+    };
+}
+
 function buildDeckWithReversal(deck) {
     if (!reverseToggle.checked) return [...deck];
 
@@ -189,51 +202,42 @@ function buildDeckWithReversal(deck) {
         const kind = getReversalKind(card.type);
 
         if (kind === 'swap' && isSingleAnswerType(card.type)) {
-            // voc, def : échange Q/R, une seule langue
-                const parsedTrad = parseTranslation(card.answer);
-                const langKey = getLangKeyFromType(card.type);
-                const revCard = {
-                    id: card.id + "-rev", type: card.type, date: card.date,
-                    front: parsedTrad.text, isReversed: true, reversedLang: langKey,
-                    originalText: card.front, originalTrad: parsedTrad,
-                    deckId: card.deckId, deckName: card.deckName,
-                    theme: card.theme
-                };
-                revCard.answer = card.front;
-                reversedDeck.push(revCard);
+            const parsedTrad = parseTranslation(card.answer);
+            const langKey = getLangKeyFromType(card.type);
+            const revCard = {
+                id: card.id + "-rev",
+                ...cardMeta(card),
+                front: parsedTrad.text, isReversed: true, reversedLang: langKey,
+                originalText: card.front, originalTrad: parsedTrad,
+            };
+            revCard.answer = card.front;
+            reversedDeck.push(revCard);
         } else if (kind === 'swap') {
-            // trad : échange Q/R, toutes les langues
-                const cardLangs = getCardLangKeys(card);
-                const langues = cardLangs.filter(l => !excludedLangs.has(l));
-                if (langues.length === 0) reversedDeck.push(card);
-                else {
-                    langues.forEach(lang => {
-                        const parsedTrad = parseTranslation(card[lang]);
-                        const revCard = {
-                            id: card.id + "-rev-" + lang, type: card.type, date: card.date,
-                            front: parsedTrad.text, isReversed: true, reversedLang: lang,
-                            originalText: card.front, originalTrad: parsedTrad,
-                            deckId: card.deckId, deckName: card.deckName,
-                            theme: card.theme
-                        };
-                        revCard[lang] = card.front;
-                        reversedDeck.push(revCard);
-                    });
+            const cardLangs = getCardLangKeys(card);
+            const langues = cardLangs.filter(l => !excludedLangs.has(l));
+            if (langues.length === 0) reversedDeck.push(card);
+            else {
+                langues.forEach(lang => {
+                    const parsedTrad = parseTranslation(card[lang]);
+                    const revCard = {
+                        id: card.id + "-rev-" + lang,
+                        ...cardMeta(card),
+                        front: parsedTrad.text, isReversed: true, reversedLang: lang,
+                        originalText: card.front, originalTrad: parsedTrad,
+                    };
+                    revCard[lang] = card.front;
+                    reversedDeck.push(revCard);
+                });
             }
         } else if (kind === 'exercise' && isDesktopView()) {
-            // coding : échange d'exercice, PC uniquement
             const parsedAns = parseTranslation(card.answer);
             const revCard = {
                 id: card.id + "-rev",
-                type: card.type,
-                date: card.date,
+                ...cardMeta(card),
                 front: parsedAns.text,
                 isReversed: true,
                 isCodingReversed: true,
                 originalCode: card.front,
-                deckId: card.deckId,
-                deckName: card.deckName,
-                theme: card.theme
             };
             reversedDeck.push(revCard);
         } else {
@@ -626,4 +630,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v10");
+console.log("session.js > v11");
