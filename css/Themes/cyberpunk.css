@@ -1,0 +1,114 @@
+/* =========================================
+   PALETTE CYBERPUNK
+   Fonds violet-noir profond + accents néon
+   ========================================= */
+:root {
+
+    /* ---- FONDS ---- */
+    --bg-body:                #05010f;   /* noir violet très profond */
+    --bg-surface:             #0a0518;   /* violet sombre */
+    --bg-card:                #12082a;   /* violet profond (cartes) */
+    --bg-code:                rgba(0, 5, 20, 0.60);
+
+    /* ---- FONDS TRANSPARENTS (blancs alpha) ---- */
+    --bg-transparent-faintest: rgba(255, 255, 255, 0.03);
+    --bg-transparent-subtle:  rgba(255, 255, 255, 0.04);
+    --bg-transparent-light:   rgba(255, 255, 255, 0.05);
+    --bg-transparent-hover:   rgba(255, 255, 255, 0.08);
+    --bg-transparent-medium:  rgba(255, 255, 255, 0.09);
+    --bg-transparent-faint:   rgba(255, 255, 255, 0.10);
+
+    /* ---- TEXTES ---- */
+    --text-primary:           #e8f4ff;   /* blanc bleuté */
+    --text-bright:            #ffffff;   /* blanc pur */
+    --text-secondary:         #c8d4e8;   /* gris bleu clair */
+    --text-muted:             #9aa4c8;   /* gris bleu */
+    --text-subtle:            #6a7298;   /* gris bleu foncé */
+    --text-disabled:          #4a5078;   /* gris violet */
+    --text-disabled-dark:     #303858;   /* gris violet très foncé */
+
+    /* ---- ACCENTS (NEON) ---- */
+    --accent-primary:         #00f0ff;   /* cyan électrique — accent principal */
+    --accent-success:         #00ff9f;   /* vert néon */
+    --accent-danger:          #ff2a6d;   /* magenta chaud — danger */
+    --accent-warning:         #ff9500;   /* orange néon */
+    --accent-info:            #5ce1e6;   /* cyan clair */
+    --accent-cyan:            #00ffff;   /* cyan pur */
+    --accent-yellow:          #f9f002;   /* jaune néon */
+    --accent-amber:           #ffb800;   /* ambre */
+    --accent-theme-text:      #d580ff;   /* violet clair */
+    --accent-theme-border:    #b967ff;   /* violet électrique */
+
+    /* ---- BORDURES ---- */
+    --border-default:         #3a2a5c;   /* violet moyen */
+    --border-faint:           rgba(0, 240, 255, 0.10);   /* cyan très discret */
+    --border-subtle:          rgba(255, 255, 255, 0.06);
+
+    /* ---- FONDS SÉMANTIQUES (alpha sur accent) ---- */
+    --success-bg:             rgba(0, 255, 159, 0.10);
+    --success-bg-hover:       rgba(0, 255, 159, 0.20);
+    --success-bg-active:      rgba(0, 255, 159, 0.15);
+    --success-border:         rgba(0, 255, 159, 0.50);
+
+    --danger-bg:              rgba(255, 42, 109, 0.10);
+    --danger-bg-hover:        rgba(255, 42, 109, 0.20);
+
+    --primary-bg:             rgba(0, 240, 255, 0.10);
+    --primary-bg-hover:       rgba(0, 240, 255, 0.20);
+    --primary-bg-highlight:   rgba(0, 240, 255, 0.30);
+    --primary-bg-related:     rgba(0, 240, 255, 0.12);
+    --primary-border-related: rgba(0, 240, 255, 0.55);
+    --primary-text-related:   #80f0ff;
+
+    --warning-bg:             rgba(249, 240, 2, 0.15);
+    --theme-bg:               rgba(185, 103, 255, 0.15);
+
+    /* ---- SLIDERS / TOGGLE ---- */
+    --slider-off:             #3a2a5c;
+    --slider-on:              #00f0ff;
+    --slider-track:           #2a1a4a;
+    --slider-thumb:           #00ff9f;
+
+    /* ---- ÉTAT EXCLU ---- */
+    --excluded-bg:            #6a7298;
+    --excluded-text:          #c8d4e8;
+    --excluded-theme-bg:      rgba(106, 114, 152, 0.20);
+    --excluded-theme-border:  #6a7298;
+
+    /* ---- OMBRES (avec lueur néon) ---- */
+    --shadow-card:            0 10px 30px rgba(0, 0, 0, 0.60),
+                              0 0 60px rgba(0, 240, 255, 0.06);
+    --shadow-badge:           0 2px 5px rgba(0, 0, 0, 0.50);
+    --shadow-tooltip:         0 10px 25px rgba(0, 0, 0, 0.70),
+                              0 0 20px rgba(0, 240, 255, 0.10);
+    --shadow-thumb:           0 0 8px rgba(0, 255, 159, 0.60);
+
+    /* ---- BADGES LANGUES ---- */
+    --badge-text:             #ffffff;
+    --badge-it:               #00d95f;   /* vert saturé */
+    --badge-es:               #e6003d;   /* rouge saturé */
+    --badge-sv:               #00a0e6;   /* bleu saturé */
+    --badge-ja:               #ff1f5e;   /* rose-rouge */
+    --badge-zh:               #ff2a2a;   /* rouge vif */
+    --badge-he:               #0066ff;   /* bleu électrique */
+    --badge-ar:               #00a852;   /* vert */
+    --badge-pt:               #00a84f;   /* vert */
+    --badge-ru:               #ff3333;   /* rouge */
+    --badge-el:               #1a80e6;   /* bleu */
+    --badge-en:               #0033cc;   /* bleu foncé */
+    --badge-fr:               #0044ff;   /* bleu vif */
+    --badge-js:               #F7DF1E;   /* jaune JS (inchangé) */
+    --badge-css:              #4d7cff;   /* bleu CSS saturé */
+    --badge-html:             #ff5722;   /* orange HTML saturé */
+    --badge-js-text:          #1a0a2e;   /* texte violet foncé sur jaune */
+}
+
+/* Effet néon cyberpunk (optionnel) */
+.card-face {
+    border: 1px solid var(--border-faint);
+}
+.btn-true       { box-shadow: 0 0 12px rgba(0, 255, 159, 0.40); }
+.btn-false      { box-shadow: 0 0 12px rgba(255, 42, 109, 0.40); }
+.btn-validate   { box-shadow: 0 0 12px rgba(0, 240, 255, 0.40); }
+.btn-restart    { box-shadow: 0 0 12px rgba(0, 240, 255, 0.40); }
+.btn:hover      { box-shadow: 0 0 20px currentColor; }
