@@ -310,11 +310,14 @@
 /* =========================================
    SOUS-FILTRE : badges rejetés (langues + thèmes)
    ========================================= */
-.subfilter-section {
+.post-session-section {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-top: 8px;
+}
+
+.post-session-section + .post-session-section {
+    margin-top: 4px;
     padding-top: 8px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
