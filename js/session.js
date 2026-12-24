@@ -216,7 +216,6 @@ function buildDeckWithReversal(deck) {
                         revCard[lang] = card.front;
                         reversedDeck.push(revCard);
                     });
-                }
             }
         } else if (kind === 'exercise' && isDesktopView()) {
             // coding : échange d'exercice, PC uniquement
@@ -533,4 +532,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v4");
+console.log("session.js > v5");
