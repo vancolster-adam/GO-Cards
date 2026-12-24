@@ -19,7 +19,7 @@ async function initApp() {
         // ⬅ plus de attachFilterListeners : fait dans renderFilterPills()
     } catch (error) {
         frontText.textContent = "Erreur !";
-        frontText.style.color = "#ef4444";
+        frontText.style.color = 'var(--accent-danger)';
         console.error(error);
     }
 }
@@ -116,4 +116,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v5");
+console.log("main.js > v1");
