@@ -354,11 +354,17 @@ function buildPostSessionFilter() {
     // === Section 1 : Levels ===
     const levelsSection = document.createElement('div');
     levelsSection.className = 'post-session-section';
+    levelsSection.dataset.section = 'levels';
 
+    const levelsHeader = document.createElement('div');
+    levelsHeader.className = 'post-session-section-header';
     const levelsTitle = document.createElement('span');
     levelsTitle.className = 'post-session-filter-title';
     levelsTitle.textContent = 'Levels';
-    levelsSection.appendChild(levelsTitle);
+    levelsHeader.appendChild(levelsTitle);
+
+    const levelsContent = document.createElement('div');
+    levelsContent.className = 'post-session-section-content';
 
     const makeBtn = (label, level) => {
         const btn = document.createElement('button');
@@ -373,18 +379,27 @@ function buildPostSessionFilter() {
         return btn;
     };
 
-    levelsSection.appendChild(makeBtn('All', null));
-    [1, 2, 3, 4].forEach(lv => levelsSection.appendChild(makeBtn('Level ' + lv, lv)));
+    levelsContent.appendChild(makeBtn('All', null));
+    [1, 2, 3, 4].forEach(lv => levelsContent.appendChild(makeBtn('Level ' + lv, lv)));
+
+    levelsSection.appendChild(levelsHeader);
+    levelsSection.appendChild(levelsContent);
     panel.appendChild(levelsSection);
 
     // === Section 2 : Excluded ===
     const excludedSection = document.createElement('div');
     excludedSection.className = 'post-session-section';
+    excludedSection.dataset.section = 'excluded';
 
+    const excludedHeader = document.createElement('div');
+    excludedHeader.className = 'post-session-section-header';
     const excludedTitle = document.createElement('span');
     excludedTitle.className = 'post-session-filter-title';
     excludedTitle.textContent = 'Excluded';
-    excludedSection.appendChild(excludedTitle);
+    excludedHeader.appendChild(excludedTitle);
+
+    const excludedContent = document.createElement('div');
+    excludedContent.className = 'post-session-section-content';
 
     const rejectedLangs = document.createElement('div');
     rejectedLangs.className = 'badge-filter-container';
@@ -394,13 +409,17 @@ function buildPostSessionFilter() {
     rejectedThemes.className = 'badge-filter-container';
     rejectedThemes.id = 'rejectedThemesFilter';
 
-    excludedSection.appendChild(rejectedLangs);
-    excludedSection.appendChild(rejectedThemes);
+    excludedContent.appendChild(rejectedLangs);
+    excludedContent.appendChild(rejectedThemes);
+
+    excludedSection.appendChild(excludedHeader);
+    excludedSection.appendChild(excludedContent);
     panel.appendChild(excludedSection);
 
     stage.appendChild(panel);
     stage.appendChild(cardContainer);
     updatePostSessionFilterButtons();
+    updatePostSessionSections();
 }
 
 function updatePostSessionFilterButtons() {
@@ -408,6 +427,20 @@ function updatePostSessionFilterButtons() {
         const val = btn.dataset.level === 'all' ? null : Number(btn.dataset.level);
         btn.classList.toggle('active', val === selectedLevel);
     });
+}
+
+function updatePostSessionSections() {
+    const levelsSection = document.querySelector('.post-session-section[data-section="levels"]');
+    const excludedSection = document.querySelector('.post-session-section[data-section="excluded"]');
+    if (!levelsSection || !excludedSection) return;
+
+    // Levels : déplier si au moins une carte de la session active a un level
+    const hasLevels = activeDeck.some(c => c.level);
+    levelsSection.classList.toggle('collapsed', !hasLevels);
+
+    // Excluded : déplier si au moins une langue ou un thème est exclu
+    const hasExcluded = excludedLangs.size > 0 || excludedThemes.size > 0;
+    excludedSection.classList.toggle('collapsed', !hasExcluded);
 }
 
 function setLevelFilter(level) {
@@ -593,4 +626,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v9");
+console.log("session.js > v10");
