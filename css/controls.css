@@ -316,6 +316,16 @@
     gap: 6px;
 }
 
+.post-session-section.collapsed .post-session-section-content {
+    display: none;
+}
+
+.post-session-section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 .post-session-section + .post-session-section {
     margin-top: 4px;
     padding-top: 8px;
