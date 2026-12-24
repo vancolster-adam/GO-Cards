@@ -449,6 +449,39 @@ function createThemeBadge(theme) {
     return span;
 }
 
+// Badge de thème cliquable (exclusion / ré-inclusion)
+function createClickableThemeBadge(theme) {
+    const badge = createThemeBadge(theme);
+    if (excludedThemes.has(theme)) badge.classList.add('excluded');
+    badge.onclick = (e) => { e.stopPropagation(); onThemeBadgeClick(theme); };
+    return badge;
+}
+
+// Repeuple les deux containers du filtre levels avec les langues et thèmes exclus
+function renderRejectedBadges() {
+    const langContainer = document.getElementById('rejectedLangsFilter');
+    const themeContainer = document.getElementById('rejectedThemesFilter');
+    if (!langContainer || !themeContainer) return;
+
+    langContainer.innerHTML = '';
+    themeContainer.innerHTML = '';
+
+    excludedLangs.forEach(lang => {
+        const badge = createBadge(lang);
+        if (!badge) return;
+        badge.classList.add('excluded');
+        badge.onclick = (e) => { e.stopPropagation(); onBadgeClick(lang); };
+        langContainer.appendChild(badge);
+    });
+
+    excludedThemes.forEach(theme => {
+        const badge = createThemeBadge(theme);
+        badge.classList.add('excluded');
+        badge.onclick = (e) => { e.stopPropagation(); onThemeBadgeClick(theme); };
+        themeContainer.appendChild(badge);
+    });
+}
+
 // ==========================================
 // DÉCODAGE & NORMALISATION
 // ==========================================
@@ -834,4 +867,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v4");
+console.log("ui.js > v5");
