@@ -258,6 +258,7 @@ function syncSessionCards() {
         if (existing) return { ...card, langStatus: existing.langStatus };
         return { ...card, langStatus: initLangStatus(card) };
     });
+    updatePostSessionFilterButtons();
 }
 
 // ==========================================
@@ -339,8 +340,16 @@ function updateToggleVisibility() {
 // ==========================================
 function matchesLevelFilter(card) {
     if (selectedLevel === null) return true;
-    if (!card.level) return true;
-    return card.level === selectedLevel;
+    if (selectedLevel === 'none') return !card.level;
+    return String(card.level) === String(selectedLevel);
+}
+
+function computeAllLevels() {
+    allLevels = [...new Set(
+        allCards
+            .filter(c => c.level !== undefined && c.level !== null)
+            .map(c => String(c.level))
+    )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 }
 
 function buildPostSessionFilter() {
@@ -384,7 +393,8 @@ function buildPostSessionFilter() {
     };
 
     levelsContent.appendChild(makeBtn('All', null));
-    [1, 2, 3, 4].forEach(lv => levelsContent.appendChild(makeBtn('Level ' + lv, lv)));
+    allLevels.forEach(lv => levelsContent.appendChild(makeBtn('Level ' + lv, lv)));
+    levelsContent.appendChild(makeBtn('Unspecified', 'none'));
 
     levelsSection.appendChild(levelsHeader);
     levelsSection.appendChild(levelsContent);
@@ -427,9 +437,32 @@ function buildPostSessionFilter() {
 }
 
 function updatePostSessionFilterButtons() {
+    // Compte les cartes par niveau dans la session courante
+    const sessionCountByLevel = {};
+    sessionCards.forEach(c => {
+        const key = c.level !== undefined && c.level !== null ? String(c.level) : 'none';
+        sessionCountByLevel[key] = (sessionCountByLevel[key] || 0) + 1;
+    });
+
     document.querySelectorAll('#postSessionFilter .level-btn').forEach(btn => {
-        const val = btn.dataset.level === 'all' ? null : Number(btn.dataset.level);
-        btn.classList.toggle('active', val === selectedLevel);
+        const dataLevel = btn.dataset.level;
+
+        // Unspecified : visible s'il y a ≥1 carte sans level dans la session
+        if (dataLevel === 'none') {
+            const hasNone = (sessionCountByLevel['none'] || 0) > 0;
+            btn.style.display = hasNone ? '' : 'none';
+        }
+
+        // Levels : unavailable (grisé) si aucune carte de ce level dans la session
+        let unavailable = false;
+        if (dataLevel !== 'all' && dataLevel !== 'none') {
+            unavailable = (sessionCountByLevel[dataLevel] || 0) === 0;
+        }
+        btn.classList.toggle('unavailable', unavailable);
+
+        // Active (seulement si pas unavailable)
+        const val = dataLevel === 'all' ? null : dataLevel;
+        btn.classList.toggle('active', val === selectedLevel && !unavailable);
     });
 }
 
@@ -538,6 +571,7 @@ function initSession() {
     }));
 
     updateCounters();
+    updatePostSessionFilterButtons();
     updateSession();
 }
 
@@ -630,4 +664,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v11");
+console.log("session.js > v12");
