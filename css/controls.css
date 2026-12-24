@@ -339,18 +339,17 @@
 /* =========================================
    BADGES REJETÉS (langues + thèmes)
    ========================================= */
-.badge-filter-container {
+.post-session-filter {
+    position: absolute;
+    right: calc(100% + 24px);
+    top: 20px;
+    width: auto;
+    min-width: 132px;
+    max-width: 400px;
     display: flex;
-    flex-wrap: nowrap;
-    gap: 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0 20px 0 0;   /* padding-right = largeur du fade → le dernier badge
-                              sort de la zone de fondu quand on est scrollé à fond */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 10px;
 }
 
 .badge-filter-container::-webkit-scrollbar {
