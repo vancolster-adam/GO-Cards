@@ -1,0 +1,100 @@
+/* =========================================
+   PALETTE — Toutes les couleurs du projet
+   ========================================= */
+:root {
+
+    /* ---- FONDS ---- */
+    --bg-body:                #0b1120;   /* fond général */
+    --bg-surface:             #0f172a;   /* tooltip, footer, bandeau */
+    --bg-card:                #1e293b;   /* cartes, pills, date-display, bordures */
+    --bg-code:                rgba(0, 0, 0, 0.35);
+
+    /* ---- FONDS TRANSPARENTS (blancs alpha) ---- */
+    --bg-transparent-subtle:  rgba(255, 255, 255, 0.04);
+    --bg-transparent-light:   rgba(255, 255, 255, 0.05);
+    --bg-transparent-hover:   rgba(255, 255, 255, 0.08);
+    --bg-transparent-medium:  rgba(255, 255, 255, 0.09);
+    --bg-transparent-faint:   rgba(255, 255, 255, 0.10);
+
+    /* ---- TEXTES ---- */
+    --text-primary:           #ffffff;
+    --text-bright:            #f8fafc;   /* tooltip, date-display */
+    --text-secondary:         #e2e8f0;
+    --text-muted:             #cbd5e1;
+    --text-subtle:            #94a3b8;
+    --text-disabled:          #64748b;
+    --text-disabled-dark:     #475569;
+
+    /* ---- ACCENTS ---- */
+    --accent-primary:         #3b82f6;   /* bleu principal */
+    --accent-success:         #10b981;   /* vert */
+    --accent-danger:          #ef4444;   /* rouge */
+    --accent-warning:         #f97316;   /* orange (compteur en cours) */
+    --accent-info:            #60a5fa;   /* bleu clair (translit) */
+    --accent-cyan:            #38bdf8;   /* tooltip word */
+    --accent-yellow:          #facc15;   /* détection */
+    --accent-amber:           #fbbf24;   /* tooltip note */
+    --accent-theme-text:      #a78bfa;   /* texte thème */
+    --accent-theme-border:    #8b5cf6;   /* bordure thème */
+
+    /* ---- BORDURES ---- */
+    --border-default:         #334155;
+    --border-faint:           rgba(255, 255, 255, 0.10);
+    --border-subtle:          rgba(255, 255, 255, 0.08);
+
+    /* ---- FONDS SÉMANTIQUES (alpha sur accent) ---- */
+    --success-bg:             rgba(16, 185, 129, 0.10);
+    --success-bg-hover:       rgba(16, 185, 129, 0.20);
+    --success-bg-active:      rgba(16, 185, 129, 0.15);
+    --success-border:         rgba(16, 185, 129, 0.50);
+
+    --danger-bg:              rgba(239, 68, 68, 0.10);
+    --danger-bg-hover:        rgba(239, 68, 68, 0.20);
+
+    --primary-bg:             rgba(59, 130, 246, 0.10);
+    --primary-bg-hover:       rgba(59, 130, 246, 0.20);
+    --primary-bg-highlight:   rgba(59, 130, 246, 0.30);
+    --primary-bg-related:     rgba(59, 130, 246, 0.12);
+    --primary-border-related: rgba(59, 130, 246, 0.55);
+    --primary-text-related:   #93c5fd;
+
+    --warning-bg:             rgba(250, 204, 21, 0.15);
+    --theme-bg:               rgba(139, 92, 246, 0.15);
+
+    /* ---- SLIDERS / TOGGLE ---- */
+    --slider-off:             #cbd5e1;
+    --slider-on:              #1e3a8a;
+    --slider-track:           #334155;
+    --slider-thumb:           #10b981;
+
+    /* ---- ÉTAT EXCLU ---- */
+    --excluded-bg:            #64748b;
+    --excluded-text:          #e2e8f0;
+    --excluded-theme-bg:      rgba(100, 116, 139, 0.20);
+    --excluded-theme-border:  #64748b;
+
+    /* ---- OMBRES ---- */
+    --shadow-card:            0 10px 30px rgba(0, 0, 0, 0.30);
+    --shadow-badge:           0 2px 5px rgba(0, 0, 0, 0.40);
+    --shadow-tooltip:         0 10px 25px rgba(0, 0, 0, 0.50);
+    --shadow-thumb:           0 0 5px rgba(0, 0, 0, 0.50);
+
+    /* ---- BADGES LANGUES ---- */
+    --badge-text:             #ffffff;
+    --badge-it:               #009246;
+    --badge-es:               #aa151b;
+    --badge-sv:               #006aa7;
+    --badge-ja:               #bc002d;
+    --badge-zh:               #de2910;
+    --badge-he:               #0038b8;
+    --badge-ar:               #006c35;
+    --badge-pt:               #046a38;
+    --badge-ru:               #d52b1e;
+    --badge-el:               #0d5eaf;
+    --badge-en:               #012169;
+    --badge-fr:               #002395;
+    --badge-js:               #F7DF1E;
+    --badge-css:              #264DE4;
+    --badge-html:             #E34F26;
+    --badge-js-text:          #1e293b;   /* texte foncé sur fond jaune */
+}
