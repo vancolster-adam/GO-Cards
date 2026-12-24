@@ -337,6 +337,22 @@ function buildLevelFilter() {
     panel.appendChild(makeBtn('All', null));
     [1, 2, 3, 4].forEach(lv => panel.appendChild(makeBtn('Level ' + lv, lv)));
 
+    // ---- Section sous-filtre : badges rejetés ----
+    const subSection = document.createElement('div');
+    subSection.className = 'subfilter-section';
+
+    const rejectedLangs = document.createElement('div');
+    rejectedLangs.className = 'badge-filter-container';
+    rejectedLangs.id = 'rejectedLangsFilter';
+
+    const rejectedThemes = document.createElement('div');
+    rejectedThemes.className = 'badge-filter-container';
+    rejectedThemes.id = 'rejectedThemesFilter';
+
+    subSection.appendChild(rejectedLangs);
+    subSection.appendChild(rejectedThemes);
+    panel.appendChild(subSection);
+
     stage.appendChild(panel);
     stage.appendChild(cardContainer);
     updateLevelFilterButtons();
@@ -532,4 +548,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v5");
+console.log("session.js > v6");
