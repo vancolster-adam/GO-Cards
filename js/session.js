@@ -154,6 +154,8 @@ function recomputeActiveDeck() {
         const cardLangs = getCardLangKeys(card);
         if (cardLangs.length > 0 && cardLangs.every(l => excludedLangs.has(l))) return false;
 
+        if (card.theme && excludedThemes.has(card.theme)) return false;
+
         if (!hasType && !hasTheme && !hasLang) return true;
 
         const typeMatch = hasType && selectedTypes.includes(getTypeKeyOfCard(card));
@@ -173,6 +175,7 @@ function updateActiveDeck() {
     initSession();
     updateToggleVisibility();
     updateRelatedPills();
+    renderRejectedBadges();
 }
 
 // ==========================================
@@ -265,6 +268,38 @@ function onBadgeClick(langue) {
     updateCounters();
     updateToggleVisibility();
     updateRelatedPills();
+    renderRejectedBadges();
+
+    sessionCards.forEach(c => {
+        const langs = getTargetLangs(c);
+        c.overallDueTime = langs.length === 0
+            ? Infinity
+            : Math.min(...langs.map(l => c.langStatus[l].dueTime));
+    });
+
+    if (currentCard) {
+        const stillThere = sessionCards.find(c => c.id === currentCard.id);
+        if (stillThere && matchesLevelFilter(stillThere) && stillThere.overallDueTime !== Infinity) {
+            currentCard = stillThere;
+            formsCheckResult = null;
+            setButtons('question');
+            renderCard(currentCard);
+            return;
+        }
+    }
+    updateSession();
+}
+
+function onThemeBadgeClick(theme) {
+    if (excludedThemes.has(theme)) excludedThemes.delete(theme);
+    else excludedThemes.add(theme);
+
+    recomputeActiveDeck();
+    syncSessionCards();
+    updateCounters();
+    updateToggleVisibility();
+    updateRelatedPills();
+    renderRejectedBadges();
 
     sessionCards.forEach(c => {
         const langs = getTargetLangs(c);
@@ -548,4 +583,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v6");
+console.log("session.js > v7");
