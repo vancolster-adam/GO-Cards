@@ -350,6 +350,21 @@ function computeAllLevels() {
             .filter(c => c.level !== undefined && c.level !== null)
             .map(c => String(c.level))
     )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+    // Répartition par système
+    levelsBySystem = {};
+    Object.keys(LEVEL_SYSTEMS).forEach(sysKey => {
+        const sys = LEVEL_SYSTEMS[sysKey];
+        let found;
+        if (sys.levels === null) {
+            // Système dynamique : tout level numérique détecté dans la data
+            found = allLevels.filter(l => isNumericLevel(l));
+        } else {
+            // Système à liste fixe : intersection avec allLevels
+            found = sys.levels.filter(l => allLevels.includes(l));
+        }
+        if (found.length > 0) levelsBySystem[sysKey] = found;
+    });
 }
 
 function buildPostSessionFilter() {
@@ -664,4 +679,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v12");
+console.log("session.js > v13");
