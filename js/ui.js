@@ -466,17 +466,15 @@ function renderRejectedBadges() {
     langContainer.innerHTML = '';
     themeContainer.innerHTML = '';
 
-    excludedLangs.forEach(lang => {
+    [...excludedLangs].sort().forEach(lang => {        // ← [...excludedLangs].sort()
         const badge = createBadge(lang);
         if (!badge) return;
-        // badge.classList.add('excluded');   ← SUPPRIMER cette ligne
         badge.onclick = (e) => { e.stopPropagation(); onBadgeClick(lang); };
         langContainer.appendChild(badge);
     });
 
-    excludedThemes.forEach(theme => {
+    [...excludedThemes].sort().forEach(theme => {      // ← [...excludedThemes].sort()
         const badge = createThemeBadge(theme);
-        // badge.classList.add('excluded');   ← SUPPRIMER cette ligne
         badge.onclick = (e) => { e.stopPropagation(); onThemeBadgeClick(theme); };
         themeContainer.appendChild(badge);
     });
@@ -869,4 +867,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v7");
+console.log("ui.js > v8");
