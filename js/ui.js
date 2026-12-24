@@ -469,18 +469,18 @@ function renderRejectedBadges() {
     excludedLangs.forEach(lang => {
         const badge = createBadge(lang);
         if (!badge) return;
-        badge.classList.add('excluded');
+        // badge.classList.add('excluded');   ← SUPPRIMER cette ligne
         badge.onclick = (e) => { e.stopPropagation(); onBadgeClick(lang); };
         langContainer.appendChild(badge);
     });
 
     excludedThemes.forEach(theme => {
         const badge = createThemeBadge(theme);
-        badge.classList.add('excluded');
+        // badge.classList.add('excluded');   ← SUPPRIMER cette ligne
         badge.onclick = (e) => { e.stopPropagation(); onThemeBadgeClick(theme); };
         themeContainer.appendChild(badge);
     });
-    
+
     updatePostSessionSections();
 }
 
@@ -869,4 +869,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v6");
+console.log("ui.js > v7");
