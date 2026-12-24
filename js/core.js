@@ -92,6 +92,7 @@ let vocabDictionary = [];
 let uiState = 'question';    // 'question' | 'revealed' | 'checked' | 'done' | 'hidden'
 let formsCheckResult = null; // null | 'correct' | 'wrong'
 let selectedLevel = null;   // null = tous les niveaux
+let allLevels = [];          // ← AJOUT : liste exhaustive (strings, triées)
 
 const DELAY_10M = 10 * 1000;
 const DELAY_20M = 20 * 1000;
@@ -361,4 +362,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v6");
+console.log("core.js > v7");
