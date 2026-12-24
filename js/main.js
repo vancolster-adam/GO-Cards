@@ -32,7 +32,7 @@ btnFalse.onclick = () => {
     if (uiState !== 'question') return;
 
     // FORMS : révéler la réponse dans le feedback, puis ➔
-    if (currentCard.type && currentCard.type.startsWith('forms')) {
+    if (isInputType(currentCard.type)) {
         revealFormsAnswer();
         setButtons('revealed');
         return;
@@ -67,7 +67,7 @@ btnValidate.onclick = () => {
     }
 
     if (uiState === 'checked') {
-        if (currentCard.type === 'trad' && !currentCard.isReversed) {
+        if (isMultiAnswerType(currentCard.type) && !currentCard.isReversed) {
             handleAnswer('mixed');
         } else {
             handleAnswer(formsCheckResult === 'correct' ? 'all_true' : 'all_false');
@@ -115,4 +115,4 @@ document.addEventListener('keydown', (e) => {
 initApp();
 
 
-console.log("main.js > v2");
+console.log("main.js > v3");
