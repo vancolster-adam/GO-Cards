@@ -480,6 +480,8 @@ function renderRejectedBadges() {
         badge.onclick = (e) => { e.stopPropagation(); onThemeBadgeClick(theme); };
         themeContainer.appendChild(badge);
     });
+    
+    updatePostSessionSections();
 }
 
 // ==========================================
@@ -867,4 +869,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v5");
+console.log("ui.js > v6");
