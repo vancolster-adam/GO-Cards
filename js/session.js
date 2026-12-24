@@ -339,20 +339,20 @@ function matchesLevelFilter(card) {
     return card.level === selectedLevel;
 }
 
-function buildLevelFilter() {
+function buildPostSessionFilter() {
     const cardContainer = document.querySelector('.card-container');
-    if (!cardContainer || document.getElementById('levelFilter')) return;
+    if (!cardContainer || document.getElementById('postSessionFilter')) return;
 
     const stage = document.createElement('div');
     stage.className = 'card-stage';
     cardContainer.parentNode.insertBefore(stage, cardContainer);
 
     const panel = document.createElement('div');
-    panel.id = 'levelFilter';
-    panel.className = 'level-filter';
+    panel.id = 'postSessionFilter';
+    panel.className = 'post-session-filter';
 
     const title = document.createElement('span');
-    title.className = 'level-filter-title';
+    title.className = 'post-session-filter-title';
     title.textContent = 'Levels';
     panel.appendChild(title);
 
@@ -390,11 +390,11 @@ function buildLevelFilter() {
 
     stage.appendChild(panel);
     stage.appendChild(cardContainer);
-    updateLevelFilterButtons();
+    updatePostSessionFilterButtons();
 }
 
-function updateLevelFilterButtons() {
-    document.querySelectorAll('#levelFilter .level-btn').forEach(btn => {
+function updatePostSessionFilterButtons() {
+    document.querySelectorAll('#postSessionFilter .level-btn').forEach(btn => {
         const val = btn.dataset.level === 'all' ? null : Number(btn.dataset.level);
         btn.classList.toggle('active', val === selectedLevel);
     });
@@ -406,7 +406,7 @@ function setLevelFilter(level) {
     } else {
         selectedLevel = (selectedLevel === level) ? null : level;
     }
-    updateLevelFilterButtons();
+    updatePostSessionFilterButtons();
     updateCounters();
 
     if (!currentCard || !matchesLevelFilter(currentCard)) {
@@ -583,4 +583,4 @@ function handleAnswer(action) {
     updateSession();
 }
 
-console.log("session.js > v7");
+console.log("session.js > v8");
