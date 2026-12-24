@@ -1,4 +1,4 @@
-//ui.js > v12
+//ui.js > v22
 // ==========================================
 // CONSTANTES & HELPERS DE DÉTECTION
 // ==========================================
@@ -28,7 +28,7 @@ function isSeparatorChar(ch) {
 // ==========================================
 function buildVocabulary() {
     vocabDictionary = [];
-    allCards.filter(c => c.type.startsWith('voc')).forEach(card => {
+    allCards.filter(c => getTypeDef(c.type)?.feedsVocab).forEach(card => {
         const parseList = (s) => s ? s.split(',').map(w => w.trim()).filter(w => w) : [];
 
         let definition = "Pas de définition", note = null, translit = null;
@@ -62,7 +62,7 @@ function findGrammarNode(lang, pos) {
     function search(node) {
         if (!node || typeof node !== 'object') return null;
         for (const [key, val] of Object.entries(node)) {
-            if (key === pos) return { node: val, parent: node }; // ⬅ parent: node
+            if (key === pos) return { node: val, parent: node };
             const found = search(val);
             if (found) return found;
         }
@@ -72,9 +72,6 @@ function findGrammarNode(lang, pos) {
 }
 
 // Retourne toutes les formes générées à partir de `base` + règles [lang][pos].
-// - fusionne `parent.common` + `node.variations`
-// - applique `row` (via GODAN_STEMS) uniquement si `node.base_change === 'godan'`
-// - `front` sert à déterminer la dernière kana (godan uniquement)
 function getGeneratedForms(base, lang, pos, front) {
     if (!base || !lang || !pos) return [];
     const found = findGrammarNode(lang, pos);
@@ -120,7 +117,7 @@ function generateFormsCards() {
     if (typeof GRAMMAR_RULES === 'undefined') return;
     if (typeof GODAN_STEMS === 'undefined') return;
 
-    const vocCards = allCards.filter(c => c.type.startsWith('voc'));
+    const vocCards = allCards.filter(c => getTypeDef(c.type)?.feedsVocab);
     const generated = [];
 
     vocCards.forEach(card => {
@@ -152,7 +149,7 @@ function generateFormsCards() {
 
         baseList.forEach((base, bIdx) => {
             variations.forEach((v, idx) => {
-                if (!v.level) return;   // pas de niveau → pas de carte
+                if (!v.level) return;
                 let stem = base;
                 if (v.row && isGodan) {
                     if (!lastKana || !GODAN_STEMS[lastKana]) return;
@@ -186,11 +183,6 @@ function generateFormsCards() {
 // ==========================================
 // RECHERCHE DE TERMES
 // ==========================================
-
-// Trouve toutes les occurrences de `term` dans `text` (insensible à la casse).
-// - requireBoundary=true  : mode "mot" (frontières obligatoires, sauf CJK)
-// - requireBoundary=false : mode sous-chaîne pure
-// - expandToWord=true     : étend le match jusqu'aux séparateurs (non-CJK)
 function findTermOccurrences(text, term, lang, requireBoundary, expandToWord) {
     if (!term) return [];
     const lowerText = text.toLowerCase();
@@ -237,10 +229,6 @@ function findTermOccurrences(text, term, lang, requireBoundary, expandToWord) {
     return results;
 }
 
-// Collecte tous les matches valides dans un texte.
-// Priorité de résolution des chevauchements :
-//   longueur > front > base > detect-all > detect-only
-// detect-off bloque tout sauf front.
 function collectMatchesInText(text) {
     if (!text) return [];
 
@@ -254,11 +242,9 @@ function collectMatchesInText(text) {
 
     const matches = [];
     vocabDictionary.forEach(vocab => {
-        // FRONT : mot entier, toujours actif
         findTermOccurrences(text, vocab.word, vocab.lang, true, false)
             .forEach(o => matches.push({ ...o, source: 'front' }));
 
-        // BASE : formes générées par grammaire, mot entier
         vocab.base.forEach(b => {
             getGeneratedForms(b, vocab.lang, vocab.pos, vocab.word).forEach(form => {
                 findTermOccurrences(text, form, vocab.lang, true, false)
@@ -266,26 +252,22 @@ function collectMatchesInText(text) {
             });
         });
 
-        // DETECT-ONLY : substring pur, surligne uniquement la sous-chaîne
         vocab.detectOnly.forEach(term => {
             findTermOccurrences(text, term, vocab.lang, false, false)
                 .forEach(o => matches.push({ ...o, source: 'detect-only' }));
         });
 
-        // DETECT-ALL : substring + extension au mot entier (non-CJK)
         vocab.detectAll.forEach(term => {
             findTermOccurrences(text, term, vocab.lang, false, true)
                 .forEach(o => matches.push({ ...o, source: 'detect-all' }));
         });
     });
 
-    // detect-off bloque tout sauf front
     const filtered = matches.filter(m => {
         if (m.source === 'front') return true;
         return !offOccurrences.some(off => m.start < off.end && m.end > off.start);
     });
 
-    // plus long gagne, puis front > base > detect-all > detect-only
     const priority = { front: 0, base: 1, 'detect-all': 2, 'detect-only': 3 };
     filtered.sort((a, b) => {
         const lenDiff = (b.end - b.start) - (a.end - a.start);
@@ -305,17 +287,14 @@ function collectMatchesInText(text) {
     return accepted;
 }
 
-// Trouve les infos de tooltip pour un mot (déjà extrait d'un span détecté)
 function findWordInfo(word) {
     const lowerWord = word.toLowerCase();
     const results = [];
     vocabDictionary.forEach(vocab => {
-        // front = toujours prioritaire (jamais bloqué par off)
         if (vocab.word.toLowerCase() === lowerWord) {
             results.push(vocab);
             return;
         }
-        // detect-off bloque
         if (vocab.detectOff.some(t => lowerWord.includes(t.toLowerCase()))) return;
 
         const isBase = vocab.base.some(b =>
@@ -329,7 +308,6 @@ function findWordInfo(word) {
     return results;
 }
 
-// Applique les surlignages dans un fragment HTML
 function highlightText(html) {
     if (vocabDictionary.length === 0) return html;
     const div = document.createElement('div');
@@ -506,7 +484,7 @@ function renderCard(card) {
     const languesCibles = getTargetLangs(card);
 
     // Badges de langue au recto
-    if (card.type === 'trad' || singleAnswer) {
+    if (isKnownType(card.type)) {
         const displaySet = new Set(languesCibles);
         getCardLangKeys(card).forEach(l => {
             if (excludedLangs.has(l)) displaySet.add(l);
@@ -532,8 +510,8 @@ function renderCard(card) {
         backFlags.appendChild(createThemeBadge(card.theme));
     }
 
-        // Tags pour les cartes forms
-    if (card.type.startsWith('forms') && Array.isArray(card.tags)) {
+    // Tags pour les cartes forms
+    if (isInputType(card.type) && Array.isArray(card.tags)) {
         const langKey = getLangKeyFromType(card.type);
         card.tags.forEach(tag => {
             const span = document.createElement('span');
@@ -545,7 +523,7 @@ function renderCard(card) {
     }
 
     // === CAS SPÉCIAL : FORMS ===
-    if (card.type.startsWith('forms')) {
+    if (isInputType(card.type)) {
         renderFormsInput(card);
         return;
     }
@@ -616,7 +594,7 @@ function renderCard(card) {
             // ==========================================
             row.className = 'answer-row';
 
-            if (card.type === 'trad' || singleAnswer) {
+            if (isKnownType(card.type)) {
                 const badge = createBadge(langue);
                 if (badge) {
                     badge.style.width = '32px';
@@ -629,7 +607,7 @@ function renderCard(card) {
             }
 
             let checkbox = null;
-            if (card.type === 'trad' && languesCibles.length > 1) {
+            if (isMultiAnswerType(card.type) && languesCibles.length > 1) {
                 checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
                 checkbox.onclick = (e) => e.stopPropagation();
@@ -729,6 +707,7 @@ function renderFormsInput(card) {
     container.appendChild(feedback);
     frontFace.appendChild(container);
 }
+
 // ==========================================
 // CODING INVERSÉ (verso)
 // ==========================================
@@ -831,7 +810,7 @@ function setButtons(state) {
 }
 
 function updateActionButtons() {
-    if (!currentCard || currentCard.type !== 'trad' || currentCard.isReversed) return;
+    if (!currentCard || !isMultiAnswerType(currentCard.type) || currentCard.isReversed) return;
     const checkboxes = answersContainer.querySelectorAll('input[type="checkbox"]');
     if (checkboxes.length <= 1) return;
 
@@ -849,10 +828,10 @@ function revealFormsAnswer() {
 
 function flipCard() {
     if (isAnimating) return;
-    if (currentCard && currentCard.type && currentCard.type.startsWith('forms')) return;
+    if (currentCard && currentCard.type && isInputType(currentCard.type)) return;
     document.querySelectorAll('.detect-word.active').forEach(el => el.classList.remove('active'));
     hideTooltip();
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v3.1");
+console.log("ui.js > v4");
