@@ -533,14 +533,14 @@ function renderCard(card) {
         });
     }
 
-    // Badge de thème au recto (toujours si thème)
+    // Badge de thème au recto (toujours si thème, cliquable pour exclure)
     if (card.theme) {
-        frontFlags.appendChild(createThemeBadge(card.theme));
+        frontFlags.appendChild(createClickableThemeBadge(card.theme));
     }
 
-    // Badge de thème au verso (toujours si thème)
+    // Badge de thème au verso (toujours si thème, cliquable pour exclure)
     if (card.theme) {
-        backFlags.appendChild(createThemeBadge(card.theme));
+        backFlags.appendChild(createClickableThemeBadge(card.theme));
     }
 
     // Tags pour les cartes forms
