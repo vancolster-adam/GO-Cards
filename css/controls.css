@@ -1,4 +1,4 @@
-/* v27 */ 
+/* v28 */ 
 
 /* =========================================
    BOUTONS D'ACTION
@@ -254,11 +254,10 @@
 }
 
 
-.post-session-filter {    
+.post-session-filter {
     position: absolute;
-    right: calc(100% + 24px);
-    top: 50%;
-    transform: translateY(-50%);
+    right: calc(100% + 24px);   /* ⬅ À GAUCHE de la carte, sans la décaler */
+    top: 20px;                  /* ⬅ ancré en haut : le panneau grandit vers le bas */
     width: 132px;
     display: flex;
     flex-direction: column;
