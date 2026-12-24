@@ -23,6 +23,7 @@ const LANGUAGES = {
 };
 
 const excludedLangs = new Set();
+const excludedThemes = new Set();
 
 // (DATA_FILES est défini dans list.js, chargé avant core.js)
 
@@ -360,4 +361,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v4");
+console.log("core.js > v5");
