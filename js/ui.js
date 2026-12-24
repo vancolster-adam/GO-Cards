@@ -1,4 +1,3 @@
-//ui.js > v22
 // ==========================================
 // CONSTANTES & HELPERS DE DÉTECTION
 // ==========================================
@@ -503,7 +502,7 @@ function renderCard(card) {
     frontText.textContent = decodeHtmlEntities(card.front);
     const isCodeCard = isCodingType(card.type) && !card.isCodingReversed;
     frontText.classList.toggle('code-front', isCodeCard);
-    frontText.style.color = isCodeCard ? '#e2e8f0' : '#ffffff';
+    frontText.style.color = isCodeCard ? 'var(--text-secondary)' : 'var(--text-primary)';
     frontFlags.innerHTML = '';
     backFlags.innerHTML = '';
     answersContainer.innerHTML = '';
@@ -597,12 +596,12 @@ function renderCard(card) {
             ans2.className = 'answer-row';
             ans2.style.width = '100%';
             ans2.style.justifyContent = 'center';
-            ans2.style.backgroundColor = 'rgba(255,255,255,0.03)';
-
+            ans2.style.backgroundColor = 'var(--bg-transparent-faintest)';
+            
             const textDiv = document.createElement('div');
             textDiv.className = 'answer-text';
             textDiv.style.textAlign = 'center';
-            textDiv.style.color = '#94a3b8';
+            textDiv.style.color = 'var(--text-subtle)';
             textDiv.innerHTML = highlightText(card.originalTrad.text);
 
             if (card.originalTrad.translit) {
@@ -867,4 +866,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v8");
+console.log("ui.js > v1");
