@@ -306,3 +306,45 @@
     color: #10b981;
     border-color: rgba(16, 185, 129, 0.5);
 }
+
+/* =========================================
+   SOUS-FILTRE : badges rejetés (langues + thèmes)
+   ========================================= */
+.subfilter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge-filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-height: 22px;
+    padding: 3px;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    transition: border-color 0.2s, padding 0.2s;
+}
+
+.badge-filter-container:not(:empty) {
+    border-color: transparent;
+    padding: 0;
+}
+
+/* Badges compacts dans le panneau de sous-filtre */
+.badge-filter-container .flag-badge {
+    width: 28px;
+    height: 21px;
+    font-size: 0.62rem;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.badge-filter-container .theme-badge {
+    font-size: 0.62rem;
+    padding: 1px 7px;
+}
