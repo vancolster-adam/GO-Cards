@@ -1,15 +1,19 @@
-// ==========================================
-// CONFIGURATION DES FILTRES
-// ==========================================
+// Registre unique des comportements par type de carte.
+// - multi        : plusieurs langues cibles (trad)
+// - reversal     : 'swap' (échange Q/R) | 'exercise' (échange d'exercice) | null
+// - coding       : carte de code (affichage monospace, detection cd-*)
+// - input        : saisie écrite au recto (forms)
+// - feedsVocab   : alimente vocabDictionary (surlignage + tooltips)
 const CARD_TYPES = {
-    'trad': 'Translation',
-    'voc': 'Vocabulary',
-    'gr': 'Grammar',
-    'read': 'Reading',
-    'def': 'Definition',
-    'cd': 'Coding',
-    'forms': 'Forms'
+    trad:  { label: 'Translation', multi: true,  reversal: 'swap'     },
+    voc:   { label: 'Vocabulary',  multi: false, reversal: 'swap', feedsVocab: true },
+    gr:    { label: 'Grammar',     multi: false, reversal: null       },
+    read:  { label: 'Reading',     multi: false, reversal: null       },
+    def:   { label: 'Definition',  multi: false, reversal: 'swap'     },
+    cd:    { label: 'Coding',      multi: false, reversal: 'exercise', coding: true },
+    forms: { label: 'Forms',       multi: false, reversal: null, input: true },
 };
+
 
 const LANGUAGES = {
     'sv': 'Svenska', 'en': 'English', 'fr': 'Français', 'es': 'Español',
@@ -273,26 +277,48 @@ function getCardLangKeys(card) {
 // RÈGLES DE TYPES DE CARTES
 // ==========================================
 
-// Détection "carte coding"
+// Lookup dans le registre. Retourne null si le type est inconnu.
+function getTypeDef(type) {
+    const { typeKey } = parseCardType(type);
+    return CARD_TYPES[typeKey] || null;
+}
+
+function isKnownType(type) {
+    return !!getTypeDef(type);
+}
+
+function isMultiAnswerType(type) {
+    const def = getTypeDef(type);
+    return def ? !!def.multi : false;
+}
+
+function isSingleAnswerType(type) {
+    return isKnownType(type) && !isMultiAnswerType(type);
+}
+
+function isReversibleType(type) {
+    return getReversalKind(type) !== null;
+}
+
+// 'swap' | 'exercise' | null
+function getReversalKind(type) {
+    const def = getTypeDef(type);
+    return def ? (def.reversal || null) : null;
+}
+
 function isCodingType(type) {
-    return type.startsWith('cd');
+    const def = getTypeDef(type);
+    return def ? !!def.coding : false;
+}
+
+function isInputType(type) {
+    const def = getTypeDef(type);
+    return def ? !!def.input : false;
 }
 
 // Desktop = PC (le breakpoint mobile CSS est à 768px)
 function isDesktopView() {
     return window.matchMedia('(min-width: 769px)').matches;
-}
-
-// Types avec une seule réponse cible (une seule langue)
-function isSingleAnswerType(type) {
-    return type.startsWith('voc') || type.startsWith('gr')
-        || type.startsWith('read') || type.startsWith('def')
-        || type.startsWith('cd') || type.startsWith('forms');
-}
-
-// Types inversables (recto/verso) : trad, voc et def
-function isReversibleType(type) {
-    return type === 'trad' || type.startsWith('voc') || type.startsWith('def');
 }
 
 // Langue cible pour les types mono-réponse
@@ -334,4 +360,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v3");
+console.log("core.js > v4");
