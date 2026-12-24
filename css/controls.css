@@ -73,7 +73,7 @@
 /* =========================================
    BANDEAU DE FILTRES
    ========================================= */
-.filter-banner {
+.pre-session-filter {
     background-color: #0f172a;
     padding: 10px 20px 22px 20px;
     border-top: 1px solid #1e293b;
@@ -251,7 +251,7 @@
     height: 100%;
 }
 
-.level-filter {
+.post-session-filter {
     position: absolute;
     right: calc(100% + 24px);   /* ⬅ À GAUCHE de la carte, sans la décaler */
     top: 50%;
@@ -268,12 +268,12 @@
     transition: opacity 0.2s, background 0.2s;
 }
 
-.level-filter:hover {
+.post-session-filter:hover {
     opacity: 1;
     background: rgba(30, 41, 59, 0.75);
 }
 
-.level-filter-title {
+.post-session-filter-title {
     font-size: 0.68rem;
     color: #94a3b8;
     font-weight: 600;
