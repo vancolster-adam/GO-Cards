@@ -251,6 +251,7 @@
     height: 100%;
 }
 
+
 .post-session-filter {
     position: absolute;
     right: calc(100% + 24px);
@@ -260,21 +261,6 @@
     flex-direction: column;
     gap: 6px;
     padding: 12px 10px;
-    background: rgba(30, 41, 59, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    opacity: 0.8;
-    transition: opacity 0.2s, background 0.2s;
-}
-
-.post-session-filter:hover {
-    opacity: 1;
-    background: rgba(30, 41, 59, 0.75);
-}
-
-.post-session-filter:hover {
-    opacity: 1;
-    background: rgba(30, 41, 59, 0.75);
 }
 
 .post-session-filter-title {
