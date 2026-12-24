@@ -26,7 +26,7 @@
     .main-content { gap: 12px; padding: 0 10px; }
 
     /* Masquer le panneau de niveaux sur mobile */
-    .level-filter { display: none !important; }
+    .post-session-filter { display: none !important; }
 
     /* Neutraliser l'enveloppe .card-stage créée pour le PC */
     .card-stage {
@@ -81,7 +81,7 @@
     .btn-validate, .btn-restart { font-size: 1.5rem; }
 
     /* ---- FILTRES ---- */
-    .filter-banner {
+    .pre-session-filter {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;   /* 3 colonnes : types | langues | thèmes */
         gap: 6px;
