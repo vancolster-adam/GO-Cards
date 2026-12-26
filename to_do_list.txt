@@ -4,8 +4,11 @@ Genaral
 - rename "nt" to "id" ans make it work with multiple entries. Why : some japanese verbs can be "noun" and "suru verbs". 
 - create a new "nt" that only contains remarks and tips that appears in the tooltip.
 
-Forms
+Type : Forms
 - create a logic for suru verbs
+
+Type : Definition
+- should feed the dictionnary and the tooltip
 
 preSessionFilter : 
 - enhance style
