@@ -7,8 +7,9 @@ Genaral
 Type : Forms
 - create a logic for suru verbs
 
-Type : Definition
-- should feed the dictionnary and the tooltip
+Type : Voc & Def
+- Def should feed the dictionnary and the tooltip too
+- Make sure that "Front" and "Base" can hold multiple entries for "spelling" variations.
 
 preSessionFilter : 
 - enhance style
