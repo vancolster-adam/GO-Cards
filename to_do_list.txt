@@ -1,11 +1,16 @@
 - create form-badge (with its translation when hover)
-- rename "nt" to "id" ans make it work with multiple entries.
-- create new version "nt" that only contains remarks and tips.
+- rename "nt" to "id" ans make it work with multiple entries. Why : some japanese verbs can be "noun" and "suru verbs". 
+- create a new "nt" that only contains remarks and tips that appears in the tooltip.
+
+Forms
+- create a logic for suru verbs
 
 preSessionFilter : 
 - enhance style
 
 postSessionFilter : 
+- change "level" item to "lv" for faster coding.
+- Make "lv" work with multiple entries. Why : some cards are between two levels"
 - make multiple section possible
 - change "all" bouton's behaviour
 
