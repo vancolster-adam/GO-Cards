@@ -1,1 +1,180 @@
+================================================================
+  TOOLTIPS — DATA AUTHORING GUIDE
+================================================================
 
+The tooltip is a pop-up definition shown when a highlighted word
+is clicked or hovered in the text of ANY card (front or answers).
+
+Two separate things are involved:
+  (A) The DICTIONARY  -> built from "voc-*" cards you author.
+  (B) The DETECTION   -> runs automatically on every card's text.
+
+You never author "tooltip data" directly. You author voc cards;
+the engine turns them into dictionary entries and highlights
+matching words wherever they appear.
+
+----------------------------------------------------------------
+1. WHAT FEEDS THE TOOLTIP DICTIONARY
+----------------------------------------------------------------
+
+Only cards whose type is "voc-<lang>" are added to the dictionary.
+(Other types — trad, gr, read, def, forms — do NOT feed it.)
+
+So: to make a word show up in a tooltip, you create a voc card
+for that word.
+
+Once it is in the dictionary, the word (or any of its generated
+variants) is highlighted only on the back side of a card — never
+on the front — and only for the studied language — never for the
+reference language. 
+
+=> The tooltip is cross-card: one voc card can light up words
+   everywhere else in the deck.
+
+----------------------------------------------------------------
+2. FIELDS THAT CONTROL DETECTION
+   (where/when the word gets highlighted)
+----------------------------------------------------------------
+
+front
+    The word to detect. REQUIRED.
+    Example:  front: "hund"
+
+type
+    Must be "voc-<lang>". REQUIRED.
+    <lang> = sv, it, es, ja, zh, he, ar, pt, ru, el, en, fr...
+    Identifies the target language of the card.
+    Example:  type: "voc-sv"
+
+base
+    Base forms for generating variants.
+    Comma-separated string or array. Default: [front].
+    Example:  base: "hund, hundar"
+
+detect-only
+    Fragments searched WITHOUT word boundary.
+    Useful for stems, particles, prefixes.
+    Comma-separated.
+    Example:  "detect-only": "hund, hunds"
+
+detect-all
+    Same as detect-only, but the match is EXPANDED to the full
+    word surrounding the fragment (still no word boundary).
+    Comma-separated.
+
+detect-off
+    Fragments that must NEVER be detected (buffer zone).
+    Highest priority: any base/generated/detect-* match that
+    overlaps a detect-off occurrence is rejected.
+    (The front word itself is still kept.)
+    Comma-separated.
+    Example:  "detect-off": "hundra"
+
+----------------------------------------------------------------
+3. FIELDS THAT CONTROL WHAT THE TOOLTIP SHOWS
+----------------------------------------------------------------
+
+answer
+    The content displayed in the tooltip.
+    Format:  "<definition> ;; nt:<note> ;; tr:<translit>"
+    Parts separated by ";;". Order does not matter, but only
+    one "nt:" and one "tr:" are read.
+
+      <definition>  main text of the tooltip
+      nt:           displayed as a note in the tooltip
+                    AND used internally as the grammatical
+                    category ("pos") to look up GRAMMAR_RULES.
+                    -> Without a valid nt:, NO variants are
+                       generated (front itself is still detected).
+                    -> Changing nt: changes the variants produced.
+      tr:           transliteration, display only
+
+    Example:  answer: "chien ;; nt: noun ;; tr: hund"
+
+----------------------------------------------------------------
+4. OPTIONAL CONTEXT FIELDS
+----------------------------------------------------------------
+
+theme
+    Theme name. Used to exclude the whole card by theme.
+    Inherited from deck.defaultTheme if omitted.
+
+level
+    Level for the PC level filter (CEFR, JLPT, HSK, numeric).
+    Optional.
+
+date
+    dd/mm/yyyy. Inherited from deck.defaultDate if omitted.
+
+Inherited from the deck (do NOT repeat on each card):
+    date  <- deck.defaultDate
+    theme <- deck.defaultTheme
+    type  <- deck.defaultType
+
+----------------------------------------------------------------
+5. DETECTION PRIORITY
+   (what happens when several candidates overlap in the same text)
+----------------------------------------------------------------
+
+    1. longer match wins
+    2. then source priority:
+         front > generated > detect-all > detect-only
+    3. then leftmost position wins
+
+    A match rejected by detect-off is never kept (except front).
+
+----------------------------------------------------------------
+6. HOW A TOOLTIP IS BUILT (click on a highlighted word)
+----------------------------------------------------------------
+
+When you click a highlighted word, the engine looks up every
+dictionary entry matching that word, in this order:
+    exact match on front
+    -> rejected if a detect-off term is inside the word
+    -> exact match on a generated variant
+    -> detect-only term contained in the word
+    -> detect-all term contained in the word
+
+All matching entries are stacked in the tooltip (one block per
+entry, showing word, translit, definition, note).
+
+----------------------------------------------------------------
+7. MINIMAL EXAMPLE
+----------------------------------------------------------------
+
+    {
+        front:  "hund",
+        answer: "chien ;; nt: noun",
+        type:   "voc-sv"
+    }
+
+----------------------------------------------------------------
+8. FULL EXAMPLE
+----------------------------------------------------------------
+
+    {
+        front:         "hund",
+        answer:        "chien ;; nt: noun ;; tr: hund",
+        type:          "voc-sv",
+        base:          "hund, hundar",
+        "detect-only": "hund",
+        "detect-off":  "hundra",
+        theme:         "animaux",
+        level:         "A1"
+    }
+
+----------------------------------------------------------------
+9. GOTCHAS
+----------------------------------------------------------------
+
+  - Only "voc-*" cards feed the dictionary. Other card types do
+    not appear in tooltips (they only trigger detection of
+    words that already exist in the dictionary).
+  - "nt:" is a DOUBLE field: tooltip note + grammatical key.
+    A typo here silently disables variant generation.
+  - detect-off always wins, except against "front".
+  - For ja/zh, word boundaries and word-expansion are disabled
+    automatically.
+  - A voc word only appears in a tooltip when it is rendered as
+    text somewhere — authoring the card alone does nothing.
+================================================================
