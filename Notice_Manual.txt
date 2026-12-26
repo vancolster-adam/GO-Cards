@@ -38,7 +38,6 @@ reference language.
 
 front
     The word to detect. REQUIRED.
-    Example:  front: "hund"
 
 type
     Must be "voc-<lang>". REQUIRED.
@@ -49,13 +48,11 @@ type
 base
     Base forms for generating variants.
     Comma-separated string or array. Default: [front].
-    Example:  base: "hund, hundar"
 
 detect-only
     Fragments searched WITHOUT word boundary.
     Useful for stems, particles, prefixes.
     Comma-separated.
-    Example:  "detect-only": "hund, hunds"
 
 detect-all
     Same as detect-only, but the match is EXPANDED to the full
@@ -68,7 +65,6 @@ detect-off
     overlaps a detect-off occurrence is rejected.
     (The front word itself is still kept.)
     Comma-separated.
-    Example:  "detect-off": "hundra"
 
 ----------------------------------------------------------------
 3. FIELDS THAT CONTROL WHAT THE TOOLTIP SHOWS
