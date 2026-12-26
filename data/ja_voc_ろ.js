@@ -9,7 +9,7 @@ window.DECK_DATA.push(  {
 // ========================================== 
         {
             "front": "結論",
-            "answer": "Baby, Infant ;; nt: 名詞, サ行 ;; tr: ケツロン",
+            "answer": "Conclusion ;; nt: 名詞, サ行 ;; tr: ケツロン",
             "detect": "結論", "date": "26/12/2026", "level": "JLPT 3", 
         },
     ]
