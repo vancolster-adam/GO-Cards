@@ -1,0 +1,14 @@
+- create form-badge (with its translation when hover)
+- rename "nt" to "id" ans make it work with multiple entries.
+- create new version "nt" that only contains remarks and tips.
+
+preSessionFilter : 
+- enhance style
+
+postSessionFilter : 
+- make multiple section possible
+- change "all" bouton's behaviour
+
+New Card Type 
+- Art
+- General Knowlege
