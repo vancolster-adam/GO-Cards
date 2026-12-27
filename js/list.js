@@ -15,6 +15,7 @@ const DATA_FILES = [
 //         Trad_date
 // ==========================================
     'data/Translations/trad_04_11_2026.js', 'data/Translations/trad_20_12_2026.js',
+    'data/Translations/eng_trad.js',
 // ==========================================
 //         Trad_other
 // ==========================================
