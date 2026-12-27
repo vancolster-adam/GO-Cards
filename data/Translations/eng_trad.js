@@ -6,7 +6,7 @@ window.DECK_DATA.push(  {
     "cards": [
       {
         "front": "Fil barbelé",
-        "eng": "Barbed wire", "date": "26/12/2026"
+        "en": "Barbed wire", "date": "26/12/2026"
       }, 
     ]
 });
