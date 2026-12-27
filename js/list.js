@@ -1,64 +1,59 @@
+// ==========================================
+//   Alphabets
+// ==========================================
+const ALPHA_LATIN   = 'abcdefghijklmnopqrstuvwxyz';
+const ALPHA_SWEDISH = ALPHA_LATIN + 'åäö';
+const ALPHA_ARABIC  = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+const ALPHA_HEBREW  = 'אבגדהוזחטיכלמנסעפצקרשת';
+const ALPHA_HIRAGANA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';
+
+/**
+ * Génère des chemins "prefix + lettre + ext"
+ * @param {string} prefix   ex: 'data/en_def_'
+ * @param {string} letters  alphabet à parcourir
+ * @param {string} ext      extension (défaut: '.js')
+ */
+function gen(prefix, letters = ALPHA_LATIN, ext = '.js') {
+    return [...letters].map(l => `${prefix}${l}${ext}`);
+}
+
 const DATA_FILES = [
-// ==========================================
-//         Reading
-// ==========================================
+    // ---- Reading / Coding / Grammar / Trad / Books : explicites ----
     'data/Reading/euro_script_1.js',
-// ==========================================
-//         Coding
-// ==========================================
     'data/Coding/js_cd_1.js',
-// ==========================================
-//         Grammar
-// ==========================================
-    'data/Grammar/sv_gr_1.js', 
-// ==========================================
-//         Trad_date
-// ==========================================
-    'data/Translations/trad_04_11_2026.js', 'data/Translations/trad_20_12_2026.js',
+    'data/Grammar/sv_gr_1.js',
+    'data/Translations/trad_04_11_2026.js',
+    'data/Translations/trad_20_12_2026.js',
     'data/Translations/eng_trad.js',
-// ==========================================
-//         Trad_other
-// ==========================================
-//    'data/Translations/trad_00_daring-translations.js',
-// ==========================================
-//         AR_VOC
-// ==========================================
-    'data/ar_voc_ف.js', 'data/ar_def_.js',
-// ==========================================
-//         EN_VOC
-// ==========================================
-    'data/def_en_b.js', 
-// ==========================================
-//         ES_VOC
-// ==========================================
-    'data/es_voc_s.js', 'data/es_voc_t.js',
-// ==========================================
-//         FR_DEF
-// ==========================================
-    'data/fr_def_b.js', 'data/fr_def_c.js',
-// ==========================================
-//         HE_VOC
-// ==========================================
-    'data/he_voc_א.js',
-// ==========================================
-//         IT_VOC
-// ==========================================
-    'data/it_voc_f.js', 
-    'data/it_voc_s.js',   
-// ==========================================
-//         JA_VOC
-// ==========================================
-    'data/ja_voc_あ.js', 'data/ja_voc_き.js', 'data/ja_voc_け.js',
-    'data/ja_voc_す.js', 'data/ja_voc_ろ.js',
-// ==========================================
-//         SV_VOC
-// ==========================================
-    'data/sv_voc_d.js', 'data/sv_voc_e.js', 'data/sv_voc_f.js', 'data/sv_voc_g.js', 
-    'data/sv_voc_n.js', 'data/sv_voc_p.js', 'data/sv_voc_s.js', 'data/sv_voc_v.js', 
-    'data/sv_voc_ö.js', 
-// ==========================================
-//         BOOKS
-// ==========================================
+    // 'data/Translations/trad_00_daring-translations.js',
+
+    // ---- AR_VOC ----
+    ...gen('data/ar_voc_', ALPHA_ARABIC),
+    'data/ar_def_.js',
+
+    // ---- EN_VOC ----
+    ...gen('data/en_def_'),
+
+    // ---- ES_VOC ----
+    ...gen('data/es_voc_'),
+
+    // ---- FR_DEF ----
+    ...gen('data/fr_def_'),
+
+    // ---- HE_VOC ----
+    ...gen('data/he_voc_', ALPHA_HEBREW),
+
+    // ---- IT_VOC ----
+    ...gen('data/it_voc_'),
+
+    // ---- JA_VOC ----
+    ...gen('data/ja_voc_', ALPHA_HIRAGANA),
+
+    // ---- SV_VOC ----
+    ...gen('data/sv_voc_', ALPHA_SWEDISH),
+
+    // ---- BOOKS ----
     'data/other_france_sauvage.js',
 ];
+
 console.log("list.js > v26");
