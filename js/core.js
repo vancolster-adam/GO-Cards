@@ -182,8 +182,10 @@ function loadDataFiles() {
                 const entries = Object.entries(missing);
                 if (entries.length > 0) {
                     console.warn(
-                        '📁 doc manquant : ' +
-                        entries.map(([p, arr]) => `${p} (${arr.join(', ')})`).join(', ')
+                        'Not found :\n' +
+                        entries.map(([p, arr]) =>
+                            `- "${p}" (${arr.join(', ')})`
+                        ).join('\n')
                     );
                 }
                 resolve();
@@ -200,11 +202,9 @@ function loadDataFiles() {
             script.onerror = () => {
                 const prefix = (typeof PATH_PREFIX !== 'undefined' && PATH_PREFIX.get(file)) || null;
                 if (prefix) {
-                    // Fichier généré : on extrait la lettre entre le préfixe et ".js"
                     const letter = file.slice(prefix.length, file.length - 3);
                     (missing[prefix] ||= []).push(letter);
                 } else {
-                    // Fichier explicite : on garde le chemin complet
                     (missing['explicite'] ||= []).push(file);
                 }
                 script.remove();
