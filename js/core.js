@@ -174,16 +174,16 @@ function loadDataFiles() {
         if (DATA_FILES.length === 0) { resolve(); return; }
 
         let done = 0;
-        const missing = [];
+        const missing = {};   // préfixe -> [lettres]  |  'explicite' -> [fichiers]
 
         const finishOne = () => {
             done++;
             if (done === DATA_FILES.length) {
-                if (missing.length > 0) {
+                const entries = Object.entries(missing);
+                if (entries.length > 0) {
                     console.warn(
-                        `⚠️ ${missing.length} fichier(s) de données introuvable(s) :\n` +
-                        missing.map(f => `   - "${f}"`).join('\n') +
-                        `\nCes fichiers ont été ignorés. Vérifie les noms dans js/list.js.`
+                        '📁 doc manquant : ' +
+                        entries.map(([p, arr]) => `${p} (${arr.join(', ')})`).join(', ')
                     );
                 }
                 resolve();
@@ -198,9 +198,16 @@ function loadDataFiles() {
             script.onload = () => finishOne();
 
             script.onerror = () => {
-                console.error(`❌ Fichier de données introuvable : "${file}" (ignoré)`);
-                missing.push(file);
-                script.remove();          // nettoyage de la balise inutile
+                const prefix = (typeof PATH_PREFIX !== 'undefined' && PATH_PREFIX.get(file)) || null;
+                if (prefix) {
+                    // Fichier généré : on extrait la lettre entre le préfixe et ".js"
+                    const letter = file.slice(prefix.length, file.length - 3);
+                    (missing[prefix] ||= []).push(letter);
+                } else {
+                    // Fichier explicite : on garde le chemin complet
+                    (missing['explicite'] ||= []).push(file);
+                }
+                script.remove();
                 finishOne();
             };
 
@@ -208,7 +215,6 @@ function loadDataFiles() {
         });
     });
 }
-
 // ==========================================
 // UTILITAIRES DE DATES
 // ==========================================
@@ -397,4 +403,4 @@ function isCardMastered(card, selectedLangs) {
     return getTargetLangs(card, selectedLangs).length === 0;
 }
 
-console.log("core.js > v8");
+console.log("core.js > v9");
