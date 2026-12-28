@@ -6,7 +6,7 @@ data-1="mode_collection-st_Vogue-Vogue covers"
 // Condé Nast's Traveller jan/feb 2027
 - Dua Lipa ;; 100-l-mag ;; https://i.redd.it/0ghgnrgzfq7i1.jpeg
 - Dua Lipa ;; 100-p-mag ;; https://i.redd.it/rc9octlufq7i1.jpeg
-- Dua Lipa ;; 00-o-mag ;;https://i.redd.it/b0jn5tlufq7i1.jpeg
+- Dua Lipa ;; 00-o-mag ;; https://i.redd.it/b0jn5tlufq7i1.jpeg
 
 For this page to work : 
 - allow "//" comments
