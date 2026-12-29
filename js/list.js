@@ -25,6 +25,7 @@ const DATA_FILES = [
     'data/Translations/trad_04_11_2026.js',
     'data/Translations/trad_20_12_2026.js',
     'data/Translations/eng_trad.js',
+    'data/Translations/SVT_En pilgrims död_tr.js',
     // 'data/Translations/trad_00_daring-translations.js',
 
     // ---- AR_VOC ----
