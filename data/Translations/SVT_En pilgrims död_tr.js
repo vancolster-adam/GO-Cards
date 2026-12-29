@@ -5,8 +5,8 @@ window.DECK_DATA.push(  {
     "defaultType": "trad",
     "cards": [
         {
-            "front": "Vad är det vi dricker?",
-            "sv": "What are we drinking?", "date": "29/12/2026",
+            "front": "What are we drinking?",
+            "sv": "Vad är det vi dricker?", "date": "29/12/2026",
         }, 
         {
             "front": "- Many years ago, in another time, I asked what interested you.<br>- Do you remember what you answered?<br>- Good food and pretty women?<br>- The truth. You said &quot;The truth.&quot;<br>- It’s possible.",
@@ -18,11 +18,11 @@ window.DECK_DATA.push(  {
         }, 
         {
             "front": "On an unusually bitterly cold winter evening, this boss headed into town to go to the cinema. He never came home.",
-            "sv": "", "date": "29/12/2026", "level": "C1"
+            "sv": "En osedvanligt svinkall vinterkväll begav sig denne chef in till staden för att gå på biograf. Han kom aldrig hem.", "date": "29/12/2026", "level": "C1"
         },        
         {
-            "front": "",
-            "sv": "", "date": "29/12/2026",
+            "front": "The only thing left was a bloodied loden coat and a nation in mourning", "level": "B2",
+            "sv": "Det enda som blev kvar var en blodig lodenrock och en nation i sorg.", "date": "29/12/2026",
         }, 
         {
             "front": "",
