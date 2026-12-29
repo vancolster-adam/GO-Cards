@@ -60,5 +60,12 @@ window.DECK_DATA.push(  {
             "front": "Strand",
             "answer": "Beach ;; nt: substantiv ;; tr: strand",
         }, 
+// ==========================================
+//         SV
+// ==========================================     
+        { 
+            "front": "Svinkall",
+            "answer": "freezing cold, bitterly cold ;; nt: vardagligt, lit. pig+cold", "date": "29/12/2026",
+        },  
     ]}
 );
