@@ -44,6 +44,10 @@ window.DECK_DATA.push(  {
         {    
             "front": "Somna", "answer": "To fall asleep ;; nt: grupp 1 ;; tr: sóm-na",
             "base": "somn"
+        },       
+        {    
+            "front": "Sorg", "answer": "Mourning ; Grief",
+            "date": "29/12/2026",
         },
 // ==========================================
 //         ST
