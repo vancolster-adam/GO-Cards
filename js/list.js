@@ -57,4 +57,4 @@ const DATA_FILES = [
     'data/other_france_sauvage.js',
 ];
 
-console.log("list.js > v28");
+console.log("list.js > död");
