@@ -64,7 +64,7 @@ window.DECK_DATA.push(  {
             "base": "stäng"
         },        
         {    
-            "front": "storligen", "answer": "Greatly, highly",
+            "front": "Storligen", "answer": "Greatly, highly",
             "date": "29/12/2026",
         },
         { 
