@@ -14,11 +14,11 @@ window.DECK_DATA.push(  {
         },  
         {
             "front": "Back then I had a boss whom I was very fond of.",
-            "sv": "Then I had a boss that I greatly held dear.", "date": "29/12/2026",
+            "sv": "Då hade jag en chef som jag storligen höll av.", "date": "29/12/2026",
         }, 
         {
-            "front": "",
-            "sv": "", "date": "29/12/2026",
+            "front": "On an unusually bitterly cold winter evening, this boss headed into town to go to the cinema. He never came home.",
+            "sv": "", "date": "29/12/2026", "level": "C1"
         },        
         {
             "front": "",
