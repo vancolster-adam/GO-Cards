@@ -51,6 +51,10 @@ window.DECK_DATA.push(  {
         {    
             "front": "Stänga", "answer": "To close;; nt: grupp 2 ;; tr: sténga",
             "base": "stäng"
+        },        
+        {    
+            "front": "storligen", "answer": "Greatly, highly",
+            "date": "29/12/2026",
         },
         { 
             "front": "Strand",
