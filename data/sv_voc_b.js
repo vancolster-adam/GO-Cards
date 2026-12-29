@@ -5,8 +5,8 @@ window.DECK_DATA.push(  {
     "defaultType": "voc-sv",
     "cards": [
         {
-            "front": "Då", "answer": "then, at that time, back then",
-            "detect-only": "då", "date": "29/12/2026",
+            "front": "Biograf", "answer": "Cinema",
+            "date": "29/12/2026",
         },  
 
     ]
