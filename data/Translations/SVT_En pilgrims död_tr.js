@@ -25,12 +25,12 @@ window.DECK_DATA.push(  {
             "sv": "Det enda som blev kvar var en blodig lodenrock och en nation i sorg.", "date": "29/12/2026",
         }, 
         {
-            "front": "",
-            "sv": "", "date": "29/12/2026",
+            "front": "Isn’t it time to unleash the truth monster, so we find out who took him from us?",
+            "sv": "Är det inte dags att släppa loss sanningsmonstret, så vi får veta vem som tog honom ifrån oss?", "date": "29/12/2026",
         },  
         {
-            "front": "",
-            "sv": "", "date": "29/12/2026",
+            "front": "– Are you serious?<br>– I’m planning a longer trip. A trip like that, one you don’t come home from.", "level": "B1",
+            "sv": "– Menar du allvar?<br>- Jag planerar en längre resa: en sån där resa man inte kommer hem ifrån.", "date": "29/12/2026",
         }, 
         {
             "front": "",
