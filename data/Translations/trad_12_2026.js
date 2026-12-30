@@ -23,6 +23,18 @@ window.DECK_DATA.push(  {
         {
             "front": "That baby is chubby and healthy.",
             "ja": "あの赤ん坊はまるまるしていて健康的だ。", "date": "20/12/2026",
-        }
+        }, 
+        {
+            "front": "My dog is nice to children, even though he’s damn disobedient.", "level": "B1",
+            "sv": "Min hund är snäll mot barn, även om han är jävligt olydig.", "date": "29/12/2026",
+        }, 
+        {
+            "front": "When I arrive I’m damn tired, even though the trip was short.", "level": "B1",
+            "sv": "När jag kommer fram är jag jävligt trött, även om resan var kort.", "date": "29/12/2026",
+        }, 
+        {
+            "front": "When I arrive I’m damn tired, even though the trip was short.", "level": "B1",
+            "sv": "När jag kommer fram är jag jävligt trött, även om resan var kort.", "date": "29/12/2026",
+        }, 
     ]
 });
