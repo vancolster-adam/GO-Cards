@@ -37,8 +37,8 @@ window.DECK_DATA.push(  {
             "sv": "När jag kommer fram är jag jävligt trött, även om resan var kort.", "date": "29/12/2026",
         },
         {
-            "front": "Jag har kräftan, och läkarna säger att det är all fet mat jag stoppat i mig genom åren.", "level": "B2",
-            "sv": "I have cancer, and the doctors say it’s all the fatty food I’ve stuffed into myself over the years.", "date": "29/12/2026",
+            "front": "I have cancer, and the doctors say it’s all the fatty food I’ve stuffed into myself over the years.", "level": "B2",
+            "sv": "Jag har kräftan, och läkarna säger att det är all fet mat jag stoppat i mig genom åren.", "date": "29/12/2026",
         },
     ]
 });
