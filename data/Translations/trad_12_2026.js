@@ -35,6 +35,10 @@ window.DECK_DATA.push(  {
         {
             "front": "When I arrive I’m damn tired, even though the trip was short.", "level": "B1",
             "sv": "När jag kommer fram är jag jävligt trött, även om resan var kort.", "date": "29/12/2026",
-        }, 
+        },
+        {
+            "front": "Jag har kräftan, och läkarna säger att det är all fet mat jag stoppat i mig genom åren.", "level": "B2",
+            "sv": "I have cancer, and the doctors say it’s all the fatty food I’ve stuffed into myself over the years.", "date": "29/12/2026",
+        },
     ]
 });
