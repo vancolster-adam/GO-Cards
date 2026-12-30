@@ -5,6 +5,10 @@ window.DECK_DATA.push(  {
     "defaultType": "voc-sv",
     "cards": [        
         {
+            "front": "Ändå", "answer": "Anyway",
+            "date": "29/12/2026",
+        },          
+        {
             "front": "Även om", "answer": "Even though",
             "date": "29/12/2026",
         },  
