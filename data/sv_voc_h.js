@@ -8,7 +8,7 @@ window.DECK_DATA.push(  {
 //         Hå
 // ========================================== 
     {
-      "front": "Hålla ava", "answer": "To be fond of ; to like a lot ; to hold dear",
+      "front": "Hålla av", "answer": "To be fond of ; to like a lot ; to hold dear",
       "date": "29/12/2026",
     },
   ]}
