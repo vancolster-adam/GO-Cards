@@ -499,7 +499,7 @@ function normalizeCode(str) {
 // RENDU DE LA CARTE
 // ==========================================
 function renderCard(card) {
-    frontText.textContent = decodeHtmlEntities(card.front);
+    frontText.innerHTML = decodeHtmlEntities(card.front);
     const isCodeCard = isCodingType(card.type) && !card.isCodingReversed;
     frontText.classList.toggle('code-front', isCodeCard);
     frontText.style.color = isCodeCard ? 'var(--text-secondary)' : 'var(--text-primary)';
@@ -866,4 +866,4 @@ function flipCard() {
     cardInner.classList.toggle('is-flipped');
 }
 
-console.log("ui.js > v1");
+console.log("ui.js > v1 : innerhtml for front");
