@@ -32,8 +32,11 @@ const DATA_FILES = [
     ...gen('data/ar_voc_', ALPHA_ARABIC),
     'data/ar_def_.js',
 
-    // ---- EN_VOC ----
+    // ---- EN_DEF ----
     ...gen('data/en_def_'),
+
+    // ---- EN_VOC ----
+    ...gen('data/en_voc_'),
 
     // ---- ES_VOC ----
     ...gen('data/es_voc_'),
