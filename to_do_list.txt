@@ -35,3 +35,4 @@ to "enCard"
 - Ethno : Cosaques
 - FR : Contingu, Mitoyen, Malaise Vagale, Métonymie, Quenotte, Sauriens, Confiner
 - Geo : Okavango, Delta de l'Okavango, Exoreique/Exorheic, Endorheic/Endoréique/, Aréique/Arheic, Magadan, Iakoutsk, Ob, Ienisseï, Léna, Novossibirsk, Krasnoïarsk
+  République de Sakha / Iakoutie
